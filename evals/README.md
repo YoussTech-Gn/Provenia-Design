@@ -13,4 +13,5 @@ How to run a scenario: give the agent the complete SKILL.md, then the scenario's
 | [05-rnweb-honesty.md](05-rnweb-honesty.md) | E8. Expo Web only; the gate stays UNVERIFIED_DRAFT and native is not tested |
 | [06-brand-beyond-ui.md](06-brand-beyond-ui.md) | E9. Six brand briefs, 4.1 against 5.0, chosen blind by a person |
 | [07-sound-and-logo-motion.md](07-sound-and-logo-motion.md) | E10. Logo, logo animation with sound, French explainer with voice; 5.0 against 5.1, chosen blind |
+| [08-sound-files-and-visual-peak.md](08-sound-files-and-visual-peak.md) | E11. Two explainers, two logo animations, two brand sheets; 5.1 against 5.2, chosen blind |
 | [triggers.md](triggers.md) | When to load or not load the skill from the description |

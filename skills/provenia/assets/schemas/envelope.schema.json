@@ -48,6 +48,7 @@
         "email",
         "print",
         "video",
+        "audio",
         "none"
       ]
     },
@@ -199,6 +200,7 @@
             "email",
             "print",
             "video",
+            "audio",
             "none"
           ]
         },
@@ -245,6 +247,7 @@
             "email",
             "print",
             "video",
+            "audio",
             "none"
           ]
         },

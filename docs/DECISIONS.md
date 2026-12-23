@@ -78,3 +78,12 @@ Unverified: whether Kinetia and Lumeni accept envelopes with the new surface nam
 | V51-4 | No surface for sound files alone | It would change the gate and schemas for work nobody has asked for yet |
 | V51-5 | No `--motion-ready` check on SVG groups | Group names are easy to add and prove nothing; one sentence of guidance is enough |
 | V51-6 | Arabic captions are checked only with `--lang ar`; bidi order is not checked | Most videos are in French and English, and a text file does not show the rendered order |
+
+## 5.2 (2026-12-23)
+
+| ID | Decision | Why |
+|---|---|---|
+| V52-1 | A surface `audio` for sound files alone. Replaces V51-4 (YoussTech) | `sound.md` asks for sonic logos and interface sounds as files, and the gate could only call them drafts |
+| V52-2 | `--audio` is explicit; a file without a picture is not taken for a sound by itself | A video export that lost its picture must fail, not pass as a sound |
+| V52-3 | No loudness target, duration limit or DC offset check for sound files | The file is mixed later; the tool cannot tell a tap from a confirmation; an offset is heard as a click, which `audio-edges` finds |
+| V52-4 | The new lines for video, logo animation and sound timing are not shipped; the brand sheet lines are | 5.1 won all four motion briefs and 5.2 both brand sheets in the blind comparison (`evals/08`) |

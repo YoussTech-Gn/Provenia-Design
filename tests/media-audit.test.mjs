@@ -138,3 +138,41 @@ test("Arabic captions: published reading speed and Arabic marks, only with --lan
   assert.equal(read(srt([1, 4, "هل أنت جاهز?"]), "en").typography.length, 0);
   assert.equal(read(srt([1, 3, "ا".repeat(38)]), "ar").style.length, 0); assert.ok(read(srt([1, 3, "ا".repeat(41)]), "ar").style.length);
 });
+
+test("--audio: sound files alone, down to 60 ms", { skip: none, timeout: 180000 }, (t) => {
+  const dir = mkdtempSync(join(tmpdir(), "prov-audio-"));
+  t.after(() => rmSync(dir, { recursive: true, force: true }));
+  const run = (...args) => { const r = spawnSync(process.execPath, [cli, "media-audit", ...args, "--json", "--out", "out"], { cwd: dir, encoding: "utf8" }); return { code: r.status, stderr: r.stderr, env: r.stdout ? JSON.parse(r.stdout) : null, get(id) { return this.env.checks.find((c) => c.id === id); } }; };
+  const states = (r) => ["true-peak", "edges", "small-speaker", "mono-fold"].map((id) => r.get(`audio-${id}`).status);
+  const sound = (name, wave, seconds, extra = []) => { clip(dir, name, `aevalsrc='${wave}':s=48000:d=${seconds}`, extra); return run(name, "--audio"); };
+  const fade = (end) => ["-af", `afade=in:d=0.003,afade=out:st=${end - 0.02}:d=0.02`], tone = (hz, level = 0.2) => `${level}*sin(${hz}*2*PI*t)`;
+
+  const tap = sound("tap.wav", tone(880), 0.06, fade(0.06));
+  assert.equal(tap.code, 0, tap.stderr); assert.equal(tap.env.surface, "audio");
+  assert.deepEqual(states(tap), ["PASS", "PASS", "PASS", "NOT_APPLICABLE"]);
+  assert.ok(tap.env.measurements.some((m) => m.kind === "loudness-momentary-max" && m.value > -40 && m.value < -15));
+  assert.ok(!tap.env.measurements.some((m) => m.kind === "loudness"));
+  const logo = sound("logo.wav", `0.5*exp(-6*t)*sin(880*2*PI*t)|0.5*exp(-6*t)*sin(880*2*PI*t)`, 1.5);
+  assert.deepEqual(states(logo), ["PASS", "PASS", "PASS", "PASS"]); assert.ok(logo.env.measurements.some((m) => m.kind === "loudness"));
+
+  const cut = sound("cut.wav", tone(880), 0.0337);
+  assert.equal(cut.get("audio-edges").status, "FAIL"); assert.equal(cut.get("audio-edges").certainty, "lead"); assert.equal(cut.code, 0);
+  assert.match(cut.get("audio-edges").message, /the sound ends abruptly/);
+  assert.equal(sound("low.wav", tone(60, 0.3), 0.08, fade(0.08)).get("audio-small-speaker").status, "FAIL");
+  assert.equal(sound("inverted.wav", `${tone(880)}|-${tone(880)}`, 0.2, fade(0.2)).get("audio-mono-fold").status, "FAIL");
+  assert.equal(sound("hot.wav", tone(880, 0.99), 0.2, fade(0.2)).get("audio-true-peak").status, "FAIL");
+  const silent = sound("silent.wav", "0", 0.2);
+  assert.equal(silent.code, 1); assert.equal(silent.get("audio-audible").status, "FAIL");
+  writeFileSync(join(dir, "bad.wav"), "not a sound"); assert.equal(run("bad.wav", "--audio").code, 1);
+
+  // Cover art is not a picture; a real picture is; and a sound given as a video still fails.
+  clip(dir, "cover.png", "color=red:size=64x64:duration=1:rate=1", ["-frames:v", "1"]);
+  clip(dir, "cover.mp3", "sine=frequency=880:duration=1", ["-i", join(dir, "cover.png"), "-map", "0:a", "-map", "1:v", "-c:v", "png", "-disposition:v", "attached_pic"]);
+  assert.equal(run("cover.mp3", "--audio").code, 0);
+  assert.equal(run("cover.mp3", "--aspect", "1:1", "--no-speech").get("media-decodes").status, "FAIL");
+  clip(dir, "v.mov", "testsrc=size=180x320:rate=25:duration=0.5", ["-i", join(dir, "tap.wav"), ...x264, "-c:a", "pcm_s16le"]);
+  assert.equal(run("v.mov", "--audio").code, 2); assert.equal(run("tap.wav", "--audio", "--aspect", "1:1").code, 2);
+  // 5.1.0 called this audible 60 ms sound silent.
+  const video = run("v.mov", "--aspect", "9:16", "--no-speech");
+  assert.deepEqual(["media-loudness", "media-small-speaker"].map((id) => video.get(id).reason), ["shorter-than-400ms", "shorter-than-400ms"]);
+});

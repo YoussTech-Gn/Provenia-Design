@@ -24,3 +24,4 @@ export const print = artifact("print", "print-audit <file.pdf> --trim <WxH>",
   { external: "a preflight by the printer or in a preflight tool" });
 export const video = artifact("video", "media-audit <file>",
   ["media-decodes", "media-dimensions", "media-codec", "media-black-frames", "media-captions"]);
+export const audio = artifact("audio", "media-audit --audio <file>", ["audio-decodes", "audio-audible"]);

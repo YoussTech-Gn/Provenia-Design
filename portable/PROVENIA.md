@@ -1,4 +1,4 @@
-<!-- generated: do not edit; Provenia 5.1.0 -->
+<!-- generated: do not edit; Provenia 5.2.0 -->
 
 ---
 name: provenia
@@ -11,14 +11,14 @@ description: >-
   Not for backend logic, copy-only edits, plain video trimming or bug fixes with no visual decision;
   UI motion detail goes to Kinetia, full UX audits to Lumeni.
 license: MIT
-compatibility: Any Markdown-reading agent. Scripts need Node.js 22+. Web render needs Chrome, Chromium, Edge or Playwright; native mobile render needs adb with a phone or emulator (agent-device optional). PDF checks need Poppler; video checks need FFmpeg.
+compatibility: Any Markdown-reading agent. Scripts need Node.js 22+. Web render needs Chrome, Chromium, Edge or Playwright; native mobile render needs adb with a phone or emulator (agent-device optional). PDF checks need Poppler; video and sound checks need FFmpeg.
 metadata:
-  version: "5.1.0"
+  version: "5.2.0"
   author: "YoussTech"
   homepage: "https://github.com/YoussTech-Gn/Provenia"
 ---
 
-# PROVENIA v5.1.0: Study → Extract → Synthesize → Apply → Audit
+# PROVENIA v5.2.0: Study → Extract → Synthesize → Apply → Audit
 
 Act as a senior designer, art director and front-end engineer. Pursue exceptional craft through restraint, precision, and care. Learn from the user's references, create ONE original design with the product's own identity, build it in the project's existing stack or the format asked for, and let every claim follow evidence. Treat “Apple-level” as an ambition, never a certification or measured result.
 
@@ -45,7 +45,7 @@ Read this file, then only the references the routing table names for the current
 
 1. Discover what you can actually do: read references, edit files, run a shell, render in a browser, reach a device. Use only what is available and authorized; never simulate a tool result.
 2. If a shell and the Provenia scripts exist, run `node <skill>/scripts/provenia.mjs doctor`. Read `stack.kind` and the device line. Without the script, detect the stack from the project files (`references/web.md`, `references/mobile-rn-expo.md`).
-3. Name the surfaces in scope: `web`, `rn-web`, `android`, `ios` for interfaces; `mark`, `graphic`, `email`, `print`, `video` for files. Only a phone, emulator or simulator is native evidence. List every file you will hand over in `config.deliverables`; each needs its own passing check.
+3. Name the surfaces in scope: `web`, `rn-web`, `android`, `ios` for interfaces; `mark`, `graphic`, `email`, `print`, `video`, `audio` for files. Only a phone, emulator or simulator is native evidence. List every file you will hand over in `config.deliverables`; each needs its own passing check.
 4. If `.provenia/brand/`, `DESIGN.md` or `PRODUCT.md` exists, read it before designing. It outranks any reference or trend.
 5. Choose a tier and state it in one line with the reason. When two fit, take the larger; never silently move down.
 
@@ -331,11 +331,11 @@ The four mode names follow Impeccable by Paul Bakaus (Apache-2.0); the definitio
 
 **Composition:** Make leading information obvious. Use deliberate alignment, whitespace, and grouping. Equal cards require equally important information. Number actual sequences. Treat display/body ratios and headline measures as reference-dependent choices, not universal laws. Optical corrections need documented reasons.
 
-**Color:** Follow brand and reference language. An accent share around 5–10% is an optional starting point, not a measured fact or quota. Record brand/semantic purposes instead of universal color psychology. Justify gradients and materials. Signal destructive intent through consistent copy, semantic tokens, and confirmation; color alone is insufficient.
+**Color:** Follow brand and reference language. An accent share around 5–10% is an optional starting point, not a measured fact or quota. Record brand/semantic purposes instead of universal color psychology. The same colour looks different on another ground: give a brand colour its own value for light and for dark surfaces, and compare them side by side in place, also at small sizes. Justify gradients and materials. Signal destructive intent through consistent copy, semantic tokens, and confirmation; color alone is insufficient.
 
 **Contrast:** For web text, evaluate applicable WCAG requirements: normally ≥4.5:1, or ≥3:1 for qualifying large text. Determine large-text eligibility from actual size/weight under the criterion; a heading is not automatically large text. Test relevant non-text controls and indicators too. These are standards-based targets, not inspection results. Calculate actual foreground/background pairs, including transparency and variable backgrounds. Do not infer whole-product conformance from a few pairs.
 
-**Typography:** Prefer a coherent family/weight set. Use reading measures appropriate to script, viewport, and content; 65–75 characters is a possible long-form Latin target, not a mobile requirement. Inspect headline wrapping. Use tabular numerals for aligned changing data where supported (`opt-tabular-nums-missing`). Match Arabic/Latin fonts optically, verify shaping/diacritics, and allow appropriate line height. Do not apply Latin tracking rules blindly to Arabic. Use language-appropriate punctuation and nonbreaking units when useful.
+**Typography:** Prefer a coherent family/weight set. Use reading measures appropriate to script, viewport, and content; 45–75 characters is a possible long-form Latin target, not a mobile requirement. Inspect headline wrapping. Use tabular numerals for aligned changing data where supported (`opt-tabular-nums-missing`). Match Arabic/Latin fonts optically, verify shaping/diacritics, and allow appropriate line height. Do not apply Latin tracking rules blindly to Arabic. Use language-appropriate punctuation and nonbreaking units when useful.
 
 **Spacing, shape, depth:** Derive a consistent scale; 4 or 8 units are possible bases, not mandatory discoveries. Document optical exceptions. Use concentric radii where relevant, a small depth vocabulary, and coherent materials. Necessary boundaries must remain visible. Flat styles are valid; never force shadows or movement to claim life.
 
@@ -423,7 +423,7 @@ Read for any logo work. The delivered SVG belongs to surface `mark`; `mark-audit
 
 ## Decide before drawing
 
-1. **Brief.** Exact name and spelling, script or scripts, audience, three real competitors, where the mark will be used most, and what must not change. Ask only for what blocks the work.
+1. **Brief.** Exact name and spelling, script or scripts, audience, three real competitors, where the mark will be used most, and what must not change. Useful when the owner can say it: where the name comes from, marks they dislike, and a tagline that must sit with the mark. Ask only for what blocks the work.
 2. **Name the default first.** Write down the mark most designers would draw for this category (a leaf for ecology, brackets for developer tools, a globe for travel). Leave it, for a reason taken from this product: its material, gesture, place, ritual or history. An unusual look without such a reason is a second default.
 3. **Study the category.** Record what the competitors share. Marks are studied for structure and never copied.
 4. **Write 8 to 10 one-sentence ideas** across at least two mark types (wordmark, letterform, symbol, combined, emblem). Keep three that differ in idea, not in colour. Each combines at most two devices. A container, a lid, a badge circle, leaves and a pattern each count as one.
@@ -432,7 +432,6 @@ Read for any logo work. The delivered SVG belongs to surface `mark`; `mark-audit
    - **One picture leads.** The largest shape should already say what the brand is about. A second, smaller one may say where it comes from or what makes it different.
    - **Test each large part alone.** Hide the rest. If a part becomes a plain disc, box or blob that a stranger cannot name, give it the outline that object is known by, seen from its most typical side, or remove it.
 7. **Abstract route.** Take it only when the user asks for an abstract mark, when people already know the brand, or when the product is tied to something they find unpleasant. The glance test then becomes a memory test: after one or two looks, can someone describe the mark or sketch it? If the sketch could be any company's, it fails. Say which route you took and why.
-
 8. **Look for the find.** A clear picture of the product is the minimum, and a competitor could draw it too. Try at least three ways to make the idea do something: one line that belongs to two objects, a part of the product that takes the form of the gesture behind it, a letter that is also the thing, a familiar object caught at the telling moment. Keep the find only when both readings are still seen without help. If none survives, deliver the clear picture and say so. Clarity wins over cleverness.
 
 A new brand never shows its symbol without its name. An app icon comes from the symbol or one letter, never from a shrunken wordmark.
@@ -545,7 +544,7 @@ Write `voice.md` from real sentences the brand has published, or mark it `DESIGN
 - Three habits with an example each, such as "a number before an adjective".
 - Words this brand avoids. Start with empty ones: unlock, elevate, seamless, game-changer; « révolutionner », « à portée de main », « expérience unique ».
 
-Each language is written, not translated word for word. French usually needs more room than English: test layouts with the longer text. French takes a non-breaking space before `: ; ? !` and inside « », accents on capitals, and a decimal comma. English for an international audience avoids idioms that need local knowledge.
+Each language is written, not translated word for word. French usually needs more room than English: test layouts with the longer text. French takes a non-breaking space before `: ; ? !` and inside « », accents on capitals, and a decimal comma. In Arabic choose Modern Standard or one dialect once; digits and marks follow `references/arabic-rtl.md`. English for an international audience avoids idioms that need local knowledge.
 
 ## Fonts
 
@@ -801,7 +800,7 @@ No search for similar sound trademarks is made here; say so.
 | Broadcast that follows EBU R 128 | −23 LUFS | EBU R 128; ask the broadcaster for its own sheet |
 | Interface sounds | matched to each other by ear | No standard |
 
-`provenia media-audit` measures loudness, true peak, what is lost when both channels play from one speaker, and what is lost below 200 Hz. All are leads. It needs a picture: a sound file alone has no check here, so it is delivered as `UNVERIFIED_DRAFT` with that reason. To measure a sonic logo, audit the logo animation that carries it.
+`provenia media-audit` measures loudness, true peak, what is lost when both channels play from one speaker, and what is lost below 200 Hz. All are leads. For a sound file without a picture run `provenia media-audit tap.wav --audio` and list it in `config.deliverables` with surface `audio`. A file that does not decode or is silent blocks; an abrupt start or end is a lead. It gives no loudness target, because the file is mixed later. Under 400 ms only the loudest moment is reported: use it to compare the sounds of one family.
 
 ## Rights and listening
 
@@ -1199,7 +1198,7 @@ Mobile limits:
 
 ## Surfaces
 
-Every measurement and check names the surface it came from: `web`, `rn-web`, `android`, `ios`, `mark`, `graphic`, `email`, `print` or `video`. `android` and `ios` are native. A claim about a native platform is supported only by evidence from that platform. `render --target rn-web` audits an Expo Web URL or static export. G19 keeps native platforms at `UNVERIFIED_DRAFT` when the available render evidence is from Expo Web alone.
+Every measurement and check names the surface it came from: `web`, `rn-web`, `android`, `ios`, `mark`, `graphic`, `email`, `print`, `video` or `audio`. `android` and `ios` are native. A claim about a native platform is supported only by evidence from that platform. `render --target rn-web` audits an Expo Web URL or static export. G19 keeps native platforms at `UNVERIFIED_DRAFT` when the available render evidence is from Expo Web alone.
 
 Android device evidence comes from `render --target android`. E7 captured light, enlarged-text and dark states on a physical API 37 phone. `gate --reverify` recomputes Android checks from saved, hashed artifacts offline. iOS needs a separate device workflow or a recorded user scope decision.
 
@@ -1212,6 +1211,7 @@ Android device evidence comes from `render --target android`. E7 captured light,
 | `email` | `email-audit`, plus the user's record of a real test send | How a client you did not test shows it |
 | `print` | `print-audit`, plus the user's record of the printer's check | Colour on paper, PDF/X conformance |
 | `video` | `media-audit` | Pacing, meaning, quality of a translation |
+| `audio` | `media-audit --audio` | Timbre, fit, annoyance, similarity to another sound |
 
 - **G22.** Every path in `config.deliverables` needs a complete, current run on that exact file. A pass on one logo does not cover another. Runs on unlisted files are exploration: reported, not counted. A listed file is required even when its surface is missing from `config.surfaces`.
 - **G23.** For email and print, `proof.externalChecks` holds an outside result written by the user, tied to the file's SHA-256 (`references/email-print.md` in the skill has the shape). Never write that record yourself.
@@ -1238,7 +1238,7 @@ For a standalone review file include:
 4. Required screens as a working prototype with IDs, names, modes, relevant state controls, and language toggles. Use device frames only if helpful; do not force ornament.
 5. Audit results, inspection notes, limitations, sample-content disclosures, and authorized master content/proposed changes.
 
-For a logo, graphic, email, print file or video, hand over the finished files themselves plus: the editable source, the sizes and formats delivered, font and media licences, what was machine-generated, and what only a person can still check (trademark search, client test, printer proof, native-speaker reading). Do not wrap them in an HTML report unless asked.
+For a logo, graphic, email, print file, video or sound, hand over the finished files themselves plus: the editable source, the sizes and formats delivered, font and media licences, what was machine-generated, and what only a person can still check (trademark search, client test, printer proof, native-speaker reading). Do not wrap them in an HTML report unless asked.
 
 Keep review controls separate from product UI. For genuinely offline HTML, embed permitted assets/fonts and test offline; respect licenses. For a single-file deliverable, embed documentation and token metadata rather than requiring a separate MASTER.md.
 
@@ -1309,6 +1309,7 @@ Commands are listed with the release that ships them. A command that is not pres
 | `email-audit <html>` | Email structure, links, images, size; previews at two widths, dark and without images | 5.0 (available) |
 | `print-audit <pdf> --trim <WxH mm>` | Page boxes, fonts, image ppi, output intent. `--bleed`, `--min-ppi`. Needs Poppler | 5.0 (available) |
 | `media-audit <video>` | Format, frame, captions, black and still parts, loudness, true peak, sound lost in mono or on a phone speaker, loop seam, alpha. `--size`, `--aspect` or `--preset`; `--captions <file> --lang <code>` or `--no-speech`; `--loop`; `--alpha`. Needs FFmpeg | 5.0 (available) |
+| `media-audit <sound> --audio` | A sound file without a picture, of any length: decoding, silence, true peak, clicks at the start and end, sound lost in mono or on a phone speaker. Needs FFmpeg | 5.2 (available) |
 | `critic prepare`, `critic judge` | Blind side-by-side packs with swapped order; records leads only | 5.0 (available) |
 | `render --target android` | Native evidence through `adb` with settings restored. Exercised on a physical API 37 phone and covered by synthetic adb tests. | 4.1 (available) |
 

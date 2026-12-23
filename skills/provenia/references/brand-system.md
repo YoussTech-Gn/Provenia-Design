@@ -53,7 +53,7 @@ Write `voice.md` from real sentences the brand has published, or mark it `DESIGN
 - Three habits with an example each, such as "a number before an adjective".
 - Words this brand avoids. Start with empty ones: unlock, elevate, seamless, game-changer; « révolutionner », « à portée de main », « expérience unique ».
 
-Each language is written, not translated word for word. French usually needs more room than English: test layouts with the longer text. French takes a non-breaking space before `: ; ? !` and inside « », accents on capitals, and a decimal comma. English for an international audience avoids idioms that need local knowledge.
+Each language is written, not translated word for word. French usually needs more room than English: test layouts with the longer text. French takes a non-breaking space before `: ; ? !` and inside « », accents on capitals, and a decimal comma. In Arabic choose Modern Standard or one dialect once; digits and marks follow `references/arabic-rtl.md`. English for an international audience avoids idioms that need local knowledge.
 
 ## Fonts
 

@@ -71,7 +71,7 @@ You can get a design review or specification. Implementation and live checks dep
 
 - **Web:** code checks and browser audits at several screen widths, including Arabic/RTL checks. Command-line tools require Node.js 22 or newer. Browser audits also need an existing Chrome, Chromium, Edge or usable Playwright Chromium installation.
 - **React Native / Expo.** Code checks, `render --target android` and `render --target rn-web` are available. E7 captured light, enlarged-text and dark states on a physical API 37 phone. Expo Web rendering leaves native checks `NOT_TESTED`.
-- **Files.** Logos (SVG), fixed-size graphics, email HTML, PDF for print and finished video (picture, sound levels and captions) each have their own check. PDF checks need [Poppler](https://poppler.freedesktop.org/); video checks need [FFmpeg](https://ffmpeg.org/). Email and print also need a real test send or a printer's check, recorded by you.
+- **Files.** Logos (SVG), fixed-size graphics, email HTML, PDF for print and finished video (picture, sound levels and captions) and sound files each have their own check. PDF checks need [Poppler](https://poppler.freedesktop.org/); video and sound checks need [FFmpeg](https://ffmpeg.org/). Email and print also need a real test send or a printer's check, recorded by you.
 - **Not covered:** trademark search, colour on paper, and whether an idea is good. People decide those.
 - **Browser coverage:** audits have been tested with Chrome and Edge. Playwright support is implemented; execution with its browser remains untested.
 

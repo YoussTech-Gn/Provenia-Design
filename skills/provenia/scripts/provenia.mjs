@@ -20,7 +20,7 @@ export const COMMANDS = {
   tokens: "Design tokens (DTCG 2025.10): check, or generate CSS and report drift",
   "email-audit": "HTML email: client-safe layout, images blocked, size and links",
   "print-audit": "Print PDF: trim, bleed, fonts, image resolution and colour (needs Poppler)",
-  "media-audit": "Video: frame, codec, loop, loudness and captions (needs FFmpeg)",
+  "media-audit": "Video: frame, codec, loop, loudness and captions; --audio for a sound file (needs FFmpeg)",
   critic: "Blind comparison of two renders, judged twice with the order swapped",
   gate: "Decide the delivery state from the proof ledger and run artifacts",
   report: "Write .provenia/report.md",
