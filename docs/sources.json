@@ -268,7 +268,14 @@
       "name": "Netflix Timed Text Style Guides",
       "url": "https://partnerhelp.netflixstudios.com/",
       "readAt": "2026-12-23",
-      "usedFor": "English and French reading speed, line length and duration numbers"
+      "usedFor": "English, French and Arabic reading speed, line length and duration numbers"
+    },
+    {
+      "id": "ebu-r128",
+      "name": "EBU R 128",
+      "url": "https://tech-qual.ebu.ch/files/live/sites/tech/files/shared/r/r128v5_0.pdf",
+      "readAt": "2026-12-23",
+      "usedFor": "true peak limit and broadcast loudness target (version 5.0, November 2023)"
     },
     {
       "id": "simple-icons",

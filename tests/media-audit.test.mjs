@@ -99,3 +99,42 @@ test("captions in the other language and long silent stretches are noticed", () 
   assert.equal(likelyOther(fr, "fr"), null); assert.equal(likelyOther(en, "en"), null); assert.equal(likelyOther(en, "wo"), null);
   assert.deepEqual(longestGap([{ start: 1, end: 3 }, { start: 4, end: 5 }], 12), [5, 12]);
 });
+
+test("sound leads: true peak, a voice lost in mono, sound a phone cannot play", { skip: none, timeout: 180000 }, (t) => {
+  const dir = mkdtempSync(join(tmpdir(), "prov-sound-"));
+  t.after(() => rmSync(dir, { recursive: true, force: true }));
+  // Uncompressed sound in MOV, so the numbers do not depend on an encoder.
+  const audit = (name, left, right = left) => {
+    clip(dir, name, "testsrc=size=180x320:rate=25:duration=3", ["-f", "lavfi", "-i", `aevalsrc='${left}${right === null ? "" : `|${right}`}':s=48000:d=3`, ...x264, "-c:a", "pcm_s16le", "-shortest"]);
+    const r = spawnSync(process.execPath, [cli, "media-audit", name, "--aspect", "9:16", "--no-speech", "--json", "--out", "out"], { cwd: dir, encoding: "utf8" });
+    const checks = JSON.parse(r.stdout).checks;
+    return { code: r.status, get: (id) => checks.find((c) => c.id === id), states: ["media-true-peak", "media-mono-fold", "media-small-speaker"].map((id) => checks.find((c) => c.id === id)?.status) };
+  };
+  const wave = (level, hz, phase = "0") => `${level}*sin(${hz}*2*PI*t+${phase})`;
+  assert.deepEqual(audit("in-phase.mov", wave(0.2, 440)).states, ["PASS", "PASS", "PASS"]);
+  assert.deepEqual(audit("inverted.mov", wave(0.2, 440), wave(-0.2, 440)).states, ["PASS", "FAIL", "PASS"]);
+  // The stereo correlation of this one stays positive while its 1500 Hz part disappears in mono.
+  const voice = audit("voice.mov", `${wave(0.25, 110)}+${wave(0.1, 1500)}`, `${wave(0.25, 110)}-${wave(0.1, 1500)}`);
+  assert.deepEqual(voice.states, ["PASS", "FAIL", "PASS"]);
+  assert.equal(voice.get("media-mono-fold").certainty, "lead"); assert.equal(voice.get("media-mono-fold").blocking, false);
+  // A 90 degree shift is ordinary stereo width.
+  assert.deepEqual(audit("shift.mov", wave(0.2, 440), wave(0.2, 440, "PI/2")).states, ["PASS", "PASS", "PASS"]);
+  assert.deepEqual(audit("bass.mov", wave(0.3, 60)).states, ["PASS", "PASS", "FAIL"]);
+  assert.deepEqual(audit("mono.mov", wave(0.2, 440), null).states, ["PASS", "NOT_APPLICABLE", "PASS"]);
+  assert.deepEqual(audit("silent.mov", "0", "0").states, ["PASS", "NOT_APPLICABLE", "NOT_APPLICABLE"]);
+  // Between the samples this tone reads above zero, yet no sample is clipped: a lead, never a stop.
+  const hot = audit("hot.mov", wave(1, 12000, "PI/4"));
+  assert.equal(hot.get("media-true-peak").status, "FAIL"); assert.equal(hot.get("media-true-peak").blocking, false); assert.equal(hot.code, 0);
+});
+
+test("Arabic captions: published reading speed and Arabic marks, only with --lang ar", () => {
+  assert.equal(read(srt([1, 4, "هل أنت جاهز؟"]), "ar").known, true);
+  assert.equal(read(srt([1, 4, "هل أنت جاهز؟ نعم، تفضل."]), "ar").typography.length, 0);
+  assert.match(read(srt([1, 4, "هل أنت جاهز?"]), "ar").typography[0], /؟/);
+  assert.match(read(srt([1, 4, "نعم, تفضل"]), "ar-MA").typography[0], /،/);
+  assert.match(read(srt([1, 4, "هل أنتِ?"]), "ar").typography[0], /؟/);
+  assert.match(read(srt([1, 4, "هل أنت جاهز ؟"]), "ar").typography[0], /space/);
+  assert.equal(read(srt([1, 5, "شاهد What is Next.js? الآن بسعر 2,365"]), "ar").typography.length, 0);
+  assert.equal(read(srt([1, 4, "هل أنت جاهز?"]), "en").typography.length, 0);
+  assert.equal(read(srt([1, 3, "ا".repeat(38)]), "ar").style.length, 0); assert.ok(read(srt([1, 3, "ا".repeat(41)]), "ar").style.length);
+});

@@ -10,7 +10,10 @@ import { checkCaptions, longestGap, parseCaptions } from "../lib/captions.mjs";
 import { createEnvelope, addCheck, addMeasurement, skipAll, writeEnvelope, exitCodeFor, EXIT } from "../lib/envelope.mjs";
 import { anchorDrift, contactSheet, frames, hasFfmpeg, loopSeam, probe, scan } from "../lib/media.mjs";
 
-export const MEDIA_CHECKS = Object.freeze(["media-decodes", "media-dimensions", "media-codec", "media-frame-rate", "media-black-frames", "media-opening", "media-frozen", "media-loudness", "media-captions"]);
+export const MEDIA_CHECKS = Object.freeze(["media-decodes", "media-dimensions", "media-codec", "media-frame-rate", "media-black-frames", "media-opening", "media-frozen", "media-loudness", "media-true-peak", "media-mono-fold", "media-small-speaker", "media-captions"]);
+const SOUND_CHECKS = ["media-loudness", "media-true-peak", "media-mono-fold", "media-small-speaker"];
+// Starting points chosen for Provenia, not a standard. See docs/RESEARCH_LOG.md for the clips behind them.
+const MAX_FOLD_LOSS = 6, MAX_PHONE_LOSS = 10, SILENT = -60;
 const TARGET_LUFS = -14, round = (n) => Math.round(n * 100) / 100;
 const total = (spans) => spans.reduce((n, [a, b]) => n + b - a, 0);
 
@@ -53,11 +56,23 @@ export async function main(argv) {
   add("media-opening", Boolean(first), "the first frame is black, so the feed preview is empty; open on a picture", { blackUntil: first?.[1] ?? 0 }, lead);
   const frozen = seen.frozen.filter(([a, b]) => b - a >= 1.5);
   add("media-frozen", frozen.length > 0, "the picture stands still; confirm each hold is meant", { spans: frozen.slice(0, 20) }, lead);
-  if (!seen.loudness) addCheck(env, { id: "media-loudness", status: "NOT_APPLICABLE", reason: "no-audio" });
+  if (!seen.loudness) for (const id of SOUND_CHECKS) addCheck(env, { id, status: "NOT_APPLICABLE", reason: "no-audio" });
   else {
-    const { integrated, peak } = seen.loudness, silent = !Number.isFinite(integrated) || integrated <= -60;
-    add("media-loudness", silent || Math.abs(integrated - TARGET_LUFS) > 2 || peak > -1, silent ? "the sound track is silent" : `${integrated} LUFS with a ${peak} dBFS true peak; aim near ${TARGET_LUFS} LUFS and stay under -1`, { integrated: silent ? null : integrated, truePeak: Number.isFinite(peak) ? peak : null, target: TARGET_LUFS, basis: "common practice; YouTube, TikTok and Instagram publish no official target" }, lead);
-    if (!silent) addMeasurement(env, { kind: "loudness", value: integrated, unit: "LUFS", class: "MEASURED", method: "FFmpeg ebur128 integrated" });
+    const { integrated, peak, phone, speech, folded } = seen.loudness, quiet = (v) => !Number.isFinite(v) || v <= SILENT, silent = quiet(integrated);
+    add("media-loudness", silent || Math.abs(integrated - TARGET_LUFS) > 2, silent ? "the sound track is silent" : `${integrated} LUFS; aim near ${TARGET_LUFS} LUFS`, { integrated: silent ? null : integrated, target: TARGET_LUFS, basis: "common practice; YouTube, TikTok and Instagram publish no official target" }, lead);
+    add("media-true-peak", peak > -1, `the true peak is ${peak} dBTP; stay under -1, because later encoding can push it into distortion`, { truePeak: Number.isFinite(peak) ? peak : null, limit: -1, basis: "EBU R 128" }, lead);
+    if (info.channels < 2 || quiet(speech)) addCheck(env, { id: "media-mono-fold", status: "NOT_APPLICABLE", reason: info.channels < 2 ? "one-channel" : "no-sound-in-speech-band" });
+    else {
+      const loss = round(speech - folded);
+      add("media-mono-fold", loss > MAX_FOLD_LOSS, `voices and mid sounds lose ${loss} LU when both channels play from one speaker; check for an inverted channel or a stereo widener`, { stereo: speech, folded, loss, limit: MAX_FOLD_LOSS, band: "300-3400 Hz", basis: "DESIGNED threshold" }, lead);
+    }
+    if (silent) addCheck(env, { id: "media-small-speaker", status: "NOT_APPLICABLE", reason: "silent" });
+    else {
+      const loss = round(integrated - phone);
+      add("media-small-speaker", loss > MAX_PHONE_LOSS, "most of this sound is below 200 Hz, which phone speakers barely play; add higher harmonics or another layer", { full: integrated, above200Hz: phone, loss, limit: MAX_PHONE_LOSS, basis: "DESIGNED threshold" }, lead);
+      addMeasurement(env, { kind: "loudness", value: integrated, unit: "LUFS", class: "MEASURED", method: "FFmpeg ebur128 integrated" });
+    }
+    env.limits.push("Sound levels are averages over the whole file, so a short fault can hide. No tool here hears timbre, fit or annoyance: listen on a phone speaker and on headphones.");
   }
 
   if (captions) {

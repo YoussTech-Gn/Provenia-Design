@@ -23,6 +23,15 @@ Adjectives such as "modern" or "clean" are not a structure. Then name the defaul
 
 Image models draw backgrounds and objects. Lettering, logos and numbers are placed afterwards as real type and vectors.
 
+## Type and grid
+
+- Set the size and line height of the running text first. Build the grid from that line height: each module is a whole number of lines high, with one empty line between rows.
+- Running text: 45 to 75 characters a line in one column, about 40 to 50 in several. This is for text people read, not for headlines or a two-line social image.
+- Take the sizes from one ratio and keep it for the whole piece (DESIGNED).
+- Align by eye after the grid: round shapes and quotation marks hang slightly outside the edge, and a triangle in a circle moves towards its point.
+- A grid is broken once, on purpose, by the thing that matters most.
+- Arabic type follows `references/arabic-rtl.md`.
+
 ## Build and check
 
 Make an HTML or SVG artboard with an exact size. Mark the outer element `data-artboard` when it is not `body`. Mark a logo or product that must stay visible `data-key="logo"`. Mark type that is texture, such as a cropped giant letter, `data-decorative`; it is then not read as content, so never use it on words people need.

@@ -1,7 +1,7 @@
-// SRT and WebVTT captions: parsing and reading comfort. Numbers for English and French come from
+// SRT and WebVTT captions: parsing and reading comfort. Numbers for English, French and Arabic come from
 // Netflix's published timed-text guides (read 2026-12-23); they are a craft yardstick, not a law.
 export const LINE_CHARS = 42, MAX_LINES = 2, MIN_SECONDS = 5 / 6, MAX_SECONDS = 7;
-export const READING_SPEED = Object.freeze({ en: 20, fr: 17 }); // characters per second, adult programmes
+export const READING_SPEED = Object.freeze({ en: 20, fr: 17, ar: 20 }); // characters per second, adult programmes
 export const DEFAULT_SPEED = 17;
 
 const seconds = (t) => { const m = /^(?:(\d+):)?(\d{1,2}):(\d{2})[.,](\d{1,3})$/.exec(t.trim()); return m ? Number(m[1] ?? 0) * 3600 + m[2] * 60 + +m[3] + Number(m[4].padEnd(3, "0")) / 1000 : NaN; };
@@ -68,6 +68,12 @@ export function checkCaptions({ cues, errors }, { duration, lang }) {
       const marks = lang.toLowerCase() === "fr-ca" ? /[^\s\u00a0\u202f](?=[:»])|«(?=[^\s\u00a0\u202f])/u : /[^\s\u00a0\u202f?!.…](?=[?!:;»])|«(?=[^\s\u00a0\u202f])/u;
       if (marks.test(words)) typography.push(`${id}: missing space around « » : ; ? or !`);
       else if (/ (?=[?!:;»])|« /.test(words)) typography.push(`${id}: use a non-breaking space (U+202F or U+00A0) so the mark cannot wrap alone`);
+    }
+    if (base === "ar") {
+      // Only a mark that directly follows an Arabic letter or vowel sign: Latin names, links and numbers keep theirs.
+      const latin = /(?<=\p{Script=Arabic}\p{M}*)[?,;]/u.exec(text)?.[0];
+      if (latin) typography.push(`${id}: use ${{ "?": "؟", ",": "،", ";": "؛" }[latin]} instead of ${latin} after Arabic words`);
+      if (/\s[؟،؛]/u.test(text)) typography.push(`${id}: no space before ؟ ، or ؛`);
     }
     if (/\.\.\./.test(text)) typography.push(`${id}: use … instead of three full stops`);
   }

@@ -69,7 +69,8 @@ copied from it; the changes are listed in its line above.
   original JavaScript implementation cross-checked against the existing Python helper.
 - Design Tokens Format and Color modules 2025.10: token file structure, colour and dimension values; a
   W3C Community Group report.
-- Netflix Timed Text Style Guides: English and French reading speed, line length and duration numbers.
+- Netflix Timed Text Style Guides: English, French and Arabic reading speed, line length and duration numbers.
+- EBU R 128: true peak limit and broadcast loudness target.
 - Simple Icons 16.41.0: calibration of mark checks only; no icon is included in this repository.
 
 ## Family

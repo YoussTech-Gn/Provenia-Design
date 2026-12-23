@@ -17,23 +17,30 @@ export function probe(file) {
     codec: video.codec_name, pixels: video.pix_fmt, alpha: /^(yuva|rgba|bgra|argb|abgr|gbrap|ya)/.test(video.pix_fmt ?? "") || video.tags?.alpha_mode === "1" || video.tags?.ALPHA_MODE === "1",
     width: turn ? video.height : video.width, height: turn ? video.width : video.height, square: !video.sample_aspect_ratio || ["1:1", "0:1"].includes(video.sample_aspect_ratio),
     fps: rate(video.avg_frame_rate), baseFps: rate(video.r_frame_rate), duration: Number(data.format.duration ?? video.duration ?? 0), container: data.format.format_name,
-    audio: data.streams.some((s) => s.codec_type === "audio"), subtitles: data.streams.some((s) => s.codec_type === "subtitle"),
+    audio: data.streams.some((s) => s.codec_type === "audio"), channels: data.streams.find((s) => s.codec_type === "audio")?.channels ?? 0, subtitles: data.streams.some((s) => s.codec_type === "subtitle"),
   };
 }
 
+// Loudness of the sound as delivered; above 200 Hz, about what a phone speaker plays; and of the
+// speech band before and after both channels are added together.
+const SOUND = "[0:a:0]asplit=3[a][b][c];[a]ebur128@full=peak=true[full];[b]highpass=f=200,highpass=f=200,ebur128@phone[phone];"
+  + "[c]aformat=channel_layouts=stereo,highpass=f=300,lowpass=f=3400,asplit=2[d][e];[d]ebur128@speech[speech];"
+  + "[e]pan=stereo|c0=0.5*c0+0.5*c1|c1=0.5*c0+0.5*c1,ebur128@folded[folded]";
+
 // One full decode: errors, black and frozen spans, loudness.
 export function scan(file, info) {
-  const args = ["-hide_banner", "-nostats", "-xerror", "-i", asFile(file), "-map", "0:v:0", "-vf", "blackdetect=d=0.05:pix_th=0.10,freezedetect=n=-60dB:d=1.5"];
-  if (info.audio) args.push("-map", "0:a:0", "-af", "ebur128=peak=true");
+  const picture = "[0:v:0]blackdetect=d=0.05:pix_th=0.10,freezedetect=n=-60dB:d=1.5[v]";
+  const args = ["-hide_banner", "-nostats", "-xerror", "-i", asFile(file), "-filter_complex", info.audio ? `${picture};${SOUND}` : picture];
+  for (const out of info.audio ? ["v", "full", "phone", "speech", "folded"] : ["v"]) args.push("-map", `[${out}]`);
   const r = run("ffmpeg", [...args, "-f", "null", "-"], { encoding: "utf8" });
   const log = r.stderr, spans = (re) => [...log.matchAll(re)].map((m) => [Number(m[1]), Number(m[2])]);
   const starts = [...log.matchAll(/freeze_start: ([\d.]+)/g)].map((m) => Number(m[1])), ends = [...log.matchAll(/freeze_end: ([\d.]+)/g)].map((m) => Number(m[1]));
-  const summary = log.slice(log.lastIndexOf("Summary:"));
-  const level = (re) => { const v = re.exec(summary)?.[1]; return v === undefined ? null : v === "-inf" ? -Infinity : Number(v); };
+  const summary = (name) => { const at = log.search(new RegExp(`\\[ebur128@${name} @ [^\\]]+\\] Summary:`)); return at < 0 ? "" : log.slice(at).split(/\n\[/)[0]; };
+  const level = (name, re = /I:\s+(-?[\d.]+|-inf) LUFS/) => { const v = re.exec(summary(name))?.[1]; return v === undefined ? null : v === "-inf" ? -Infinity : Number(v); };
   return {
     ok: r.status === 0, error: r.status === 0 ? null : log.trim().split("\n").at(-1),
     black: spans(/black_start:([\d.]+) black_end:([\d.]+)/g), frozen: starts.map((s, i) => [s, ends[i] ?? info.duration]),
-    loudness: info.audio && log.includes("Summary:") ? { integrated: level(/I:\s+(-?[\d.]+|-inf) LUFS/), peak: level(/Peak:\s+(-?[\d.]+|-inf) dBFS/) } : null,
+    loudness: info.audio && summary("full") ? { integrated: level("full"), peak: level("full", /Peak:\s+(-?[\d.]+|-inf) dBFS/), phone: level("phone"), speech: level("speech"), folded: level("folded") } : null,
   };
 }
 
