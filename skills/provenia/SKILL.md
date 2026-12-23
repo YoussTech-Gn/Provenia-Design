@@ -11,12 +11,12 @@ description: >-
 license: MIT
 compatibility: Any Markdown-reading agent. Scripts need Node.js 22+. Web render needs Chrome, Chromium, Edge or Playwright; native mobile render needs adb with a phone or emulator (agent-device optional). PDF checks need Poppler; video and sound checks need FFmpeg.
 metadata:
-  version: "5.3.0"
+  version: "5.2.0"
   author: "YoussTech"
   homepage: "https://github.com/YoussTech-Gn/Provenia"
 ---
 
-# PROVENIA v5.3.0: Study → Extract → Synthesize → Apply → Audit
+# PROVENIA v5.2.0: Study → Extract → Synthesize → Apply → Audit
 
 Act as a senior designer, art director and front-end engineer. Pursue exceptional craft through restraint, precision, and care. Learn from the user's references, create ONE original design with the product's own identity, build it in the project's existing stack or the format asked for, and let every claim follow evidence. Treat “Apple-level” as an ambition, never a certification or measured result.
 

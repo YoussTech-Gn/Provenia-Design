@@ -88,11 +88,11 @@ Unverified: whether Kinetia and Lumeni accept envelopes with the new surface nam
 | V52-3 | No loudness target, duration limit or DC offset check for sound files | The file is mixed later; the tool cannot tell a tap from a confirmation; an offset is heard as a click, which `audio-edges` finds |
 | V52-4 | The new lines for video, logo animation and sound timing are not shipped; the brand sheet lines are | 5.1 won all four motion briefs and 5.2 both brand sheets in the blind comparison (`evals/08`) |
 
-## 5.3 (2026-12-23)
+## 5.3, not released (2026-12-23)
 
 | ID | Decision | Why |
 |---|---|---|
-| V53-1 | The new logo guidance (match by shape, nine sketches, choose twice) is withdrawn; `brand-mark.md` is the 5.2 text | It failed `evals/09` twice: over eight logos 5.3 was chosen three times, 5.2 four times, one tie |
-| V53-2 | `mark-sheet` writes no envelope and the gate ignores it | A sketch is not evidence about a deliverable |
+| V53-1 | The new logo guidance (match by shape, nine sketches, choose twice) is not released | It failed `evals/09` twice: over eight logos 5.3 was chosen three times, 5.2 four times, one tie |
+| V53-2 | The `mark-sheet` command and the line that a brand signature needs a shape are not released either | The command served the withdrawn guidance; the line won one set of posts and lost one |
 | V53-3 | No library of creativity methods, no random seeds, no scores | Published tests: elaborate method prompts did not raise novelty, far analogies did not help models on average, and a model's creativity score hardly follows people's |
 | V53-4 | Not adopted from the outside brief: cuts per minute, retention targets, fixed scale ratios, grain on every video, tool prices | Unnamed data, or recipes that make brands look alike, or facts that age in weeks |

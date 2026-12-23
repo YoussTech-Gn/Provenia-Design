@@ -1,6 +1,6 @@
 # E12
 
-**Status:** both rounds run on 2026-12-23. Criterion 1 `FAIL` twice; the logo guidance was removed.
+**Status:** both rounds run on 2026-12-23. Criterion 1 `FAIL` twice; 5.3 was not released, so 5.2 stays the current version.
 
 **Question:** does version 5.3 lead to more creative logos than version 5.2 that stay as clear, and to brands that are recognised without their logo?
 
@@ -41,7 +41,7 @@ One run per version, order hidden, one judge who did not run the agents.
 | 2b Tidewell posts | 5.2 | not asked |
 
 - Criterion 1 fails: 5.3 was chosen for two of four logos and called more creative for one of four.
-- Criterion 2: one set each, so the line about the signature stays. This does not show that it helps.
+- Criterion 2: one set each, so the line about the signature passed the rule without showing that it helps.
 - The judge picked the second option in all six choices, and 5.3 stood second in three of them. A position habit cannot be told apart from taste in this round.
 
 What the working files show for the two lost logos:
@@ -74,3 +74,7 @@ Same method and criterion 1, revised 5.3 against 5.2. If it fails, the logo guid
 - Criterion 1 fails again: chosen for one of four, more creative for two of four. `brand-mark.md` returns to the 5.2 text.
 - Over both rounds and eight logos: chosen 5.3 three, 5.2 four, one tie; more creative 5.3 three, 5.2 four, one tie. These numbers show no advantage for either text.
 - For Orsa both versions drew the same idea, a bear in profile that is an armchair.
+
+## Outcome
+
+YoussTech chose to keep 5.2. The draft text, the `mark-sheet` command that drew sketches on one page, and the signature line stay in the history of pull request 32.

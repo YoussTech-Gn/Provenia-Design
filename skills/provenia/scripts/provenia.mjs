@@ -17,7 +17,6 @@ export const COMMANDS = {
   render: "Browser audit (--target web, rn-web or graphic) or Android adb audit (--target android; synthetic integration tests)",
   lint: "Static token, RTL, anti-slop, accessibility, motion and React Native rules",
   "mark-audit": "Logo SVG: file safety, visibility, clipping and small-size legibility",
-  "mark-sheet": "Logo sketches on one numbered page, to choose from drawings",
   tokens: "Design tokens (DTCG 2025.10): check, or generate CSS and report drift",
   "email-audit": "HTML email: client-safe layout, images blocked, size and links",
   "print-audit": "Print PDF: trim, bleed, fonts, image resolution and colour (needs Poppler)",

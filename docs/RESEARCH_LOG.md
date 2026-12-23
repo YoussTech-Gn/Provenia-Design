@@ -200,7 +200,7 @@ Read for guidance that lost its comparison (`evals/08`) and is not in the skill:
 - [Brasel and Hagtvedt, "Living brands"](https://ideas.repec.org/a/spr/joamsc/v44y2016i5d10.1007_s11747-015-0449-2.html) (2016, abstract read): a logo's movement should fit the brand.
 - Secondary pages on [Block, *The Visual Story*](https://cloud.wikis.utexas.edu/wiki/spaces/rtf318/pages/80021989): more contrast, more intensity. The book was not opened.
 
-## 5.3 research (read 2026-12-23)
+## 5.3 research (read 2026-12-23, version not released)
 
 Repositories were read as web pages, partly through summaries; none was run and no file was copied.
 
