@@ -7,7 +7,7 @@ Read for video files and rendered loops. Surface `video`; evidence from `media-a
 Do not generate or render until this exists and the user has accepted any cost:
 
 1. **Promise.** What the viewer gets, in one sentence.
-2. **Shot table.** Time, picture, what changes, words on screen, words spoken, sound. The first two seconds show the subject itself, not a logo. A row whose "what changes" says only that text or a number changed is not a new shot. Mark the one beat that must feel strongest. It gets the largest change of size, tone, colour or speed, and the beat before it stays calmer. The opening must still catch the eye.
+2. **Shot table.** Time, picture, what changes, words on screen, words spoken, sound. The first two seconds show the subject itself, not a logo. A row whose "what changes" says only that text or a number changed is not a new shot.
 3. **Voice.** Spoken sentences in the brand voice, read aloud and timed. Write French and English versions separately: French usually takes longer to say, so cut words, do not speed up the voice.
 4. **Rights.** Source and licence of music, footage, fonts and voices.
 
@@ -27,7 +27,6 @@ Before sound, export a contact sheet with about two frames per second. Cover the
 
 ## Direct
 
-- For a piece over about 10 seconds, draw three stills first: the opening, the strongest beat and the end. Look at them side by side and correct them before animating (DESIGNED).
 - One idea and one moving hero per shot. The eye needs one place to go.
 - Prefer cuts between shots. Use a transition only when it explains a relation.
 - Things arrive fast and settle softly; a change of position reads better than a fade alone. Avoid bounce unless the subject bounces.
@@ -46,7 +45,7 @@ For when the animated logo is the deliverable. An explainer still does not open 
 2. **Find the story in the drawing.** Ask what the things in the mark do in life, and what happens just before the picture that the logo shows. That event is the animation, and the logo is its last moment. It should belong to no other mark. A fade with a scale, a shine, a burst of particles, or parts that only slide into place fit every logo and say nothing.
 3. **Give it a small world.** With about four seconds or more, start inside the scene: closer, larger or cropped, with the mark's own shapes acting as place, object and force. Let something happen to the main part, then let the world shrink or settle into the mark. Use only shapes and colours that the logo has, or that clearly grow out of them. Under three seconds keep one event and no scene.
 4. **Cause and effect all the way to the name.** Each part moves because another part touched, carried, pushed or released it. The name is brought in by the same event, not by a separate effect afterwards.
-5. **Finish the movement.** Give parts weight: a small preparation, a fast change, a soft arrival with one small reaction in what they touch. Loose parts lag behind what carries them. Parts that all share one curve look mechanical. Match the way it moves to what the brand promises: a mark that seems to move by its own will suits a lively brand; one that sells stability, such as a bank or an insurer, needs calm and predictable movement. Then step through the middle frame by frame: no jump, no tangle, no shape that changes size or line weight by accident, and nothing cut by the frame edge without intent.
+5. **Finish the movement.** Give parts weight: a small preparation, a fast change, a soft arrival with one small reaction in what they touch. Loose parts lag behind what carries them. Parts that all share one curve look mechanical. Then step through the middle frame by frame: no jump, no tangle, no shape that changes size or line weight by accident, and nothing cut by the frame edge without intent.
 6. **Fit the time given.** Leave the finished logo still for at least 0.8 s, and about a quarter of the piece at most (DESIGNED). Most of the rest belongs to the story. It must be readable to someone who looks up late.
 
 Before sound, look at a contact sheet of five frames per second. If the first half could be described as "the parts of the logo arrive", return to step 2.

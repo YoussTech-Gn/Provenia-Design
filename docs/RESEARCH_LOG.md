@@ -193,3 +193,9 @@ Measured here with FFmpeg 6.1.1. EBU R 128 measures loudness in blocks of 400 ms
 | 80 ms tone at 60 Hz | 19 LU lost above 200 Hz |
 
 `audio-edges` starts at 20 dB. Over the 27 files `--audio` gave three leads: the test signal's edges and two true peaks above -1 dBTP. Ten finished videos gave the same checks as version 5.1.0.
+
+Read for guidance that lost its comparison (`evals/08`) and is not in the skill:
+
+- [ITU-R BT.1359-1](https://www.itu.int/dms_pubrec/itu-r/rec/bt/R-REC-BT.1359-1-199811-I!!PDF-E.pdf) (1998): sound is noticed about 45 ms early or 125 ms late.
+- [Brasel and Hagtvedt, "Living brands"](https://ideas.repec.org/a/spr/joamsc/v44y2016i5d10.1007_s11747-015-0449-2.html) (2016, abstract read): a logo's movement should fit the brand.
+- Secondary pages on [Block, *The Visual Story*](https://cloud.wikis.utexas.edu/wiki/spaces/rtf318/pages/80021989): more contrast, more intensity. The book was not opened.

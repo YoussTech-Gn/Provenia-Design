@@ -9,14 +9,13 @@ The skill file title carries the version; this changelog records each release.
 
 Git history starts on 2026-12-01 with two commits: `dd9ddec` (usage guide) and `6b4e090` (the skill file). No earlier release, and no 3.0 or 3.1 text, is stored in this repository.
 
-## [Unreleased]
+## [5.2.0] - 2026-12-23
+
+Sound files get their own check, and brand sheets treat a colour on light and on dark separately. The guidance for video, logo animation and sound timing stays as in 5.1.0: the new lines lost a blind comparison and were removed (`evals/08`).
 
 ### Added
 
 - Surface `audio` and `media-audit <file> --audio`: sound files without a picture, down to a few milliseconds. Blocking: `audio-decodes`, `audio-audible`. Leads: `audio-true-peak`, `audio-edges`, `audio-small-speaker`, `audio-mono-fold`. The envelope, config and proof schemas accept `audio`; a tool that validates the old list must widen it.
-
-- Video: one strongest beat in the shot table, three stills before animating, and movement of a logo that fits what the brand promises.
-- Sound: late is safer than early, and the next scene's sound may lead its picture.
 - Colour: a brand colour has its own value on light and on dark surfaces.
 - Small: optional questions about name, dislikes and tagline in a logo brief; the Arabic register in a brand voice.
 

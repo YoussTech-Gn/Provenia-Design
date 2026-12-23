@@ -9,8 +9,7 @@ Silence is the default. Write one line per sound: the event it reports, and what
 ## Sound for video
 
 - Start with the voice, if there is one. The music drops while someone speaks, and no effect covers a word.
-- Place effects on the moments that matter: the action, its reaction, the result. Put each on the frame where the change is visible. If that is not possible, slightly late is safer than early: people notice sound that comes about 45 ms early, but only about 125 ms late.
-- At a change of scene, the sound of the next scene may begin just before its picture. Never do this with a hit.
+- Place effects on the moments that matter: the action, its reaction, the result. Put each on the frame where the change is visible.
 - Use a few sounds that belong together: one key, one kind of material, one room.
 - Change something when the story changes. A short silence before the result makes it larger.
 - End on purpose, with the picture.

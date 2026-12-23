@@ -1,6 +1,6 @@
 # E11
 
-**Status:** `NOT_RUN`.
+**Status:** run once on 2026-12-23, by YoussTech as judge. 5.2 did not pass; its video and logo animation lines were removed.
 
 **Question:** do the guidance changes of version 5.2 lead to better work than version 5.1 for explainers, logo animation and brand sheets?
 
@@ -28,3 +28,18 @@ The checks for sound files are covered by tests, not by this scenario.
 3. The lines for one kind of work are judged together. The result cannot say which of them helped.
 
 Six choices and one judge show a direction, not a statistic.
+
+**Result, 2026-12-23.** One run per version, order hidden. No reasons were given.
+
+| Brief | Preferred |
+|---|---|
+| 1a Tontine video | 5.1 |
+| 1b Cold room video | 5.1 |
+| 2a Balafo animation | 5.1 |
+| 2b Socle animation | 5.1 |
+| 3a Kôrô brand sheet | 5.2 |
+| 3b Noctis brand sheet | 5.2 |
+
+5.2 was preferred in two of six, so criterion 1 fails. By criterion 2 the lines for explainers and logo animation were removed: the strongest beat, the three stills, movement that fits the brand's promise, late safer than early, and the next scene's sound before its picture. `video.md` is again the 5.1.0 text; `sound.md` differs from it only on `--audio`. The brand sheet lines stay.
+
+The released combination (5.1 motion guidance, new brand sheet lines) was not compared as a whole. Both 5.1 sheets had already used a lighter accent on dark without the new line, so that line may not be what won.

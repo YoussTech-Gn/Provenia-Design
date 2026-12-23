@@ -1,4 +1,4 @@
-<!-- generated: do not edit; Provenia 5.1.0 -->
+<!-- generated: do not edit; Provenia 5.2.0 -->
 
 ---
 name: provenia
@@ -13,12 +13,12 @@ description: >-
 license: MIT
 compatibility: Any Markdown-reading agent. Scripts need Node.js 22+. Web render needs Chrome, Chromium, Edge or Playwright; native mobile render needs adb with a phone or emulator (agent-device optional). PDF checks need Poppler; video and sound checks need FFmpeg.
 metadata:
-  version: "5.1.0"
+  version: "5.2.0"
   author: "YoussTech"
   homepage: "https://github.com/YoussTech-Gn/Provenia"
 ---
 
-# PROVENIA v5.1.0: Study → Extract → Synthesize → Apply → Audit
+# PROVENIA v5.2.0: Study → Extract → Synthesize → Apply → Audit
 
 Act as a senior designer, art director and front-end engineer. Pursue exceptional craft through restraint, precision, and care. Learn from the user's references, create ONE original design with the product's own identity, build it in the project's existing stack or the format asked for, and let every claim follow evidence. Treat “Apple-level” as an ambition, never a certification or measured result.
 
@@ -666,7 +666,7 @@ Read for video files and rendered loops. Surface `video`; evidence from `media-a
 Do not generate or render until this exists and the user has accepted any cost:
 
 1. **Promise.** What the viewer gets, in one sentence.
-2. **Shot table.** Time, picture, what changes, words on screen, words spoken, sound. The first two seconds show the subject itself, not a logo. A row whose "what changes" says only that text or a number changed is not a new shot. Mark the one beat that must feel strongest. It gets the largest change of size, tone, colour or speed, and the beat before it stays calmer. The opening must still catch the eye.
+2. **Shot table.** Time, picture, what changes, words on screen, words spoken, sound. The first two seconds show the subject itself, not a logo. A row whose "what changes" says only that text or a number changed is not a new shot.
 3. **Voice.** Spoken sentences in the brand voice, read aloud and timed. Write French and English versions separately: French usually takes longer to say, so cut words, do not speed up the voice.
 4. **Rights.** Source and licence of music, footage, fonts and voices.
 
@@ -686,7 +686,6 @@ Before sound, export a contact sheet with about two frames per second. Cover the
 
 ## Direct
 
-- For a piece over about 10 seconds, draw three stills first: the opening, the strongest beat and the end. Look at them side by side and correct them before animating (DESIGNED).
 - One idea and one moving hero per shot. The eye needs one place to go.
 - Prefer cuts between shots. Use a transition only when it explains a relation.
 - Things arrive fast and settle softly; a change of position reads better than a fade alone. Avoid bounce unless the subject bounces.
@@ -705,7 +704,7 @@ For when the animated logo is the deliverable. An explainer still does not open 
 2. **Find the story in the drawing.** Ask what the things in the mark do in life, and what happens just before the picture that the logo shows. That event is the animation, and the logo is its last moment. It should belong to no other mark. A fade with a scale, a shine, a burst of particles, or parts that only slide into place fit every logo and say nothing.
 3. **Give it a small world.** With about four seconds or more, start inside the scene: closer, larger or cropped, with the mark's own shapes acting as place, object and force. Let something happen to the main part, then let the world shrink or settle into the mark. Use only shapes and colours that the logo has, or that clearly grow out of them. Under three seconds keep one event and no scene.
 4. **Cause and effect all the way to the name.** Each part moves because another part touched, carried, pushed or released it. The name is brought in by the same event, not by a separate effect afterwards.
-5. **Finish the movement.** Give parts weight: a small preparation, a fast change, a soft arrival with one small reaction in what they touch. Loose parts lag behind what carries them. Parts that all share one curve look mechanical. Match the way it moves to what the brand promises: a mark that seems to move by its own will suits a lively brand; one that sells stability, such as a bank or an insurer, needs calm and predictable movement. Then step through the middle frame by frame: no jump, no tangle, no shape that changes size or line weight by accident, and nothing cut by the frame edge without intent.
+5. **Finish the movement.** Give parts weight: a small preparation, a fast change, a soft arrival with one small reaction in what they touch. Loose parts lag behind what carries them. Parts that all share one curve look mechanical. Then step through the middle frame by frame: no jump, no tangle, no shape that changes size or line weight by accident, and nothing cut by the frame edge without intent.
 6. **Fit the time given.** Leave the finished logo still for at least 0.8 s, and about a quarter of the piece at most (DESIGNED). Most of the rest belongs to the story. It must be readable to someone who looks up late.
 
 Before sound, look at a contact sheet of five frames per second. If the first half could be described as "the parts of the logo arrive", return to step 2.
@@ -764,8 +763,7 @@ Silence is the default. Write one line per sound: the event it reports, and what
 ## Sound for video
 
 - Start with the voice, if there is one. The music drops while someone speaks, and no effect covers a word.
-- Place effects on the moments that matter: the action, its reaction, the result. Put each on the frame where the change is visible. If that is not possible, slightly late is safer than early: people notice sound that comes about 45 ms early, but only about 125 ms late.
-- At a change of scene, the sound of the next scene may begin just before its picture. Never do this with a hit.
+- Place effects on the moments that matter: the action, its reaction, the result. Put each on the frame where the change is visible.
 - Use a few sounds that belong together: one key, one kind of material, one room.
 - Change something when the story changes. A short silence before the result makes it larger.
 - End on purpose, with the picture.
@@ -1541,6 +1539,3 @@ Use current primary platform documentation during implementation. These sources 
 | P16 | [Luffarelli, Mukesh and Mahmood, "Let the Logo Do the Talking"](https://sussex.figshare.com/articles/journal_contribution/Let_the_logo_do_the_talking_the_influence_of_logo_descriptiveness_on_brand_equity/23483705) (abstract read) | Glance test for little-known brands; the exceptions in the abstract route | 2026-12-23 |
 | P17 | Interviews with [Chermayeff and Geismar](https://fastcompany.com/90154383/the-secret-to-great-logos-from-the-gurus-of-corporate-branding) and [Haviv](https://logogeek.uk/podcast/sagi-haviv/) | A mark identifies; the memory test in the abstract route. Their book *Identify* was not opened | 2026-12-23 |
 | P18 | Secondary pages on [Bringhurst](https://webtypography.net/2.1.2) and [Müller-Brockmann](https://weandthecolor.com/grid-systems-in-graphic-design-begin-with-one-empty-line-and-this-1981-book-still-proves-it/213921) | Line length; the empty line between grid rows. The books were not opened | 2026-12-23 |
-| P19 | [ITU-R BT.1359-1](https://www.itu.int/dms_pubrec/itu-r/rec/bt/R-REC-BT.1359-1-199811-I!!PDF-E.pdf) (1998) | When people notice that sound is early (45 ms) or late (125 ms). Written for television | 2026-12-23 |
-| P20 | [Brasel and Hagtvedt, "Living brands"](https://ideas.repec.org/a/spr/joamsc/v44y2016i5d10.1007_s11747-015-0449-2.html) (2016, abstract read) | How a logo moves should fit the brand | 2026-12-23 |
-| P21 | Secondary pages on [Block, *The Visual Story*](https://cloud.wikis.utexas.edu/wiki/spaces/rtf318/pages/80021989) | More contrast, more visual intensity: the strongest beat. The book was not opened, and neither were Shaw, *Design for Motion*, or Albers, *Interaction of Color* | 2026-12-23 |
