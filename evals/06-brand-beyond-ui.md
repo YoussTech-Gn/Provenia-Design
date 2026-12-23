@@ -1,6 +1,6 @@
 # E9
 
-**Status:** not run. No result may be quoted from this file.
+**Status:** run once on 2026-12-23 and not passed: 5.0 was preferred in three of six briefs. Lost briefs: 1, 5 and 6. Quote it only with its limits: one judge, one run per version.
 
 **Question:** does version 5.0 lead to better work than version 4.1 for files beyond interfaces?
 

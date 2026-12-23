@@ -7,11 +7,23 @@ Read for video files and rendered loops. Surface `video`; evidence from `media-a
 Do not generate or render until this exists and the user has accepted any cost:
 
 1. **Promise.** What the viewer gets, in one sentence.
-2. **Shot table.** Time, picture, words on screen, words spoken, sound. The first two seconds show the subject itself, not a logo.
+2. **Shot table.** Time, picture, what changes, words on screen, words spoken, sound. The first two seconds show the subject itself, not a logo. A row whose "what changes" says only that text or a number changed is not a new shot.
 3. **Voice.** Spoken sentences in the brand voice, read aloud and timed. Write French and English versions separately: French usually takes longer to say, so cut words, do not speed up the voice.
 4. **Rights.** Source and licence of music, footage, fonts and voices.
 
 Then name the default for the format (logo reveal, floating cards, words popping on every beat) and choose what this product can show that others cannot.
+
+## Let the motion explain
+
+An explainer is not an illustrated page with a moving background. Turn the picture off in your mind: if the captions alone tell the whole story, the motion is decoration.
+
+- **Find the transformation.** Choose one or two simple shapes that can become each thing the story needs: object, control, measure, result. Each change of shape must say something true, such as "this turned into that". Write the chain down before drawing.
+- **Change the whole frame when the state changes.** Give each part of the story its own composition, scale or ground colour. A short piece that keeps one layout from start to end feels like a single slide.
+- **Show cause, then effect.** A visible action, the reaction it causes, then the result, each with its own beat.
+- **Vary the rhythm.** Fast change, then a hold long enough to read, then change again. In the holds one element that matters may keep moving; a drifting background does not count.
+- **Animate the hard frames.** Look at the middle of every change, not only at its start and end. The halfway picture should also be well drawn, with nothing fading over something unrelated.
+
+Before sound, export a contact sheet with about two frames per second. Cover the words: the story should still be readable, and neighbouring rows should look different. If half of the sheet looks alike, return to the shot table.
 
 ## Direct
 
@@ -24,6 +36,12 @@ Then name the default for the format (logo reveal, floating cards, words popping
 - Plan one 9:16 master inside the `vertical` safe zone, then recompose for other formats. Do not just crop.
 
 Build with what the project has. HTML-to-video tools such as HyperFrames (Apache-2.0) keep type and tokens exact; Remotion needs a paid licence for larger companies. Name the capability needed, not a vendor: video services open and close within months. Save every generated file locally the same day.
+
+## Voice and sound
+
+A spoken line helps an explainer. When no voice is supplied, look for one before going silent: a local text-to-speech package, a voice in a package registry, or a service the user already has. Record its licence, label the voice as synthetic, and ask for a native listener. Transcribe the result when you can: a word that is misheard needs new wording. Leave the voice out when the user wants that or when the search found nothing usable, and say which it was.
+
+Put sound on the moments that matter, such as the action and the result, and lower the music under speech. The piece must still work with no sound.
 
 ## Captions
 

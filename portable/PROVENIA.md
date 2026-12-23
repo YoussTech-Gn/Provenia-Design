@@ -427,14 +427,17 @@ Read for any logo work. The delivered SVG belongs to surface `mark`; `mark-audit
 3. **Study the category.** Record what the competitors share. Marks are studied for structure and never copied.
 4. **Write 8 to 10 one-sentence ideas** across at least two mark types (wordmark, letterform, symbol, combined, emblem). Keep three that differ in idea, not in colour. Each combines at most two devices.
 5. **Swap test.** Put a competitor's name beside the mark. If nothing feels wrong, the idea is not specific enough.
+6. **Glance test.** Someone who sees the mark for two seconds, without a caption, should name at least one thing the brand is or does. Being unusual never excuses being unclear: if the idea needs your sentence to be seen, redraw it or drop it. When the mark joins two things, both must be recognisable on their own, as drawn objects. A thing suggested only by gaps, cuts or cropping usually disappears.
 
 Colour and shape have no universal meanings. Treat a cultural reading as a hypothesis for people from that audience to confirm.
 
 ## Draw
 
 - Start in one flat colour. Colour may add to a silhouette that works; it cannot repair one that does not.
+- Spend the second colour on the part that carries the meaning. Splitting one object into two colours makes people see two objects.
 - Use a clean `viewBox`, a few deliberate nodes, `fill-rule="evenodd"` for counters, and paths instead of live text.
 - Correct by eye after geometry: round and pointed forms overshoot the baseline slightly; horizontals are a little thinner than verticals; centring is optical, not by bounding box.
+- **Symbol and wordmark are one drawing.** Compare several typefaces beside the finished symbol, not alone, and choose by measured kinship: stem against the symbol's main stroke, the same kind of corner and stroke ending, similar width and curve tension. Then adjust letters where the two still disagree. Align the symbol to the baseline, x-height or cap height, and make neither look like a caption for the other. A correct font that shares nothing with the symbol is a fault, even when it is easy to read.
 - Letters: keep them legible as letters first. Check spacing of every pair in the wordmark. In French names keep accents, cedillas and ligatures, also in capitals (É, Ç, Œ), and give them room in the line.
 - Connected scripts such as Arabic keep their joins, dots and proportions. Applies only when the brand uses one.
 - An image model may help explore. Redraw the chosen idea as vectors; never deliver an auto-trace. Never trust lettering drawn by an image model.
@@ -452,6 +455,8 @@ Colour and shape have no universal meanings. Treat a cultural reading as a hypot
 | `mark-effects`, `mark-colours`, `mark-complexity` | Leads: gradients, many colours, very many nodes |
 
 About four in ten published brand icons fail the 16 px lead, so it is not a fault in itself. It says the mark needs a simplified small version: fewer parts, wider gaps, heavier strokes.
+
+Then do the glance test on the one-colour symbol alone, at about 120 px. If a fresh helper that has not seen the brief is available, show it only that picture and ask what it sees and what such a company might do. Otherwise write down the first three nouns a stranger would say. If the subject of the brand is not among them, return to the drawing. This is an opinion, not evidence.
 
 The tool cannot see accidental readings, similarity to another brand or whether an idea is good. Read the mirrored and blurred rows of the sheet, compare it beside the competitors at equal size, and label the opinion as a reviewer assessment.
 
@@ -511,6 +516,18 @@ provenia tokens check brand.tokens.json --css src/tokens.css
 `check` fails on a broken structure, value or reference, and when the CSS was edited by hand. Set `config.brand.tokens` to the token file and the gate requires a current check. If the project already has a styling system, map the tokens into it; never add a second one.
 
 Each token still needs its proof-ledger entry. The generated CSS name gives the ledger id: `--semantic-accent` is `semantic-accent`.
+
+## The brand sheet
+
+A one-page sheet is used by someone who is building the next screen. They look things up; they do not read it from top to bottom.
+
+- Every colour has its own swatch with the same four facts in the same places: role, name, value, and the exact token to type. Give area by importance: the main colour is the largest. A value without its token name is only half useful.
+- Show contrast where text sits on the colour. Group status colours together.
+- Show each type style as a real line in the product's words, next to its role, font, weight and size.
+- Put the parts together once in a small, believable product view, framed so that it is clearly an example.
+- Give three to five rules of use beside that view, each with its reason. Leave out rules the source does not support, or label them as yours.
+- Draw space, corners and lines at real size. Label a scale if you must change it.
+- Keep one grid from the header to the last row, so that the eye finds a section by its place.
 
 ## Voice
 
@@ -633,11 +650,23 @@ Read for video files and rendered loops. Surface `video`; evidence from `media-a
 Do not generate or render until this exists and the user has accepted any cost:
 
 1. **Promise.** What the viewer gets, in one sentence.
-2. **Shot table.** Time, picture, words on screen, words spoken, sound. The first two seconds show the subject itself, not a logo.
+2. **Shot table.** Time, picture, what changes, words on screen, words spoken, sound. The first two seconds show the subject itself, not a logo. A row whose "what changes" says only that text or a number changed is not a new shot.
 3. **Voice.** Spoken sentences in the brand voice, read aloud and timed. Write French and English versions separately: French usually takes longer to say, so cut words, do not speed up the voice.
 4. **Rights.** Source and licence of music, footage, fonts and voices.
 
 Then name the default for the format (logo reveal, floating cards, words popping on every beat) and choose what this product can show that others cannot.
+
+## Let the motion explain
+
+An explainer is not an illustrated page with a moving background. Turn the picture off in your mind: if the captions alone tell the whole story, the motion is decoration.
+
+- **Find the transformation.** Choose one or two simple shapes that can become each thing the story needs: object, control, measure, result. Each change of shape must say something true, such as "this turned into that". Write the chain down before drawing.
+- **Change the whole frame when the state changes.** Give each part of the story its own composition, scale or ground colour. A short piece that keeps one layout from start to end feels like a single slide.
+- **Show cause, then effect.** A visible action, the reaction it causes, then the result, each with its own beat.
+- **Vary the rhythm.** Fast change, then a hold long enough to read, then change again. In the holds one element that matters may keep moving; a drifting background does not count.
+- **Animate the hard frames.** Look at the middle of every change, not only at its start and end. The halfway picture should also be well drawn, with nothing fading over something unrelated.
+
+Before sound, export a contact sheet with about two frames per second. Cover the words: the story should still be readable, and neighbouring rows should look different. If half of the sheet looks alike, return to the shot table.
 
 ## Direct
 
@@ -650,6 +679,12 @@ Then name the default for the format (logo reveal, floating cards, words popping
 - Plan one 9:16 master inside the `vertical` safe zone, then recompose for other formats. Do not just crop.
 
 Build with what the project has. HTML-to-video tools such as HyperFrames (Apache-2.0) keep type and tokens exact; Remotion needs a paid licence for larger companies. Name the capability needed, not a vendor: video services open and close within months. Save every generated file locally the same day.
+
+## Voice and sound
+
+A spoken line helps an explainer. When no voice is supplied, look for one before going silent: a local text-to-speech package, a voice in a package registry, or a service the user already has. Record its licence, label the voice as synthetic, and ask for a native listener. Transcribe the result when you can: a word that is misheard needs new wording. Leave the voice out when the user wants that or when the search found nothing usable, and say which it was.
+
+Put sound on the moments that matter, such as the action and the result, and lower the music under speech. The piece must still work with no sound.
 
 ## Captions
 

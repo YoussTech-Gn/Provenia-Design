@@ -33,6 +33,18 @@ provenia tokens check brand.tokens.json --css src/tokens.css
 
 Each token still needs its proof-ledger entry. The generated CSS name gives the ledger id: `--semantic-accent` is `semantic-accent`.
 
+## The brand sheet
+
+A one-page sheet is used by someone who is building the next screen. They look things up; they do not read it from top to bottom.
+
+- Every colour has its own swatch with the same four facts in the same places: role, name, value, and the exact token to type. Give area by importance: the main colour is the largest. A value without its token name is only half useful.
+- Show contrast where text sits on the colour. Group status colours together.
+- Show each type style as a real line in the product's words, next to its role, font, weight and size.
+- Put the parts together once in a small, believable product view, framed so that it is clearly an example.
+- Give three to five rules of use beside that view, each with its reason. Leave out rules the source does not support, or label them as yours.
+- Draw space, corners and lines at real size. Label a scale if you must change it.
+- Keep one grid from the header to the last row, so that the eye finds a section by its place.
+
 ## Voice
 
 Write `voice.md` from real sentences the brand has published, or mark it `DESIGNED`. Keep it short:
