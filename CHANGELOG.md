@@ -15,8 +15,14 @@ Git history starts on 2026-12-01 with two commits: `dd9ddec` (usage guide) and `
 
 - Surface `audio` and `media-audit <file> --audio`: sound files without a picture, down to a few milliseconds. Blocking: `audio-decodes`, `audio-audible`. Leads: `audio-true-peak`, `audio-edges`, `audio-small-speaker`, `audio-mono-fold`. The envelope, config and proof schemas accept `audio`; a tool that validates the old list must widen it.
 
+- Video: one strongest beat in the shot table, three stills before animating, and movement of a logo that fits what the brand promises.
+- Sound: late is safer than early, and the next scene's sound may lead its picture.
+- Colour: a brand colour has its own value on light and on dark surfaces.
+- Small: optional questions about name, dislikes and tagline in a logo brief; the Arabic register in a brand voice.
+
 ### Fixed
 
+- `visual-craft.md` gave 65–75 characters a line where `graphic.md` gives 45–75. Both now say 45–75.
 - `media-audit` called an audible sound shorter than 400 ms silent. Silence is now read from the peak, and `media-loudness` is `NOT_APPLICABLE` for such a sound.
 
 ## [5.1.0] - 2026-12-23

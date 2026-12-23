@@ -331,11 +331,11 @@ The four mode names follow Impeccable by Paul Bakaus (Apache-2.0); the definitio
 
 **Composition:** Make leading information obvious. Use deliberate alignment, whitespace, and grouping. Equal cards require equally important information. Number actual sequences. Treat display/body ratios and headline measures as reference-dependent choices, not universal laws. Optical corrections need documented reasons.
 
-**Color:** Follow brand and reference language. An accent share around 5–10% is an optional starting point, not a measured fact or quota. Record brand/semantic purposes instead of universal color psychology. Justify gradients and materials. Signal destructive intent through consistent copy, semantic tokens, and confirmation; color alone is insufficient.
+**Color:** Follow brand and reference language. An accent share around 5–10% is an optional starting point, not a measured fact or quota. Record brand/semantic purposes instead of universal color psychology. The same colour looks different on another ground: give a brand colour its own value for light and for dark surfaces, and compare them side by side in place, also at small sizes. Justify gradients and materials. Signal destructive intent through consistent copy, semantic tokens, and confirmation; color alone is insufficient.
 
 **Contrast:** For web text, evaluate applicable WCAG requirements: normally ≥4.5:1, or ≥3:1 for qualifying large text. Determine large-text eligibility from actual size/weight under the criterion; a heading is not automatically large text. Test relevant non-text controls and indicators too. These are standards-based targets, not inspection results. Calculate actual foreground/background pairs, including transparency and variable backgrounds. Do not infer whole-product conformance from a few pairs.
 
-**Typography:** Prefer a coherent family/weight set. Use reading measures appropriate to script, viewport, and content; 65–75 characters is a possible long-form Latin target, not a mobile requirement. Inspect headline wrapping. Use tabular numerals for aligned changing data where supported (`opt-tabular-nums-missing`). Match Arabic/Latin fonts optically, verify shaping/diacritics, and allow appropriate line height. Do not apply Latin tracking rules blindly to Arabic. Use language-appropriate punctuation and nonbreaking units when useful.
+**Typography:** Prefer a coherent family/weight set. Use reading measures appropriate to script, viewport, and content; 45–75 characters is a possible long-form Latin target, not a mobile requirement. Inspect headline wrapping. Use tabular numerals for aligned changing data where supported (`opt-tabular-nums-missing`). Match Arabic/Latin fonts optically, verify shaping/diacritics, and allow appropriate line height. Do not apply Latin tracking rules blindly to Arabic. Use language-appropriate punctuation and nonbreaking units when useful.
 
 **Spacing, shape, depth:** Derive a consistent scale; 4 or 8 units are possible bases, not mandatory discoveries. Document optical exceptions. Use concentric radii where relevant, a small depth vocabulary, and coherent materials. Necessary boundaries must remain visible. Flat styles are valid; never force shadows or movement to claim life.
 
@@ -423,7 +423,7 @@ Read for any logo work. The delivered SVG belongs to surface `mark`; `mark-audit
 
 ## Decide before drawing
 
-1. **Brief.** Exact name and spelling, script or scripts, audience, three real competitors, where the mark will be used most, and what must not change. Ask only for what blocks the work.
+1. **Brief.** Exact name and spelling, script or scripts, audience, three real competitors, where the mark will be used most, and what must not change. Useful when the owner can say it: where the name comes from, marks they dislike, and a tagline that must sit with the mark. Ask only for what blocks the work.
 2. **Name the default first.** Write down the mark most designers would draw for this category (a leaf for ecology, brackets for developer tools, a globe for travel). Leave it, for a reason taken from this product: its material, gesture, place, ritual or history. An unusual look without such a reason is a second default.
 3. **Study the category.** Record what the competitors share. Marks are studied for structure and never copied.
 4. **Write 8 to 10 one-sentence ideas** across at least two mark types (wordmark, letterform, symbol, combined, emblem). Keep three that differ in idea, not in colour. Each combines at most two devices. A container, a lid, a badge circle, leaves and a pattern each count as one.
@@ -432,7 +432,6 @@ Read for any logo work. The delivered SVG belongs to surface `mark`; `mark-audit
    - **One picture leads.** The largest shape should already say what the brand is about. A second, smaller one may say where it comes from or what makes it different.
    - **Test each large part alone.** Hide the rest. If a part becomes a plain disc, box or blob that a stranger cannot name, give it the outline that object is known by, seen from its most typical side, or remove it.
 7. **Abstract route.** Take it only when the user asks for an abstract mark, when people already know the brand, or when the product is tied to something they find unpleasant. The glance test then becomes a memory test: after one or two looks, can someone describe the mark or sketch it? If the sketch could be any company's, it fails. Say which route you took and why.
-
 8. **Look for the find.** A clear picture of the product is the minimum, and a competitor could draw it too. Try at least three ways to make the idea do something: one line that belongs to two objects, a part of the product that takes the form of the gesture behind it, a letter that is also the thing, a familiar object caught at the telling moment. Keep the find only when both readings are still seen without help. If none survives, deliver the clear picture and say so. Clarity wins over cleverness.
 
 A new brand never shows its symbol without its name. An app icon comes from the symbol or one letter, never from a shrunken wordmark.
@@ -545,7 +544,7 @@ Write `voice.md` from real sentences the brand has published, or mark it `DESIGN
 - Three habits with an example each, such as "a number before an adjective".
 - Words this brand avoids. Start with empty ones: unlock, elevate, seamless, game-changer; « révolutionner », « à portée de main », « expérience unique ».
 
-Each language is written, not translated word for word. French usually needs more room than English: test layouts with the longer text. French takes a non-breaking space before `: ; ? !` and inside « », accents on capitals, and a decimal comma. English for an international audience avoids idioms that need local knowledge.
+Each language is written, not translated word for word. French usually needs more room than English: test layouts with the longer text. French takes a non-breaking space before `: ; ? !` and inside « », accents on capitals, and a decimal comma. In Arabic choose Modern Standard or one dialect once; digits and marks follow `references/arabic-rtl.md`. English for an international audience avoids idioms that need local knowledge.
 
 ## Fonts
 
@@ -667,7 +666,7 @@ Read for video files and rendered loops. Surface `video`; evidence from `media-a
 Do not generate or render until this exists and the user has accepted any cost:
 
 1. **Promise.** What the viewer gets, in one sentence.
-2. **Shot table.** Time, picture, what changes, words on screen, words spoken, sound. The first two seconds show the subject itself, not a logo. A row whose "what changes" says only that text or a number changed is not a new shot.
+2. **Shot table.** Time, picture, what changes, words on screen, words spoken, sound. The first two seconds show the subject itself, not a logo. A row whose "what changes" says only that text or a number changed is not a new shot. Mark the one beat that must feel strongest. It gets the largest change of size, tone, colour or speed, and the beat before it stays calmer. The opening must still catch the eye.
 3. **Voice.** Spoken sentences in the brand voice, read aloud and timed. Write French and English versions separately: French usually takes longer to say, so cut words, do not speed up the voice.
 4. **Rights.** Source and licence of music, footage, fonts and voices.
 
@@ -687,6 +686,7 @@ Before sound, export a contact sheet with about two frames per second. Cover the
 
 ## Direct
 
+- For a piece over about 10 seconds, draw three stills first: the opening, the strongest beat and the end. Look at them side by side and correct them before animating (DESIGNED).
 - One idea and one moving hero per shot. The eye needs one place to go.
 - Prefer cuts between shots. Use a transition only when it explains a relation.
 - Things arrive fast and settle softly; a change of position reads better than a fade alone. Avoid bounce unless the subject bounces.
@@ -705,7 +705,7 @@ For when the animated logo is the deliverable. An explainer still does not open 
 2. **Find the story in the drawing.** Ask what the things in the mark do in life, and what happens just before the picture that the logo shows. That event is the animation, and the logo is its last moment. It should belong to no other mark. A fade with a scale, a shine, a burst of particles, or parts that only slide into place fit every logo and say nothing.
 3. **Give it a small world.** With about four seconds or more, start inside the scene: closer, larger or cropped, with the mark's own shapes acting as place, object and force. Let something happen to the main part, then let the world shrink or settle into the mark. Use only shapes and colours that the logo has, or that clearly grow out of them. Under three seconds keep one event and no scene.
 4. **Cause and effect all the way to the name.** Each part moves because another part touched, carried, pushed or released it. The name is brought in by the same event, not by a separate effect afterwards.
-5. **Finish the movement.** Give parts weight: a small preparation, a fast change, a soft arrival with one small reaction in what they touch. Loose parts lag behind what carries them. Parts that all share one curve look mechanical. Then step through the middle frame by frame: no jump, no tangle, no shape that changes size or line weight by accident, and nothing cut by the frame edge without intent.
+5. **Finish the movement.** Give parts weight: a small preparation, a fast change, a soft arrival with one small reaction in what they touch. Loose parts lag behind what carries them. Parts that all share one curve look mechanical. Match the way it moves to what the brand promises: a mark that seems to move by its own will suits a lively brand; one that sells stability, such as a bank or an insurer, needs calm and predictable movement. Then step through the middle frame by frame: no jump, no tangle, no shape that changes size or line weight by accident, and nothing cut by the frame edge without intent.
 6. **Fit the time given.** Leave the finished logo still for at least 0.8 s, and about a quarter of the piece at most (DESIGNED). Most of the rest belongs to the story. It must be readable to someone who looks up late.
 
 Before sound, look at a contact sheet of five frames per second. If the first half could be described as "the parts of the logo arrive", return to step 2.
@@ -764,7 +764,8 @@ Silence is the default. Write one line per sound: the event it reports, and what
 ## Sound for video
 
 - Start with the voice, if there is one. The music drops while someone speaks, and no effect covers a word.
-- Place effects on the moments that matter: the action, its reaction, the result. Put each on the frame where the change is visible.
+- Place effects on the moments that matter: the action, its reaction, the result. Put each on the frame where the change is visible. If that is not possible, slightly late is safer than early: people notice sound that comes about 45 ms early, but only about 125 ms late.
+- At a change of scene, the sound of the next scene may begin just before its picture. Never do this with a hit.
 - Use a few sounds that belong together: one key, one kind of material, one room.
 - Change something when the story changes. A short silence before the result makes it larger.
 - End on purpose, with the picture.
@@ -1540,3 +1541,6 @@ Use current primary platform documentation during implementation. These sources 
 | P16 | [Luffarelli, Mukesh and Mahmood, "Let the Logo Do the Talking"](https://sussex.figshare.com/articles/journal_contribution/Let_the_logo_do_the_talking_the_influence_of_logo_descriptiveness_on_brand_equity/23483705) (abstract read) | Glance test for little-known brands; the exceptions in the abstract route | 2026-12-23 |
 | P17 | Interviews with [Chermayeff and Geismar](https://fastcompany.com/90154383/the-secret-to-great-logos-from-the-gurus-of-corporate-branding) and [Haviv](https://logogeek.uk/podcast/sagi-haviv/) | A mark identifies; the memory test in the abstract route. Their book *Identify* was not opened | 2026-12-23 |
 | P18 | Secondary pages on [Bringhurst](https://webtypography.net/2.1.2) and [Müller-Brockmann](https://weandthecolor.com/grid-systems-in-graphic-design-begin-with-one-empty-line-and-this-1981-book-still-proves-it/213921) | Line length; the empty line between grid rows. The books were not opened | 2026-12-23 |
+| P19 | [ITU-R BT.1359-1](https://www.itu.int/dms_pubrec/itu-r/rec/bt/R-REC-BT.1359-1-199811-I!!PDF-E.pdf) (1998) | When people notice that sound is early (45 ms) or late (125 ms). Written for television | 2026-12-23 |
+| P20 | [Brasel and Hagtvedt, "Living brands"](https://ideas.repec.org/a/spr/joamsc/v44y2016i5d10.1007_s11747-015-0449-2.html) (2016, abstract read) | How a logo moves should fit the brand | 2026-12-23 |
+| P21 | Secondary pages on [Block, *The Visual Story*](https://cloud.wikis.utexas.edu/wiki/spaces/rtf318/pages/80021989) | More contrast, more visual intensity: the strongest beat. The book was not opened, and neither were Shaw, *Design for Motion*, or Albers, *Interaction of Color* | 2026-12-23 |
