@@ -96,3 +96,11 @@ Unverified: whether Kinetia and Lumeni accept envelopes with the new surface nam
 | V53-2 | The `mark-sheet` command and the line that a brand signature needs a shape are not released either | The command served the withdrawn guidance; the line won one set of posts and lost one |
 | V53-3 | No library of creativity methods, no random seeds, no scores | Published tests: elaborate method prompts did not raise novelty, far analogies did not help models on average, and a model's creativity score hardly follows people's |
 | V53-4 | Not adopted from the outside brief: cuts per minute, retention targets, fixed scale ratios, grain on every video, tool prices | Unnamed data, or recipes that make brands look alike, or facts that age in weeks |
+
+## Mark types and video genres (2026-12-23)
+
+| ID | Decision | Why |
+|---|---|---|
+| V53-5 | Logo and video work stops once for a choice of direction, unless the user has told the agent to decide or nobody can answer (YoussTech) | The owner chooses the idea before it costs work; an unattended run must not hang |
+| V53-6 | A social reel is not a genre | It is a format that can carry any of them |
+| V53-7 | Each of the two files ships or leaves on its own result in `evals/10`, without a second round (YoussTech) | A second try raises the chance of passing by luck |

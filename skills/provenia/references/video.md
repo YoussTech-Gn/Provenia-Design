@@ -2,6 +2,21 @@
 
 Read for video files and rendered loops. Surface `video`; evidence from `media-audit`. Interface motion stays with `references/motion.md` and Kinetia.
 
+## Genre before script
+
+Name the genre from what the viewer should do or feel, not from the format: a reel can carry any of these. If two fit, choose the one the promise needs.
+
+| Genre | What carries it | Pace | Words on screen | Sound |
+|---|---|---|---|---|
+| Explainer, tech | A change the viewer can see | Beat, then a hold to read | Key words, not the whole narration | Voice, effects on actions |
+| Motivation, essay | One thought, one voice, one turn | Follows the breath; the pause before the turn is a shot | The line itself may be the picture | Voice first, music under it, real silence |
+| Product, food, commercial | The real thing, close: surface, use, result | Few shots, one hero action | Name, one claim, one action | The sound of the thing itself |
+| Documentary, story | A person or place, and what changes | Shots last until they are understood | Names, places, dates | Real voices and the place |
+
+Logo animation and loops have their own sections below. The rules under "Explainers" are for explainers only. Never pass generated or staged pictures off as real footage or as proof of a product.
+
+**Direction checkpoint.** Before rendering, give the promise, the genre and the visual approach in three lines, then wait for a yes. Go on without waiting only when the user has told you to decide or nobody can answer, and say so.
+
 ## Script before pixels
 
 Do not generate or render until this exists and the user has accepted any cost:
@@ -13,7 +28,7 @@ Do not generate or render until this exists and the user has accepted any cost:
 
 Then name the default for the format (logo reveal, floating cards, words popping on every beat) and choose what this product can show that others cannot.
 
-## Let the motion explain
+## Explainers: let the motion explain
 
 An explainer is not an illustrated page with a moving background. Turn the picture off in your mind: if the captions alone tell the whole story, the motion is decoration.
 

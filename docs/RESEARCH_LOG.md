@@ -222,3 +222,18 @@ Repositories were read as web pages, partly through summaries; none was run and 
 | NN/g on an MIT AgeLab study of glance reading | article | Condensed type took 11.2% longer; lowercase took 26% longer than capitals. Single words. The outside brief had joined the two the wrong way round |
 
 Seen in our own comparisons: the Dounia kettle whose handle is a wrench won; both Karité marks set objects side by side and were called not truly creative. Four marks and one judge.
+
+## Mark types and video genres (read 2026-12-23)
+
+Pages were read through a summarising tool. The sources behind adopted lines are P19 to P25 in `references/sources.md`. Read and not used as a rule:
+
+| Source | Finding | Why not |
+|---|---|---|
+| Gvili et al. 2015, [news release](https://www.eurekalert.org/news-releases/854824) | Food shown in motion looked fresher and more appealing | [Mulier et al. 2021](https://pmc.ncbi.nlm.nih.gov/articles/PMC8469261) found no such effect in three experiments with 626 people |
+| Cutting et al., [160 films, 1935 to 2010](https://pmc.ncbi.nlm.nih.gov/articles/PMC3485803) | Shots became shorter in all five genres; short shots went with more motion in action films, not reliably in dramas | Gives no cutting speed for a genre, so none is stated |
+| [Michigan telephone study](https://www.sciencedaily.com/releases/2011/05/110515122507.htm), 1380 calls | A moderate pace and short pauses went with more agreement | Survey calls, not videos |
+| [Kinetic typography study](https://www.cs.usfca.edu/~byuksel/affectivecomputing/readings/papers4/kim2016.pdf), 20 people | The kind of movement mattered more than its speed | One two-letter word |
+| [Google ABCDs](https://support.google.com/google-ads/answer/14783551?hl=en) | Early product, few competing elements, one call to action | The publisher sells the advertising; method not given |
+| [Monks](https://monks.com/articles/craft-behind-commercial-how-tabletop-connects-physics-creativity) on food films | Few things in frame, movement chosen from what the food should feel like | Practice, not evidence; agrees with the commercial row |
+
+Block, *The Visual Story*, and Pearlman, *Cutting Rhythms*: only a few free lines were visible. No line rests on them.
