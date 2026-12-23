@@ -1,0 +1,48 @@
+# Brand system: memory, voice and tokens
+
+Read when a brand must stay the same across screens, posts, documents and video, or when a task starts in a project that has `.provenia/brand/`.
+
+## Files
+
+| File | Holds |
+|---|---|
+| `.provenia/brand/BRAND.md` | Position in one sentence, signature, mark rules, colour roles, what the brand never does |
+| `.provenia/brand/voice.md` | Audience, languages, register, sentence habits, words to use and avoid |
+| `.provenia/brand/brand.tokens.json` | Colours, type, space, radius, depth and timing |
+
+If `DESIGN.md`, `PRODUCT.md` or an existing token file already holds this, link to it. Do not create a second source of truth. Load these files before designing. A trend or a reference never overrides them; only the user can order a rebrand, and then the old version stays in version control.
+
+## Tokens
+
+The format is Design Tokens 2025.10, a W3C Community Group report (not a W3C Standard).
+
+- Every token has `$value` and a `$type`, its own or from a parent group.
+- A colour is an object: `{ "colorSpace": "oklch", "components": [0.62, 0.17, 38], "hex": "#C4562C" }`. A bare hex string is not valid; `hex` is an optional fallback and must show the same colour.
+- A dimension is `{ "value": 16, "unit": "px" }` with `px` or `rem`. A duration uses `ms` or `s`.
+- `{group.token}` points to a whole token. `{ "$ref": "#/group/token/$value" }` points to a part.
+- Names have no `.`, `{` or `}` and do not start with `$`.
+
+Use two layers: raw values, then roles that point to them (`text`, `surface`, `accent`). Add a component layer only for a real exception. Name roles by job, not by look.
+
+```text
+provenia tokens css brand.tokens.json --write src/tokens.css
+provenia tokens check brand.tokens.json --css src/tokens.css
+```
+
+`check` fails on a broken structure, value or reference, and when the CSS was edited by hand. Set `config.brand.tokens` to the token file and the gate requires a current check. If the project already has a styling system, map the tokens into it; never add a second one.
+
+Each token still needs its proof-ledger entry. The generated CSS name gives the ledger id: `--semantic-accent` is `semantic-accent`.
+
+## Voice
+
+Write `voice.md` from real sentences the brand has published, or mark it `DESIGNED`. Keep it short:
+
+- Who reads, in which languages, and how formal. In French decide `tu` or `vous` once and keep it.
+- Three habits with an example each, such as "a number before an adjective".
+- Words this brand avoids. Start with empty ones: unlock, elevate, seamless, game-changer; « révolutionner », « à portée de main », « expérience unique ».
+
+Each language is written, not translated word for word. French usually needs more room than English: test layouts with the longer text. French takes a non-breaking space before `: ; ? !` and inside « », accents on capitals, and a decimal comma. English for an international audience avoids idioms that need local knowledge.
+
+## Fonts
+
+Check that a font covers every language in the brief before choosing it, including œ, Œ, É, Ç, ÿ, «, » and any extended Latin letters in names or local languages. Record the licence for web, app, video and print separately; they often differ.

@@ -14,6 +14,8 @@ For a standalone review file include:
 4. Required screens as a working prototype with IDs, names, modes, relevant state controls, and language toggles. Use device frames only if helpful; do not force ornament.
 5. Audit results, inspection notes, limitations, sample-content disclosures, and authorized master content/proposed changes.
 
+For a logo, graphic, email, print file or video, hand over the finished files themselves plus: the editable source, the sizes and formats delivered, font and media licences, what was machine-generated, and what only a person can still check (trademark search, client test, printer proof, native-speaker reading). Do not wrap them in an HTML report unless asked.
+
 Keep review controls separate from product UI. For genuinely offline HTML, embed permitted assets/fonts and test offline; respect licenses. For a single-file deliverable, embed documentation and token metadata rather than requiring a separate MASTER.md.
 
 If staged exploration was requested, deliver two or three key screens, their system and audit, then collect feedback. If complete implementation or continued work was authorized, finish that scope without an artificial approval stop. Treat feedback as a new constraint and revisit affected phases.

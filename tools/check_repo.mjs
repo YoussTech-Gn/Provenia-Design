@@ -5,6 +5,7 @@
 import { readFileSync, readdirSync, statSync, existsSync } from "node:fs";
 import { join, dirname, relative, resolve, sep } from "node:path";
 import { fileURLToPath } from "node:url";
+import { readVersion } from "../skills/provenia/scripts/lib/envelope.mjs";
 import { render as renderRules } from "./gen_rule_docs.mjs";
 import { render as renderPortable, countWords } from "./build_portable.mjs";
 
@@ -35,7 +36,7 @@ const body = fmMatch ? skillText.slice(fmMatch[0].length) : skillText;
 const name = fm.match(/^name:\s*(.+)$/m)?.[1].trim();
 const descBlock = fm.match(/^description:\s*>-\n((?:\s{2,}.*\n?)+)/m)?.[1] ?? fm.match(/^description:\s*(.+)$/m)?.[1] ?? "";
 const description = descBlock.split("\n").map((l) => l.trim()).filter(Boolean).join(" ");
-const version = fm.match(/^\s+version:\s*"([^"]+)"/m)?.[1];
+const version = fmMatch ? readVersion(skillText) : undefined;
 
 // 1 name
 if (name !== "provenia" || !/^[a-z0-9]+(-[a-z0-9]+)*$/.test(name ?? "")) fail(1, `frontmatter name must be "provenia" (got ${name})`);

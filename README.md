@@ -2,11 +2,13 @@
 
 [![MIT license](https://img.shields.io/github/license/YoussTech-Gn/Provenia)](LICENSE)
 
-**Original interfaces, with a record of what was actually checked.**
+**Original design, with a record of what was actually checked.**
 
-Provenia is a design skill for AI coding assistants. It helps your assistant study visual references, build an interface that fits your product, and explain the choices behind it.
+Provenia is a design skill for AI coding assistants. It helps your assistant study visual references, design something that fits your product, and explain the choices behind it.
 
-Use it to build a new screen, improve an existing one, or review a design. It covers websites and React Native / Expo apps, including Arabic and right-to-left layouts.
+Use it to build a new screen, improve an existing one, or review a design. It covers websites and React Native / Expo apps, and since version 5 also logos, posters and social images, email, print and video.
+
+Interfaces can be in any language, including Arabic and other right-to-left scripts. Caption checks know French and English.
 
 ## Copy this and start
 
@@ -42,6 +44,13 @@ The interface is in Arabic and must work right to left.
 Check it on small screens and explain anything you could not verify.
 ```
 
+A brand and video request works the same way:
+
+```text
+Use Provenia to design a logo for my delivery service, then a 20-second vertical video.
+The video is in French with an English version. Show me the logo directions in black first.
+```
+
 For a review without changes, ask: **“Use Provenia to review this screen. List the problems; do not edit any files.”** See more [example briefs](examples/README.md).
 
 ## What you get
@@ -62,6 +71,8 @@ You can get a design review or specification. Implementation and live checks dep
 
 - **Web:** code checks and browser audits at several screen widths, including Arabic/RTL checks. Command-line tools require Node.js 22 or newer. Browser audits also need an existing Chrome, Chromium, Edge or usable Playwright Chromium installation.
 - **React Native / Expo.** Code checks, `render --target android` and `render --target rn-web` are available. E7 captured light, enlarged-text and dark states on a physical API 37 phone. Expo Web rendering leaves native checks `NOT_TESTED`.
+- **Files.** Logos (SVG), fixed-size graphics, email HTML, PDF for print and finished video each have their own check. PDF checks need [Poppler](https://poppler.freedesktop.org/); video checks need [FFmpeg](https://ffmpeg.org/). Email and print also need a real test send or a printer's check, recorded by you.
+- **Not covered:** trademark search, colour on paper, and whether an idea is good. People decide those.
 - **Browser coverage:** audits have been tested with Chrome and Edge. Playwright support is implemented; execution with its browser remains untested.
 
 Results depend on the assistant and its tools. Verification supports human review; production readiness and accessibility compliance still need their own review.

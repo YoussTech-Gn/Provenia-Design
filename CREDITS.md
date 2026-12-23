@@ -40,6 +40,25 @@ Commits, licences and read dates are in [docs/sources.json](docs/sources.json) a
 - swiftui-hig-skill, ozdemirburak and contributors (MIT): findings that cite a rule or say judgment;
   code-checkable / judgment / not-applicable coverage classes; SARIF gating.
 
+### Added in version 5
+
+- antialgorithm, mankidev (MIT): name the default answer before leaving it for a reason taken from the
+  project.
+- logo-design-skill, kaankiziltug (MIT (its logo library is excluded)): many one-line ideas before
+  drawing; contact sheet and small-size test for marks.
+- logo-designer-skill, neonwatty (MIT): several directions shown side by side before a final.
+- brand-identity-skill, fatihaydost (MIT): measured gate, warning and judgement kept apart; glyph
+  coverage for the languages of the brief.
+- motion-skills, iart-ai (MIT): probe the exported file and read a contact sheet of frames.
+- ffmpeg-skill, kajisho5 (MIT): black, frozen and loudness checks on finished video.
+- motionmaxxing, Tejashmakwana (Apache-2.0): one hero per frame, cuts first, soft landings, short end
+  cards.
+- gauntlet-loop, Jay E / RoboNuggets (CC BY 4.0): blind side-by-side critic with a fresh context
+  (technique by Matt Shumer); changed: swapped order, tie rule, three-round limit, leads only.
+
+gauntlet-loop is used under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). No text or code was
+copied from it; the changes are listed in its line above.
+
 ## Mathematical and format definitions
 
 - OKLab, Bjorn Ottosson: perceptual color coordinates and distance; mathematical definition only,
@@ -48,6 +67,10 @@ Commits, licences and read dates are in [docs/sources.json](docs/sources.json) a
   and generated fixtures.
 - W3C WCAG contrast definition: relative luminance, contrast ratios and accessibility thresholds;
   original JavaScript implementation cross-checked against the existing Python helper.
+- Design Tokens Format and Color modules 2025.10: token file structure, colour and dimension values; a
+  W3C Community Group report.
+- Netflix Timed Text Style Guides: English and French reading speed, line length and duration numbers.
+- Simple Icons 16.41.0: calibration of mark checks only; no icon is included in this repository.
 
 ## Family
 

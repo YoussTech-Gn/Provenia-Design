@@ -11,12 +11,34 @@ Git history starts on 2026-12-01 with two commits: `dd9ddec` (usage guide) and `
 
 ## [Unreleased]
 
+## [5.0.0] - 2026-12-23
+
+Provenia now designs and checks files as well as interfaces: logos, graphics, email, print and video. The evidence classes, check statuses, gate states, UI rules and `## C2. Motion` are unchanged. The planned comparison with version 4.1 (`evals/06-brand-beyond-ui.md`) was not run, so this release claims new checks, not better taste.
+
+### Breaking
+
+- A surface name the gate has no rules for is now an error (G15). Before, it was ignored and a project could pass with nothing checked.
+- The envelope and config schemas accept the surfaces `mark`, `graphic`, `email`, `print` and `video`. A tool that validates the old list must widen it before reading such a file.
+
 ### Added
+
+- Six references: `brand-mark`, `brand-system`, `graphic`, `email-print`, `video` and `critic`.
+- `mark-audit`: live text, embedded pictures, scripts, clipping, visibility and contrast in an SVG mark, and a contact sheet. The static blocking checks gave no failure on 3,478 published brand icons (Simple Icons 16.41.0). In a sample of 290, about 40% lost at least half of their parts at 16 px, so that check is a lead.
+- `tokens check` and `tokens css` for Design Tokens 2025.10 files, with drift between the file and the CSS.
+- `render --target graphic`: exact size, safe zones, clipping, and contrast measured on painted pixels over photos and gradients.
+- `email-audit`, `print-audit` (needs Poppler) and `media-audit` (needs FFmpeg), including French and English caption rules.
+- `critic prepare` and `critic judge`: blind packs with swapped order. An answer that follows the position is a tie. Results are leads.
+- Gate rules G22 (each delivered file has its own evidence), G23 (email and print need an outside check recorded by the user) and G24 (brand tokens have a current check).
+- `init --surfaces` for file work. New projects also ignore `.provenia/critic/` in git, because a comparison pack holds the reference picture.
 
 - `extract-url` reads computed colours, font families, sizes, line heights, spacing and radii from a URL or local file. Measurements are `MEASURED` on surface `web`. The saved HTML snapshot is the hashed input. The command does not register a reference, and it does not follow credentials in a URL. No browser skips the check with `no-browser`.
 - `render --compare-ref <id>` compares the viewport at the reference width with the PNG from `ref add`. `render-reference-clone` is a non-blocking lead (`FAIL`) when similarity exceeds 0.61; the threshold comes from three synthetic pairs, and real light pages also score above it. That threshold sits between the synthetic unrelated score 0.4136253419952606 and the recoloured score 0.8053098590642039 (`node tests/fixtures/clone/make-pairs.mjs`).
 - `gate --hook claude` and `gate --hook cursor` are optional stop-hook adapters. They stay off unless you copy `assets/hooks/claude-settings.json` or `assets/hooks/cursor-hooks.json` yourself. They do not write user settings.
 - Eval scenarios E7 (`evals/04-arabic-wallet-expo.md`) and E8 (`evals/05-rnweb-honesty.md`) are pass criteria only. They were not run.
+
+### Fixed
+
+- `render-font-fallback` accepted only the exact family name, so an installed font that names each weight as a family ("Inter ExtraBold") was reported as missing. "Inter Display" is still a different font.
 
 ### Removed
 

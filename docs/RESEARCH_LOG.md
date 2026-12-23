@@ -129,3 +129,29 @@ Full notes, with a status for each item: [research/2026-12-facts-4.1.md](researc
 | Source | Commit | License (as found) | Used for |
 |---|---|---|---|
 | YoussTech-Gn/lumeni-ux (renamed from YoussTech-Gn/lumeni) `docs/CONTRACTS.md`, `skills/lumeni/scripts/rules/web.mjs`, `copy_lint.mjs` | `c0f1ff9` | MIT | `family-map.json` re-checked: every mapped Lumeni id exists; new pair `a11y-paste-blocked` ↔ `web:paste-blocked`; `web:div-onclick` has no Provenia counterpart. Ownership table (§8a) gives Lumeni the accessibility and RTL findings when both run, which is what `--profile visual-only` does. |
+
+## 5.0 research (read 2026-12-23)
+
+Repositories were read as web pages on their default branch; no commit was recorded, so re-read before relying on a detail. No file was copied from any of them.
+
+| Source | License (as found) | Finding and use |
+|---|---|---|
+| mankidev/antialgorithm | MIT | Name the default, then leave it for a reason from the project. Adopted in `brand-mark` and `graphic` |
+| kaankiziltug/logo-design-skill | MIT, logo library excluded | One-line ideas, contact sheet, small-size test. Adopted; library not used |
+| neonwatty/logo-designer-skill | MIT | Directions side by side. Adopted |
+| fatihaydost/brand-identity-skill | MIT | Gate, warning and judgement apart; glyph coverage per language. Adopted |
+| iart-ai/motion-skills | MIT | Probe the export, contact sheet of frames. Adopted in `media-audit` |
+| kajisho5/ffmpeg-skill | MIT | Black, frozen and flat openings, loudness. Adopted, own implementation |
+| Tejashmakwana/motionmaxxing | Apache-2.0 | Craft findings from launch videos. Restated as direction, without its percentages |
+| robonuggets/gauntlet-loop | CC BY 4.0 | Blind critic. Adopted with changes; attribution in CREDITS.md |
+| dhosruiasn/ui-tweaker-skill | not confirmed | Could not be opened. Nothing taken; no live tweaker was built |
+| Design Tokens 2025.10, Format and Color modules | W3C Community Group report | Token validator. `$extends` is reported as unsupported |
+| Netflix timed text guides, English and French | proprietary docs | 42 characters, 2 lines, 5/6 s to 7 s, 20 and 17 characters per second; French spacing |
+| WCAG 2.2, 1.4.11, 2.2.2, 2.3.3 | W3C | Logos exempt from 1.4.11. 2.2.2 counts a repeating loop as lasting past five seconds. 2.3.3 is AAA and covers motion from interaction |
+| Platform safe zones | secondary (primores.org) | Platforms publish zones for ads only. Dated data file, marked secondary |
+| Loudness targets | secondary (forasoft.com) | No platform publishes an official number. -14 LUFS is a lead |
+| Gmail clipping at about 102 KB | secondary (HubSpot) | Threshold in `email-audit` |
+| arXiv 2406.07791 | preprint | Model judges prefer a position: swapped order and tie rule |
+| arXiv 2510.08783 | preprint | Model judges of interfaces are reliable only for large differences: critic results stay leads |
+
+Measured here: Simple Icons 16.41.0 (CC0). 3,478 icons through the static mark checks, 0 blocking failures. Path segments: median 44, 95th percentile 207, 99th 470; the complexity lead starts at 500. Of 290 rendered icons, 117 lost at least half of their parts at 16 px, 79 at 24 px and 51 at 32 px.

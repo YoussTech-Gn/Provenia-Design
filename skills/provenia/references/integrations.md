@@ -16,6 +16,10 @@ A tool's output can support a MEASURED entry only when the project lists the too
 
 Candidates: Impeccable (static design detector), extract-design-system (computed-style extraction), agent-browser (browser control), agent-device (iOS and Android accessibility-tree snapshots), Google's Android CLI (`android layout` UI-tree JSON), Expo MCP automation tools.
 
+## Generators for graphics and video
+
+Name the capability needed (image, video, voice, music, HTML-to-video), then use what the user already has. Say the expected cost before spending and wait for a yes. Send only what the job needs; never upload private files to a service the user did not choose. Generated lettering, logos and interface text are replaced by real ones. Record service, model, date and licence for each file, and keep a local copy: hosted links expire. A generator's own quality score is not evidence.
+
 ## Skills to defer to for API how-to
 
 - Expo skills (expo-native-ui, expo-design-system, expo-ui): Expo APIs and native controls.

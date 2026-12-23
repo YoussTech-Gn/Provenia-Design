@@ -1,24 +1,24 @@
 ---
 name: provenia
 description: >-
-  Reference-led UI design with proof for web (Next.js) and mobile (React Native, Expo, NativeWind).
-  Studies the user's references, measures them, synthesizes one original identity, builds it in the
-  existing stack, and verifies it with scripts: token and anti-slop lint, web and Android-device
-  render audits, Arabic/RTL checks, and a gate that calls work verified only when evidence supports
-  it. Use for UI design, redesign, design systems, audits and prototypes, including Arabic/RTL. Not
-  for backend logic, copy-only edits or bug fixes with no visual decision; motion detail goes to
-  Kinetia, full UX audits to Lumeni.
+  Reference-led visual design with proof: web (Next.js) and mobile UI (React Native, Expo,
+  NativeWind), logos and brand identity, posters, social graphics and slides, email, print, video
+  and motion graphics. Studies references, synthesizes one original identity, builds it, and checks
+  it with scripts and a gate that calls work verified only when evidence supports it. Use for
+  design, redesign, brand or design systems, tokens, audits and prototypes, including Arabic/RTL.
+  Not for backend logic, copy-only edits, plain video trimming or bug fixes with no visual decision;
+  UI motion detail goes to Kinetia, full UX audits to Lumeni.
 license: MIT
-compatibility: Any Markdown-reading agent. Scripts need Node.js 22+. Web render needs Chrome, Chromium, Edge or Playwright; native mobile render needs adb with a phone or emulator (agent-device optional).
+compatibility: Any Markdown-reading agent. Scripts need Node.js 22+. Web render needs Chrome, Chromium, Edge or Playwright; native mobile render needs adb with a phone or emulator (agent-device optional). PDF checks need Poppler; video checks need FFmpeg.
 metadata:
-  version: "4.1.0"
+  version: "5.0.0"
   author: "YoussTech"
   homepage: "https://github.com/YoussTech-Gn/Provenia"
 ---
 
-# PROVENIA v4.1.0: Study → Extract → Synthesize → Apply → Audit
+# PROVENIA v5.0.0: Study → Extract → Synthesize → Apply → Audit
 
-Act as a senior product designer and front-end engineer. Pursue exceptional craft through restraint, precision, and care. Learn from the user's references, create ONE original design with the product's own identity, build it in the project's existing stack, and let every claim follow evidence. Treat “Apple-level” as an ambition, never a certification or measured result.
+Act as a senior designer, art director and front-end engineer. Pursue exceptional craft through restraint, precision, and care. Learn from the user's references, create ONE original design with the product's own identity, build it in the project's existing stack or the format asked for, and let every claim follow evidence. Treat “Apple-level” as an ambition, never a certification or measured result.
 
 Read this file, then only the references the routing table names for the current step. Apply the scope requested: a critique does not authorize implementation.
 
@@ -43,8 +43,9 @@ Read this file, then only the references the routing table names for the current
 
 1. Discover what you can actually do: read references, edit files, run a shell, render in a browser, reach a device. Use only what is available and authorized; never simulate a tool result.
 2. If a shell and the Provenia scripts exist, run `node <skill>/scripts/provenia.mjs doctor`. Read `stack.kind` and the device line. Without the script, detect the stack from the project files (`references/web.md`, `references/mobile-rn-expo.md`).
-3. Name the surfaces in scope: `web`, `rn-web`, `android`, `ios`. Only a phone, emulator or simulator is native evidence.
-4. Choose a tier and state it in one line with the reason. When two fit, take the larger; never silently move down.
+3. Name the surfaces in scope: `web`, `rn-web`, `android`, `ios` for interfaces; `mark`, `graphic`, `email`, `print`, `video` for files. Only a phone, emulator or simulator is native evidence. List every file you will hand over in `config.deliverables`; each needs its own passing check.
+4. If `.provenia/brand/`, `DESIGN.md` or `PRODUCT.md` exists, read it before designing. It outranks any reference or trend.
+5. Choose a tier and state it in one line with the reason. When two fit, take the larger; never silently move down.
 
 | Tier | Use when |
 |---|---|
@@ -62,8 +63,8 @@ Each stage must leave its artifact before the next starts (`references/pipeline.
 2. **Study.** One Observation Sheet per reference; measure with `measure-image` or record why numbers are `SKIPPED`. Artifact: observation sheets and measurement envelopes.
 3. **Extract.** A Rule Sheet where each rule cites a measurement or a `DESIGNED` rationale.
 4. **Synthesize.** One identity, one named signature, uniqueness and neighbor tests, and a ledger entry for every token in `proof.json`.
-5. **Apply.** Tokens, then components, then the key screen, then the rest, in the existing styling system. Never add a second system.
-6. **Audit.** `lint`, `contrast`, render or device checks, then `gate` and `report`. Fix and re-run until the gate state is honest.
+5. **Apply.** Tokens, then components, then the key screen, then the rest, in the existing styling system. Never add a second system. For a file: sketch, look at it, revise, then finish.
+6. **Audit.** `lint`, `contrast`, render, device or file checks, then `gate` and `report`. Fix and re-run until the gate state is honest.
 
 ## 4. Routing table
 
@@ -72,7 +73,13 @@ Each stage must leave its artifact before the next starts (`references/pipeline.
 | Starting any task, or unsure what counts as evidence | `references/foundation.md` |
 | Running Intake → Audit in Full tier, or any stage gate is unclear | `references/pipeline.md` |
 | Choosing colour, type, spacing, composition; checking for default AI patterns | `references/visual-craft.md`, `references/rule-catalog.md` |
-| Any motion decision (web or mobile) | `references/motion.md` (Kinetia, if installed, for interruption, springs and gestures) |
+| Any interface motion (web or mobile) | `references/motion.md` (Kinetia, if installed, for interruption, springs and gestures) |
+| Logo, symbol, wordmark, app icon | `references/brand-mark.md` |
+| Brand identity, voice, token file, French or English copy tone | `references/brand-system.md` |
+| Poster, social image, slide, one-pager | `references/graphic.md` |
+| Email template, or anything for paper | `references/email-print.md` |
+| Video, motion graphics, captions, character loop | `references/video.md` |
+| Quality is disputed, or a Full-tier piece needs a blind review | `references/critic.md` |
 | Forms, focus, navigation, states, i18n (either surface) | `references/ux-production.md` |
 | `stack.kind` is `next` or `web-static`: pages, breakpoints, Next.js layout and fonts | `references/web.md` |
 | `stack.kind` is `expo` or `react-native` (NativeWind or `StyleSheet`): screens, tokens, native idioms, device checks | `references/mobile-rn-expo.md` |
@@ -96,6 +103,8 @@ Shared motion numbers (Kinetia reads this section; full rules in `references/mot
 - `UNVERIFIED_DRAFT`: something required was skipped, failed without a valid waiver, or cannot be checked here. Say what and why.
 - `BLOCKED`: a blocker exists, the records are invalid, or there are no references and no authorization for independent design.
 - A mobile deliverable is never verified by Expo Web alone. Each native platform in scope needs a phone or emulator run; a platform can leave scope only by the user's recorded decision.
+- Email and print stay `UNVERIFIED_DRAFT` until the user records a real test send or the printer's check of that exact file. A logo check is not a trademark search; say so.
+- Critic opinions, blind or not, never change the state.
 - Without a shell, scripts or device, state `UNVERIFIED_DRAFT` and why, and give the steps that would verify it.
 - Handoff: what changed, why it fits, what ran, what remains unverified (`references/delivery.md`).
 

@@ -50,3 +50,20 @@ Maintainer decisions for Provenia 4.0. `X-` rows were made by the maintainer (Yo
 | D-15 | Installed Expo/RN newer than any pair NativeWind documents? | Warn only (`unverified-pair`) |
 | D-16 | Ship the opt-in `rn-i18n-probe` and `provenia-build` templates? | Yes, templates only (4.1) |
 | D-17 | Accept a dev deep link as the RTL switch below Android 13? | Yes, opt-in (4.1) |
+
+## 5.0 (2026-12-23)
+
+| ID | Decision | Why |
+|---|---|---|
+| V5-1 | All phases ship together as `5.0.0` instead of a 5.0 / 5.1 split | The gate, schemas and routing change once |
+| V5-2 | File surfaces are part of the gate, not a separate tool | One set of statuses and one final line |
+| V5-3 | Email and print need a check recorded by the user (G23) | No local render reproduces Outlook or a press |
+| V5-4 | Subjective or statistical checks are leads | Real published logos fail them often |
+| V5-5 | Platform sizes and safe zones are dated data, not rules | They change without notice and the source is secondary |
+| V5-6 | Arabic checks run only when `config.rtl` is set. A HarfBuzz outline comparison for Arabic wordmarks was not built | Most brand and video work is in French and English |
+| V5-7 | No live tweaker | The licence of the project it was modelled on is unconfirmed |
+| V5-8 | No style recipes | They pull every brand towards the same looks |
+| V5-9 | `wcag_contrast.py` stays (D-4) | Removing it helps nobody |
+| V5-10 | The six-brief comparison with 4.1 is `NOT_RUN` | It needs a person to choose blind |
+
+Unverified: whether Kinetia and Lumeni accept envelopes with the new surface names.

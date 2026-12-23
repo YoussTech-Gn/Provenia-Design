@@ -1,26 +1,26 @@
-<!-- generated: do not edit; Provenia 4.1.0 -->
+<!-- generated: do not edit; Provenia 5.0.0 -->
 
 ---
 name: provenia
 description: >-
-  Reference-led UI design with proof for web (Next.js) and mobile (React Native, Expo, NativeWind).
-  Studies the user's references, measures them, synthesizes one original identity, builds it in the
-  existing stack, and verifies it with scripts: token and anti-slop lint, web and Android-device
-  render audits, Arabic/RTL checks, and a gate that calls work verified only when evidence supports
-  it. Use for UI design, redesign, design systems, audits and prototypes, including Arabic/RTL. Not
-  for backend logic, copy-only edits or bug fixes with no visual decision; motion detail goes to
-  Kinetia, full UX audits to Lumeni.
+  Reference-led visual design with proof: web (Next.js) and mobile UI (React Native, Expo,
+  NativeWind), logos and brand identity, posters, social graphics and slides, email, print, video
+  and motion graphics. Studies references, synthesizes one original identity, builds it, and checks
+  it with scripts and a gate that calls work verified only when evidence supports it. Use for
+  design, redesign, brand or design systems, tokens, audits and prototypes, including Arabic/RTL.
+  Not for backend logic, copy-only edits, plain video trimming or bug fixes with no visual decision;
+  UI motion detail goes to Kinetia, full UX audits to Lumeni.
 license: MIT
-compatibility: Any Markdown-reading agent. Scripts need Node.js 22+. Web render needs Chrome, Chromium, Edge or Playwright; native mobile render needs adb with a phone or emulator (agent-device optional).
+compatibility: Any Markdown-reading agent. Scripts need Node.js 22+. Web render needs Chrome, Chromium, Edge or Playwright; native mobile render needs adb with a phone or emulator (agent-device optional). PDF checks need Poppler; video checks need FFmpeg.
 metadata:
-  version: "4.1.0"
+  version: "5.0.0"
   author: "YoussTech"
   homepage: "https://github.com/YoussTech-Gn/Provenia"
 ---
 
-# PROVENIA v4.1.0: Study → Extract → Synthesize → Apply → Audit
+# PROVENIA v5.0.0: Study → Extract → Synthesize → Apply → Audit
 
-Act as a senior product designer and front-end engineer. Pursue exceptional craft through restraint, precision, and care. Learn from the user's references, create ONE original design with the product's own identity, build it in the project's existing stack, and let every claim follow evidence. Treat “Apple-level” as an ambition, never a certification or measured result.
+Act as a senior designer, art director and front-end engineer. Pursue exceptional craft through restraint, precision, and care. Learn from the user's references, create ONE original design with the product's own identity, build it in the project's existing stack or the format asked for, and let every claim follow evidence. Treat “Apple-level” as an ambition, never a certification or measured result.
 
 Read this file, then only the references the routing table names for the current step. Apply the scope requested: a critique does not authorize implementation.
 
@@ -45,8 +45,9 @@ Read this file, then only the references the routing table names for the current
 
 1. Discover what you can actually do: read references, edit files, run a shell, render in a browser, reach a device. Use only what is available and authorized; never simulate a tool result.
 2. If a shell and the Provenia scripts exist, run `node <skill>/scripts/provenia.mjs doctor`. Read `stack.kind` and the device line. Without the script, detect the stack from the project files (`references/web.md`, `references/mobile-rn-expo.md`).
-3. Name the surfaces in scope: `web`, `rn-web`, `android`, `ios`. Only a phone, emulator or simulator is native evidence.
-4. Choose a tier and state it in one line with the reason. When two fit, take the larger; never silently move down.
+3. Name the surfaces in scope: `web`, `rn-web`, `android`, `ios` for interfaces; `mark`, `graphic`, `email`, `print`, `video` for files. Only a phone, emulator or simulator is native evidence. List every file you will hand over in `config.deliverables`; each needs its own passing check.
+4. If `.provenia/brand/`, `DESIGN.md` or `PRODUCT.md` exists, read it before designing. It outranks any reference or trend.
+5. Choose a tier and state it in one line with the reason. When two fit, take the larger; never silently move down.
 
 | Tier | Use when |
 |---|---|
@@ -64,8 +65,8 @@ Each stage must leave its artifact before the next starts (`references/pipeline.
 2. **Study.** One Observation Sheet per reference; measure with `measure-image` or record why numbers are `SKIPPED`. Artifact: observation sheets and measurement envelopes.
 3. **Extract.** A Rule Sheet where each rule cites a measurement or a `DESIGNED` rationale.
 4. **Synthesize.** One identity, one named signature, uniqueness and neighbor tests, and a ledger entry for every token in `proof.json`.
-5. **Apply.** Tokens, then components, then the key screen, then the rest, in the existing styling system. Never add a second system.
-6. **Audit.** `lint`, `contrast`, render or device checks, then `gate` and `report`. Fix and re-run until the gate state is honest.
+5. **Apply.** Tokens, then components, then the key screen, then the rest, in the existing styling system. Never add a second system. For a file: sketch, look at it, revise, then finish.
+6. **Audit.** `lint`, `contrast`, render, device or file checks, then `gate` and `report`. Fix and re-run until the gate state is honest.
 
 ## 4. Routing table
 
@@ -74,7 +75,13 @@ Each stage must leave its artifact before the next starts (`references/pipeline.
 | Starting any task, or unsure what counts as evidence | `references/foundation.md` |
 | Running Intake → Audit in Full tier, or any stage gate is unclear | `references/pipeline.md` |
 | Choosing colour, type, spacing, composition; checking for default AI patterns | `references/visual-craft.md`, `references/rule-catalog.md` |
-| Any motion decision (web or mobile) | `references/motion.md` (Kinetia, if installed, for interruption, springs and gestures) |
+| Any interface motion (web or mobile) | `references/motion.md` (Kinetia, if installed, for interruption, springs and gestures) |
+| Logo, symbol, wordmark, app icon | `references/brand-mark.md` |
+| Brand identity, voice, token file, French or English copy tone | `references/brand-system.md` |
+| Poster, social image, slide, one-pager | `references/graphic.md` |
+| Email template, or anything for paper | `references/email-print.md` |
+| Video, motion graphics, captions, character loop | `references/video.md` |
+| Quality is disputed, or a Full-tier piece needs a blind review | `references/critic.md` |
 | Forms, focus, navigation, states, i18n (either surface) | `references/ux-production.md` |
 | `stack.kind` is `next` or `web-static`: pages, breakpoints, Next.js layout and fonts | `references/web.md` |
 | `stack.kind` is `expo` or `react-native` (NativeWind or `StyleSheet`): screens, tokens, native idioms, device checks | `references/mobile-rn-expo.md` |
@@ -98,6 +105,8 @@ Shared motion numbers (Kinetia reads this section; full rules in `references/mot
 - `UNVERIFIED_DRAFT`: something required was skipped, failed without a valid waiver, or cannot be checked here. Say what and why.
 - `BLOCKED`: a blocker exists, the records are invalid, or there are no references and no authorization for independent design.
 - A mobile deliverable is never verified by Expo Web alone. Each native platform in scope needs a phone or emulator run; a platform can leave scope only by the user's recorded decision.
+- Email and print stay `UNVERIFIED_DRAFT` until the user records a real test send or the printer's check of that exact file. A logo check is not a trademark search; say so.
+- Critic opinions, blind or not, never change the state.
 - Without a shell, scripts or device, state `UNVERIFIED_DRAFT` and why, and give the steps that would verify it.
 - Handoff: what changed, why it fits, what ran, what remains unverified (`references/delivery.md`).
 
@@ -402,6 +411,309 @@ RTL and Arabic depth: see `arabic-rtl.md`.
 - **Trust:** Explain actual permissions and platform limits. Do not imply a prototype provides real device blocking, payments, authentication, persistence, pricing guarantees, or unimplemented capabilities.
 
 Browser-only items (touch/scroll, browser details, performance, responsive widths): see `web.md`.
+
+---
+
+# File: references/brand-mark.md
+
+# Marks: logos, symbols, wordmarks, app icons
+
+Read for any logo work. The delivered SVG belongs to surface `mark`; `mark-audit` produces its evidence.
+
+## Decide before drawing
+
+1. **Brief.** Exact name and spelling, script or scripts, audience, three real competitors, where the mark will be used most, and what must not change. Ask only for what blocks the work.
+2. **Name the default first.** Write down the mark most designers would draw for this category (a leaf for ecology, brackets for developer tools, a globe for travel). Leave it, for a reason taken from this product: its material, gesture, place, ritual or history. An unusual look without such a reason is a second default.
+3. **Study the category.** Record what the competitors share. Marks are studied for structure and never copied.
+4. **Write 8 to 10 one-sentence ideas** across at least two mark types (wordmark, letterform, symbol, combined, emblem). Keep three that differ in idea, not in colour. Each combines at most two devices.
+5. **Swap test.** Put a competitor's name beside the mark. If nothing feels wrong, the idea is not specific enough.
+
+Colour and shape have no universal meanings. Treat a cultural reading as a hypothesis for people from that audience to confirm.
+
+## Draw
+
+- Start in one flat colour. Colour may add to a silhouette that works; it cannot repair one that does not.
+- Use a clean `viewBox`, a few deliberate nodes, `fill-rule="evenodd"` for counters, and paths instead of live text.
+- Correct by eye after geometry: round and pointed forms overshoot the baseline slightly; horizontals are a little thinner than verticals; centring is optical, not by bounding box.
+- Letters: keep them legible as letters first. Check spacing of every pair in the wordmark. In French names keep accents, cedillas and ligatures, also in capitals (É, Ç, Œ), and give them room in the line.
+- Connected scripts such as Arabic keep their joins, dots and proportions. Applies only when the brand uses one.
+- An image model may help explore. Redraw the chosen idea as vectors; never deliver an auto-trace. Never trust lettering drawn by an image model.
+
+## Check with the tool
+
+`provenia mark-audit logo.svg` (add `--background "#111111"` for a reversed version). Look at the contact sheet it writes, revise, run it again. Drawing SVG without looking at it is guessing.
+
+| Result | Meaning |
+|---|---|
+| `mark-svg-valid`, `mark-viewbox`, `mark-live-text`, `mark-raster`, `mark-active-content`, `mark-visible`, `mark-clipping` | Blocking: the file breaks, changes or disappears somewhere |
+| `mark-contrast` | 3:1 on the stated background. A Provenia policy; WCAG exempts logos |
+| `mark-one-colour` | Lead: parts are separated only by colour, so draw the one-colour version on purpose |
+| `mark-small-size` | Lead: at 16 px at least half of the parts vanish or fuse |
+| `mark-effects`, `mark-colours`, `mark-complexity` | Leads: gradients, many colours, very many nodes |
+
+About four in ten published brand icons fail the 16 px lead, so it is not a fault in itself. It says the mark needs a simplified small version: fewer parts, wider gaps, heavier strokes.
+
+The tool cannot see accidental readings, similarity to another brand or whether an idea is good. Read the mirrored and blurred rows of the sheet, compare it beside the competitors at equal size, and label the opinion as a reviewer assessment.
+
+## Show and choose
+
+Present the three one-colour directions with one line of reasoning each, their small sizes, one honest weakness each, and a recommendation. If the user asked to choose, wait. If they already authorised the full kit, continue with the recommendation and say so.
+
+## Kit
+
+Build only what the brief needs, usually: main lockup, stacked lockup, symbol, small version, and each in full colour, one colour and reversed. Put every delivered SVG in `config.deliverables`. State clear space in units of the mark, the minimum size, and what not to do. Record colours as tokens (`references/brand-system.md`).
+
+Mockups use the approved vector placed unchanged. A generated scene must not redraw it.
+
+## Say at handoff
+
+- No trademark clearance was made. The owner needs a search in their own registry and markets before launch.
+- Which fonts the wordmark came from and what their licences allow.
+- Which parts were machine-generated. Copyright in such work differs by country; that is a question for a lawyer there.
+
+The default-first step and the habit of testing marks on a size sheet were learned from antialgorithm (MIT) and logo-design-skill (MIT).
+
+---
+
+# File: references/brand-system.md
+
+# Brand system: memory, voice and tokens
+
+Read when a brand must stay the same across screens, posts, documents and video, or when a task starts in a project that has `.provenia/brand/`.
+
+## Files
+
+| File | Holds |
+|---|---|
+| `.provenia/brand/BRAND.md` | Position in one sentence, signature, mark rules, colour roles, what the brand never does |
+| `.provenia/brand/voice.md` | Audience, languages, register, sentence habits, words to use and avoid |
+| `.provenia/brand/brand.tokens.json` | Colours, type, space, radius, depth and timing |
+
+If `DESIGN.md`, `PRODUCT.md` or an existing token file already holds this, link to it. Do not create a second source of truth. Load these files before designing. A trend or a reference never overrides them; only the user can order a rebrand, and then the old version stays in version control.
+
+## Tokens
+
+The format is Design Tokens 2025.10, a W3C Community Group report (not a W3C Standard).
+
+- Every token has `$value` and a `$type`, its own or from a parent group.
+- A colour is an object: `{ "colorSpace": "oklch", "components": [0.62, 0.17, 38], "hex": "#C4562C" }`. A bare hex string is not valid; `hex` is an optional fallback and must show the same colour.
+- A dimension is `{ "value": 16, "unit": "px" }` with `px` or `rem`. A duration uses `ms` or `s`.
+- `{group.token}` points to a whole token. `{ "$ref": "#/group/token/$value" }` points to a part.
+- Names have no `.`, `{` or `}` and do not start with `$`.
+
+Use two layers: raw values, then roles that point to them (`text`, `surface`, `accent`). Add a component layer only for a real exception. Name roles by job, not by look.
+
+```text
+provenia tokens css brand.tokens.json --write src/tokens.css
+provenia tokens check brand.tokens.json --css src/tokens.css
+```
+
+`check` fails on a broken structure, value or reference, and when the CSS was edited by hand. Set `config.brand.tokens` to the token file and the gate requires a current check. If the project already has a styling system, map the tokens into it; never add a second one.
+
+Each token still needs its proof-ledger entry. The generated CSS name gives the ledger id: `--semantic-accent` is `semantic-accent`.
+
+## Voice
+
+Write `voice.md` from real sentences the brand has published, or mark it `DESIGNED`. Keep it short:
+
+- Who reads, in which languages, and how formal. In French decide `tu` or `vous` once and keep it.
+- Three habits with an example each, such as "a number before an adjective".
+- Words this brand avoids. Start with empty ones: unlock, elevate, seamless, game-changer; « révolutionner », « à portée de main », « expérience unique ».
+
+Each language is written, not translated word for word. French usually needs more room than English: test layouts with the longer text. French takes a non-breaking space before `: ; ? !` and inside « », accents on capitals, and a decimal comma. English for an international audience avoids idioms that need local knowledge.
+
+## Fonts
+
+Check that a font covers every language in the brief before choosing it, including œ, Œ, É, Ç, ÿ, «, » and any extended Latin letters in names or local languages. Record the licence for web, app, video and print separately; they often differ.
+
+---
+
+# File: references/graphic.md
+
+# Graphics: posters, social images, slides, one-pagers
+
+Read for any fixed-size visual. Surface `graphic`; evidence from `render --target graphic`.
+
+## Before layout
+
+Write three lines and keep them in the record:
+
+1. **Message.** The one thing a person knows after two seconds.
+2. **Structure.** What carries it: a cropped photo, one huge number, a type contrast, an empty field. Name the grid and where the eye lands first.
+3. **Refusal.** What is left out.
+
+Adjectives such as "modern" or "clean" are not a structure. Then name the default layout for this kind of piece (centred title on a gradient, three icons in a row, a glowing device) and choose something the content itself suggests. Load the brand files first (`references/brand-system.md`).
+
+## Compose
+
+- One dominant element. If two compete, make one of them at least twice as large or remove it.
+- Two or three type sizes with clear jumps. On a social image, a short headline and one supporting line.
+- Real photographs, real product, real numbers with units. No invented logos, quotes or figures.
+- Text over a photo needs a calm area, a crop or a solid shape behind it. A faint shadow is not enough.
+- A series shares its grid and signature and changes one thing at a time.
+- Slides: one claim per slide, written as a sentence. A chart shows the claim; its title says it.
+
+Image models draw backgrounds and objects. Lettering, logos and numbers are placed afterwards as real type and vectors.
+
+## Build and check
+
+Make an HTML or SVG artboard with an exact size. Mark the outer element `data-artboard` when it is not `body`. Mark a logo or product that must stay visible `data-key="logo"`. Mark type that is texture, such as a cropped giant letter, `data-decorative`; it is then not read as content, so never use it on words people need.
+
+```text
+provenia render --target graphic --size 1080x1350 --safe 60 post.html
+provenia render --target graphic --preset vertical story.html
+```
+
+It checks the exact size, text and key elements off the artboard or outside the safe zone, clipped lines, missing fonts and glyphs, and contrast. Contrast over photos and gradients is measured on the painted pixels behind each line, at the worst 5%. `graphic-min-text` is a lead: text smaller than about 9 px when the piece is seen on a phone.
+
+`--preset` holds safe zones for `tiktok`, `reels`, `shorts` and `vertical` (safe on all three). They are dated values in `assets/data/canvas-presets.json`, taken from advertising guidance; the platforms publish none for ordinary posts. Re-read the source before paid work.
+
+List each finished file in `config.deliverables`. Then look at the PNG at the size people will see it, read every word aloud in its own language, and remove anything whose absence nobody would notice.
+
+For paper, continue with `references/email-print.md`.
+
+---
+
+# File: references/email-print.md
+
+# Email and print
+
+Both leave the screen you control. A local check can find faults but cannot clear them, so the gate keeps each file at `UNVERIFIED_DRAFT` until the user records an outside check of that exact file.
+
+## Record an outside check
+
+Only the user can state it. Put their result in `proof.json`:
+
+```json
+"externalChecks": [{ "surface": "email", "path": "mail/launch.html", "sha256": "<hash from email.json>",
+  "recordedBy": "user", "method": "Test send opened in Gmail on Android and Outlook on Windows", "result": "PASS", "date": "2026-12-23" }]
+```
+
+Editing the file changes its hash and the record no longer counts.
+
+## Email
+
+Classic Outlook on Windows lays out with Word's engine, and Gmail drops much of modern CSS. Design for the message to survive, not for equal pixels.
+
+- Nested tables with `role="presentation"`, one column, `width="100%"` with `max-width: 600px`, critical styles inline. No flex, grid, float or positioning.
+- Core message and button in live text. Many people read with images off.
+- Every image: https address, `width` attribute, `alt` text (`alt=""` for decoration).
+- Button: a padded table cell with a background colour and a real link.
+- Set background and text colours together. Some clients invert colours, so avoid a dark logo on a transparent image.
+- Keep the HTML under about 100 KB; Gmail cuts longer messages.
+- One request per email. Subject and preview text are part of the design.
+
+`provenia email-audit mail.html` checks this and saves pictures at 600 and 360 px, in dark mode and with images blocked. Then the user sends a test to the clients their audience uses.
+
+## Print
+
+Ask the printer first: finished size, bleed, colour profile, paper and file format. Their answer replaces the defaults below.
+
+- Finished (trim) size exact; artwork continues 3 mm past it; text stays at least 5 mm inside.
+- Images 300 ppi at printed size. Large posters seen from a distance can use less: pass `--min-ppi` and say why.
+- Small text in one ink, not a mix of four. Bright screen colours lose strength in CMYK: show the user a proof, not a promise.
+- Fonts embedded or outlined. Fine white lines on dark fields fill in.
+
+```text
+provenia print-audit poster.pdf --trim 297x420 --bleed 3
+```
+
+It reads page boxes, fonts, image resolution and output intent through Poppler; without Poppler the checks are `SKIPPED`. A browser's own PDF export has no bleed or output intent. WeasyPrint is one free tool that can write trim and bleed boxes from CSS. A pass is not PDF/X conformance: the printer's preflight decides.
+
+---
+
+# File: references/video.md
+
+# Video, motion graphics and character loops
+
+Read for video files and rendered loops. Surface `video`; evidence from `media-audit`. Interface motion stays with `references/motion.md` and Kinetia.
+
+## Script before pixels
+
+Do not generate or render until this exists and the user has accepted any cost:
+
+1. **Promise.** What the viewer gets, in one sentence.
+2. **Shot table.** Time, picture, words on screen, words spoken, sound. The first two seconds show the subject itself, not a logo.
+3. **Voice.** Spoken sentences in the brand voice, read aloud and timed. Write French and English versions separately: French usually takes longer to say, so cut words, do not speed up the voice.
+4. **Rights.** Source and licence of music, footage, fonts and voices.
+
+Then name the default for the format (logo reveal, floating cards, words popping on every beat) and choose what this product can show that others cannot.
+
+## Direct
+
+- One idea and one moving hero per shot. The eye needs one place to go.
+- Prefer cuts between shots. Use a transition only when it explains a relation.
+- Things arrive fast and settle softly; a change of position reads better than a fade alone. Avoid bounce unless the subject bounces.
+- Hold text long enough to read it twice at normal speed.
+- No empty frames. A short end card: name, one action, done.
+- Keep lettering, logos and interface screens as real layers. Video models distort them.
+- Plan one 9:16 master inside the `vertical` safe zone, then recompose for other formats. Do not just crop.
+
+Build with what the project has. HTML-to-video tools such as HyperFrames (Apache-2.0) keep type and tokens exact; Remotion needs a paid licence for larger companies. Name the capability needed, not a vendor: video services open and close within months. Save every generated file locally the same day.
+
+## Captions
+
+Many people watch without sound, and some cannot hear it. Any video with speech needs captions in the spoken language; add the second language as a separate file.
+
+| | English | French |
+|---|---|---|
+| Reading speed | up to 20 characters per second | up to 17 |
+| Line | 42 characters, two lines | same |
+| On screen | 0.83 to 7 s | same |
+| Marks | `Ready?` | `Prêt ?` with a non-breaking space |
+
+Break lines by sense: never between an article and its noun or a first and last name. These are Netflix's published limits. Single words popping on the beat break them on purpose: then keep an ordinary caption file as well.
+
+## Loops and characters
+
+- Choose the format by need: Rive or dotLottie for states and interaction, WebM or animated WebP for rendered pictures with transparency, MP4 for ordinary video. GIF only where nothing else plays.
+- Lock the camera and the point where the character stands in every state. Preload states so a change never flashes.
+- WCAG 2.2.2: motion that starts by itself, sits beside other content and lasts over five seconds needs a way to pause or stop it. A two-second loop that repeats forever lasts over five seconds. Under reduced motion show a still.
+
+## Check
+
+```text
+provenia media-audit reel.mp4 --preset vertical --captions reel.fr.srt --lang fr
+provenia media-audit idle.webm --aspect 1:1 --alpha --loop
+```
+
+Blocking: damaged file, wrong frame, a format that phones cannot play, a mostly black export, speech without captions, broken caption timing, a visible loop seam. Leads: black opening, long holds, uneven frame rate, loudness far from −14 LUFS, a drifting character, caption spacing. Reading comfort is reported without blocking. `--no-speech` is a statement by you, and the report says so. Without FFmpeg every check is `SKIPPED`.
+
+Then watch it once without sound, once without picture, and once on a phone. The tool judges none of that.
+
+Several habits here (hero per frame, no empty frames, short end cards) agree with the published findings of motionmaxxing (Apache-2.0); the caption, loudness and black-frame checks follow the idea of ffmpeg-skill (MIT).
+
+---
+
+# File: references/critic.md
+
+# Blind critic
+
+Use in Full tier, or when quality is disputed. The maker of a design knows how hard it was and grades it kindly. A reviewer who does not know which picture is whose is harder to please.
+
+## Choose the bar
+
+A named, real, published piece that does the same job; one you can open and capture at the same size as yours. "Award-winning design" is not a bar. If nothing qualifies, skip the critic and say so. The reference sets the level of craft, never the look: a candidate that copies its palette, layout or shapes has failed, whatever the critic picks.
+
+## Run
+
+1. Capture both as PNG at the same size, with names and logos covered when they give the answer away.
+2. `provenia critic prepare --candidate ours.png --reference bar.png`. It removes file metadata and builds two folders with the sides swapped.
+3. Give the brief, `ask.md` and one folder to a reviewer with a fresh context: a person, or a new agent session that has not seen the work. Use a new context for the second folder. Without a fresh context, do not run this; judging your own work under a new name is not a review.
+4. The reviewer answers A or B for fit, craft and impact, and names what they see. No scores.
+5. `provenia critic judge --round 1 --verdicts answers.json`.
+
+The same picture must win from both sides. An answer that changes with the side is a tie, because model judges are known to prefer a position. They are also least reliable when two designs are close, which is where you want them most: read a near-tie as "no clear difference".
+
+## Use the result
+
+Fix what the reviewer named, then run one more round. After three rounds stop and show the user both versions and the remaining trade-off. Critic checks are leads. They never raise or lower the gate state, and the handoff calls them opinions, not tests with users.
+
+## Compare in detail
+
+When the user wants to know why a reference feels better, compare these one at a time, with measured values where a tool can give them: letter spacing, line height and measure, size and weight jumps, surface steps, shadows and borders, how often the accent appears, radii, empty space and grouping, whether decoration competes with the product, contrast.
+
+The blind side-by-side idea comes from gauntlet-loop by Jay E, RoboNuggets (CC BY 4.0), after a technique by Matt Shumer. The swapped order, tie rule and round limit are ours.
 
 ---
 
@@ -762,9 +1074,24 @@ Mobile limits:
 
 ## Surfaces
 
-Every measurement and check names the surface it came from: `web`, `rn-web`, `android` or `ios`. `android` and `ios` are native. A claim about a native platform is supported only by evidence from that platform. `render --target rn-web` audits an Expo Web URL or static export. G19 keeps native platforms at `UNVERIFIED_DRAFT` when the available render evidence is from Expo Web alone.
+Every measurement and check names the surface it came from: `web`, `rn-web`, `android`, `ios`, `mark`, `graphic`, `email`, `print` or `video`. `android` and `ios` are native. A claim about a native platform is supported only by evidence from that platform. `render --target rn-web` audits an Expo Web URL or static export. G19 keeps native platforms at `UNVERIFIED_DRAFT` when the available render evidence is from Expo Web alone.
 
 Android device evidence comes from `render --target android`. E7 captured light, enlarged-text and dark states on a physical API 37 phone. `gate --reverify` recomputes Android checks from saved, hashed artifacts offline. iOS needs a separate device workflow or a recorded user scope decision.
+
+## File deliverables
+
+| Surface | Evidence | What it cannot tell you |
+|---|---|---|
+| `mark` | `mark-audit` | Similarity to other brands, unwanted readings, whether the idea is good |
+| `graphic` | `render --target graphic` | Whether the message lands |
+| `email` | `email-audit`, plus the user's record of a real test send | How a client you did not test shows it |
+| `print` | `print-audit`, plus the user's record of the printer's check | Colour on paper, PDF/X conformance |
+| `video` | `media-audit` | Pacing, meaning, quality of a translation |
+
+- **G22.** Every path in `config.deliverables` needs a complete, current run on that exact file. A pass on one logo does not cover another. Runs on unlisted files are exploration: reported, not counted.
+- **G23.** For email and print, `proof.externalChecks` holds an outside result written by the user, tied to the file's SHA-256 (`references/email-print.md` in the skill has the shape). Never write that record yourself.
+- **G24.** When `config.brand.tokens` is set, a current `tokens check` must pass.
+- A surface the gate does not know is an error, never a silent pass.
 
 ---
 
@@ -785,6 +1112,8 @@ For a standalone review file include:
 3. Live demonstrations of implemented motion with purpose, preset, timing, trigger, replay, and reduced-motion behavior.
 4. Required screens as a working prototype with IDs, names, modes, relevant state controls, and language toggles. Use device frames only if helpful; do not force ornament.
 5. Audit results, inspection notes, limitations, sample-content disclosures, and authorized master content/proposed changes.
+
+For a logo, graphic, email, print file or video, hand over the finished files themselves plus: the editable source, the sizes and formats delivered, font and media licences, what was machine-generated, and what only a person can still check (trademark search, client test, printer proof, native-speaker reading). Do not wrap them in an HTML report unless asked.
 
 Keep review controls separate from product UI. For genuinely offline HTML, embed permitted assets/fonts and test offline; respect licenses. For a single-file deliverable, embed documentation and token metadata rather than requiring a separate MASTER.md.
 
@@ -837,7 +1166,7 @@ Commands are listed with the release that ships them. A command that is not pres
 |---|---|---|
 | `scripts/wcag_contrast.py FG BG` | WCAG contrast ratio of one pair (Python standard library; kept for v3 users, superseded by `contrast`) | 3.3 (available) |
 | `doctor` | Node, browser and device tools; project stack (`stack.kind`, styling system, versions, Expo config, React Native swap inference) | 4.0.0 (available) |
-| `init` | Create `.provenia/` (config, refs, proof ledger, record) from the detected stack | 4.0.0 (available) |
+| `init` | Create `.provenia/` (config, refs, proof ledger, record) from the detected stack. `--surfaces mark,graphic` names file work | 4.0.0 (available) |
 | `ref add` | Register a reference with its SHA-256, pixel size and rights note | 4.0.0 (available) |
 | `contrast` | Contrast of colour pairs; records MEASURED results for exact pairs | 4.0.0 (available) |
 | `measure-image` | Colour, area share and rhythm from a reference image, with uncertainty; a non-flat region is downgraded to INFERRED | 4.0.0 (available) |
@@ -849,6 +1178,13 @@ Commands are listed with the release that ships them. A command that is not pres
 | `render --target rn-web` | Browser audit of a React Native web build. Native checks remain `NOT_TESTED`. | 4.1 (available) |
 | `extract-url` | Computed colours, fonts, sizes, line heights, spacing and radii from a URL or local file. Does not register a reference. | available |
 | `render --compare-ref <id>` | Clone guard against a reference PNG registered with `ref add` | available |
+| `mark-audit <svg>` | Structure, live text, clipping, visibility and contrast of a logo; one-colour, small-size and complexity leads; writes a contact sheet to look at. `--background <hex>` | 5.0 (available) |
+| `tokens check <file> [--css <file>]`, `tokens css <file> --write <file>` | Validates a Design Tokens 2025.10 file, finds CSS drift, writes CSS custom properties | 5.0 (available) |
+| `render --target graphic` | Exact artboard, safe zone, clipping, fonts, measured contrast. `--size WxH` or `--preset`, `--safe <px>` | 5.0 (available) |
+| `email-audit <html>` | Email structure, links, images, size; previews at two widths, dark and without images | 5.0 (available) |
+| `print-audit <pdf> --trim <WxH mm>` | Page boxes, fonts, image ppi, output intent. `--bleed`, `--min-ppi`. Needs Poppler | 5.0 (available) |
+| `media-audit <video>` | Format, frame, captions, black and still parts, loudness, loop seam, alpha. `--size`, `--aspect` or `--preset`; `--captions <file> --lang <code>` or `--no-speech`; `--loop`; `--alpha`. Needs FFmpeg | 5.0 (available) |
+| `critic prepare`, `critic judge` | Blind side-by-side packs with swapped order; records leads only | 5.0 (available) |
 | `render --target android` | Native evidence through `adb` with settings restored. Exercised on a physical API 37 phone and covered by synthetic adb tests. | 4.1 (available) |
 
 `extract-url <url|file>` reads computed styles in a browser at the same widths as `render`. Every measurement is `MEASURED` with `surface: web`. The stored target drops the URL query and hash. The run hashes the saved HTML snapshot. A URL with credentials is a usage error and is not fetched. No browser skips `extract-computed-styles` with reason `no-browser` and exits 3. `ref add` remains the only way to register a reference.
@@ -865,7 +1201,7 @@ For Android, run `render --target android --root <project>` with the app already
 
 ## The gate line
 
-`gate` prints as its last line `PROVENIA GATE: <STATE> (pass <n>, fail <n>, skipped <n>, waived <n>)`, followed by ` surfaces: web=… android=… ios=…` when native surfaces are configured, and by ` motion=PASS|FAIL|NOT_TESTED` when `config.motion.required` is true (rule G21). Superseded runs (an older run of the same command, surface, target and `--scope`) are not counted and are listed in `gate.json` under `superseded`. Quote that line verbatim in the handoff.
+`gate` prints as its last line `PROVENIA GATE: <STATE> (pass <n>, fail <n>, skipped <n>, waived <n>)`, followed by ` surfaces: web=… android=… ios=…` when any surface other than `web` is configured, and by ` motion=PASS|FAIL|NOT_TESTED` when `config.motion.required` is true (rule G21). Superseded runs (an older run of the same command, surface, target and `--scope`) are not counted and are listed in `gate.json` under `superseded`. Quote that line verbatim in the handoff.
 
 `gate --hook claude` and `gate --hook cursor` read JSON on stdin and exit 0. They ask the agent to continue only when the state is not `VERIFIED_FOR_REVIEW`, and that request includes the gate line. They print nothing when `.provenia/` is missing, the tier is `spec-only`, or the project is already verified. They do not edit the user's settings. Snippets are in `assets/hooks/`.
 
@@ -890,6 +1226,10 @@ Provenia works alone. When other tools are installed, use them as evidence produ
 A tool's output can support a MEASURED entry only when the project lists the tool in `config.externalProducers` and the output is saved with its command and hashes. External output cannot be re-verified by `gate --reverify`; it is reported as such. Native-surface evidence is accepted only from Provenia's own device render, never from an external tool.
 
 Candidates: Impeccable (static design detector), extract-design-system (computed-style extraction), agent-browser (browser control), agent-device (iOS and Android accessibility-tree snapshots), Google's Android CLI (`android layout` UI-tree JSON), Expo MCP automation tools.
+
+## Generators for graphics and video
+
+Name the capability needed (image, video, voice, music, HTML-to-video), then use what the user already has. Say the expected cost before spending and wait for a yes. Send only what the job needs; never upload private files to a service the user did not choose. Generated lettering, logos and interface text are replaced by real ones. Record service, model, date and licence for each file, and keep a local copy: hosted links expire. A generator's own quality score is not evidence.
 
 ## Skills to defer to for API how-to
 
