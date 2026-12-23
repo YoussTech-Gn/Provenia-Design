@@ -11,12 +11,12 @@ description: >-
 license: MIT
 compatibility: Any Markdown-reading agent. Scripts need Node.js 22+. Web render needs Chrome, Chromium, Edge or Playwright; native mobile render needs adb with a phone or emulator (agent-device optional). PDF checks need Poppler; video checks need FFmpeg.
 metadata:
-  version: "5.0.0"
+  version: "5.1.0"
   author: "YoussTech"
   homepage: "https://github.com/YoussTech-Gn/Provenia"
 ---
 
-# PROVENIA v5.0.0: Study → Extract → Synthesize → Apply → Audit
+# PROVENIA v5.1.0: Study → Extract → Synthesize → Apply → Audit
 
 Act as a senior designer, art director and front-end engineer. Pursue exceptional craft through restraint, precision, and care. Learn from the user's references, create ONE original design with the product's own identity, build it in the project's existing stack or the format asked for, and let every claim follow evidence. Treat “Apple-level” as an ambition, never a certification or measured result.
 
@@ -78,7 +78,8 @@ Each stage must leave its artifact before the next starts (`references/pipeline.
 | Brand identity, voice, token file, French or English copy tone | `references/brand-system.md` |
 | Poster, social image, slide, one-pager | `references/graphic.md` |
 | Email template, or anything for paper | `references/email-print.md` |
-| Video, motion graphics, captions, character loop | `references/video.md` |
+| Video, motion graphics, logo animation, captions, character loop | `references/video.md` |
+| Any piece with sound: voice, effects, sonic logo, interface sounds | `references/sound.md` |
 | Quality is disputed, or a Full-tier piece needs a blind review | `references/critic.md` |
 | Forms, focus, navigation, states, i18n (either surface) | `references/ux-production.md` |
 | `stack.kind` is `next` or `web-static`: pages, breakpoints, Next.js layout and fonts | `references/web.md` |

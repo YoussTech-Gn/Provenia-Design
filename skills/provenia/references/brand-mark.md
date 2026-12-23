@@ -9,7 +9,10 @@ Read for any logo work. The delivered SVG belongs to surface `mark`; `mark-audit
 3. **Study the category.** Record what the competitors share. Marks are studied for structure and never copied.
 4. **Write 8 to 10 one-sentence ideas** across at least two mark types (wordmark, letterform, symbol, combined, emblem). Keep three that differ in idea, not in colour. Each combines at most two devices.
 5. **Swap test.** Put a competitor's name beside the mark. If nothing feels wrong, the idea is not specific enough.
-6. **Glance test.** Someone who sees the mark for two seconds, without a caption, should name at least one thing the brand is or does. Being unusual never excuses being unclear: if the idea needs your sentence to be seen, redraw it or drop it. When the mark joins two things, both must be recognisable on their own, as drawn objects. A thing suggested only by gaps, cuts or cropping usually disappears.
+6. **Glance test**, the default for a new or little-known brand. Someone who sees the mark for two seconds, without a caption, should name at least one thing the brand is or does. Being unusual never excuses being unclear: if the idea needs your sentence to be seen, redraw it or drop it. When the mark joins two things, both must be recognisable on their own, as drawn objects. A thing suggested only by gaps, cuts or cropping usually disappears.
+7. **Abstract route.** Take it only when the user asks for an abstract mark, when people already know the brand, or when the product is tied to something they find unpleasant. The glance test then becomes a memory test: after one or two looks, can someone describe the mark or sketch it? If the sketch could be any company's, it fails. Say which route you took and why.
+
+A new brand never shows its symbol without its name. An app icon comes from the symbol or one letter, never from a shrunken wordmark.
 
 Colour and shape have no universal meanings. Treat a cultural reading as a hypothesis for people from that audience to confirm.
 
@@ -38,7 +41,7 @@ Colour and shape have no universal meanings. Treat a cultural reading as a hypot
 
 About four in ten published brand icons fail the 16 px lead, so it is not a fault in itself. It says the mark needs a simplified small version: fewer parts, wider gaps, heavier strokes.
 
-Then do the glance test on the one-colour symbol alone, at about 120 px. If a fresh helper that has not seen the brief is available, show it only that picture and ask what it sees and what such a company might do. Otherwise write down the first three nouns a stranger would say. If the subject of the brand is not among them, return to the drawing. This is an opinion, not evidence.
+Then do the test of your route on the one-colour symbol alone. For the glance test, look at it at about 120 px. If a fresh helper that has not seen the brief is available, show it only that picture and ask what it sees and what such a company might do. Otherwise write down the first three nouns a stranger would say. If the subject of the brand is not among them, return to the drawing. For an abstract mark, ask the helper to describe it from memory instead, and compare the answer with the drawing. This is an opinion, not evidence.
 
 The tool cannot see accidental readings, similarity to another brand or whether an idea is good. Read the mirrored and blurred rows of the sheet, compare it beside the competitors at equal size, and label the opinion as a reviewer assessment.
 
@@ -48,7 +51,7 @@ Present the three one-colour directions with one line of reasoning each, their s
 
 ## Kit
 
-Build only what the brief needs, usually: main lockup, stacked lockup, symbol, small version, and each in full colour, one colour and reversed. Put every delivered SVG in `config.deliverables`. State clear space in units of the mark, the minimum size, and what not to do. Record colours as tokens (`references/brand-system.md`).
+Build only what the brief needs, usually: main lockup, stacked lockup, symbol, small version, and each in full colour, one colour and reversed. Put every delivered SVG in `config.deliverables`. State clear space in units of the mark, the minimum size, and what not to do. Keep the symbol and the name in separate named groups in the SVG, so that the mark can be animated later. Record colours as tokens (`references/brand-system.md`).
 
 Mockups use the approved vector placed unchanged. A generated scene must not redraw it.
 

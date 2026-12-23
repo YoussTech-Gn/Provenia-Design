@@ -11,6 +11,24 @@ Git history starts on 2026-12-01 with two commits: `dd9ddec` (usage guide) and `
 
 ## [Unreleased]
 
+## [5.1.0] - 2026-12-23
+
+Sound and logo animation, with sound checks tested on clips made to break them. No new blocking check; evidence classes, gate states and `## C2. Motion` are unchanged.
+
+### Added
+
+- `references/sound.md`: sound for video, sonic logos, interface sounds, levels and rights. A sound file without a picture has no check, so it is delivered as `UNVERIFIED_DRAFT`.
+- `references/video.md` has a section for logo animation as the deliverable. An explainer still does not open with one.
+- `media-audit` leads: `media-mono-fold` (voices that fade when both channels play from one speaker) and `media-small-speaker` (sound mostly below 200 Hz). The thresholds gave no lead on 22 real stereo clips and 4 finished videos.
+- Arabic captions, only with `--lang ar`: 20 characters per second, Latin `?` `,` `;` after Arabic words, and spaces before Arabic marks.
+- Logos: an abstract route with its own memory test. The glance test stays the default for a new or little-known brand.
+- Graphics: a grid built from the line height, line length for running text, one size ratio.
+- `references/sources.md` lists the standards behind the 5.0 and 5.1 rules, and says which books were not opened.
+
+### Changed
+
+- The true peak has its own lead, `media-true-peak`. `media-loudness` now covers loudness and silence only.
+
 ## [5.0.0] - 2026-12-23
 
 Provenia now designs and checks files as well as interfaces: logos, graphics, email, print and video. The evidence classes, check statuses, gate states, UI rules and `## C2. Motion` are unchanged. In a first blind comparison with version 4.1 (`evals/06-brand-beyond-ui.md`: one person, one run per version) 5.0 won three of six briefs, below its pass rule of four. The guidance for logos, video and brand sheets was then rewritten and those three briefs were run again; the same person preferred 5.0 in all three. That person had already seen the 4.1 pieces, so the second round was not fully blind. This shows a direction, not a statistic.

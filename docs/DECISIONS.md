@@ -67,3 +67,14 @@ Maintainer decisions for Provenia 4.0. `X-` rows were made by the maintainer (Yo
 | V5-10 | The six-brief comparison with 4.1 is `NOT_RUN` | It needs a person to choose blind |
 
 Unverified: whether Kinetia and Lumeni accept envelopes with the new surface names.
+
+## 5.1 (2026-12-23)
+
+| ID | Decision | Why |
+|---|---|---|
+| V51-1 | The glance test stays the default for logos; an abstract route is added beside it (YoussTech) | It came from the reasons given in the 4.1 comparison, and published research supports descriptive marks for unfamiliar brands |
+| V51-2 | Mono loss is measured by adding the channels, not with FFmpeg's `aphasemeter` | The correlation stayed at +0.52 while a 1500 Hz part disappeared in mono, and went negative on harmless stereo width |
+| V51-3 | A true peak above 0 dBTP does not block | A tone whose highest sample is -3.0 dBFS reads +0.6 dBTP: over zero without a clipped sample |
+| V51-4 | No surface for sound files alone | It would change the gate and schemas for work nobody has asked for yet |
+| V51-5 | No `--motion-ready` check on SVG groups | Group names are easy to add and prove nothing; one sentence of guidance is enough |
+| V51-6 | Arabic captions are checked only with `--lang ar`; bidi order is not checked | Most videos are in French and English, and a text file does not show the rendered order |

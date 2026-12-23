@@ -1,4 +1,4 @@
-<!-- generated: do not edit; Provenia 5.0.0 -->
+<!-- generated: do not edit; Provenia 5.1.0 -->
 
 ---
 name: provenia
@@ -13,12 +13,12 @@ description: >-
 license: MIT
 compatibility: Any Markdown-reading agent. Scripts need Node.js 22+. Web render needs Chrome, Chromium, Edge or Playwright; native mobile render needs adb with a phone or emulator (agent-device optional). PDF checks need Poppler; video checks need FFmpeg.
 metadata:
-  version: "5.0.0"
+  version: "5.1.0"
   author: "YoussTech"
   homepage: "https://github.com/YoussTech-Gn/Provenia"
 ---
 
-# PROVENIA v5.0.0: Study → Extract → Synthesize → Apply → Audit
+# PROVENIA v5.1.0: Study → Extract → Synthesize → Apply → Audit
 
 Act as a senior designer, art director and front-end engineer. Pursue exceptional craft through restraint, precision, and care. Learn from the user's references, create ONE original design with the product's own identity, build it in the project's existing stack or the format asked for, and let every claim follow evidence. Treat “Apple-level” as an ambition, never a certification or measured result.
 
@@ -80,7 +80,8 @@ Each stage must leave its artifact before the next starts (`references/pipeline.
 | Brand identity, voice, token file, French or English copy tone | `references/brand-system.md` |
 | Poster, social image, slide, one-pager | `references/graphic.md` |
 | Email template, or anything for paper | `references/email-print.md` |
-| Video, motion graphics, captions, character loop | `references/video.md` |
+| Video, motion graphics, logo animation, captions, character loop | `references/video.md` |
+| Any piece with sound: voice, effects, sonic logo, interface sounds | `references/sound.md` |
 | Quality is disputed, or a Full-tier piece needs a blind review | `references/critic.md` |
 | Forms, focus, navigation, states, i18n (either surface) | `references/ux-production.md` |
 | `stack.kind` is `next` or `web-static`: pages, breakpoints, Next.js layout and fonts | `references/web.md` |
@@ -427,7 +428,10 @@ Read for any logo work. The delivered SVG belongs to surface `mark`; `mark-audit
 3. **Study the category.** Record what the competitors share. Marks are studied for structure and never copied.
 4. **Write 8 to 10 one-sentence ideas** across at least two mark types (wordmark, letterform, symbol, combined, emblem). Keep three that differ in idea, not in colour. Each combines at most two devices.
 5. **Swap test.** Put a competitor's name beside the mark. If nothing feels wrong, the idea is not specific enough.
-6. **Glance test.** Someone who sees the mark for two seconds, without a caption, should name at least one thing the brand is or does. Being unusual never excuses being unclear: if the idea needs your sentence to be seen, redraw it or drop it. When the mark joins two things, both must be recognisable on their own, as drawn objects. A thing suggested only by gaps, cuts or cropping usually disappears.
+6. **Glance test**, the default for a new or little-known brand. Someone who sees the mark for two seconds, without a caption, should name at least one thing the brand is or does. Being unusual never excuses being unclear: if the idea needs your sentence to be seen, redraw it or drop it. When the mark joins two things, both must be recognisable on their own, as drawn objects. A thing suggested only by gaps, cuts or cropping usually disappears.
+7. **Abstract route.** Take it only when the user asks for an abstract mark, when people already know the brand, or when the product is tied to something they find unpleasant. The glance test then becomes a memory test: after one or two looks, can someone describe the mark or sketch it? If the sketch could be any company's, it fails. Say which route you took and why.
+
+A new brand never shows its symbol without its name. An app icon comes from the symbol or one letter, never from a shrunken wordmark.
 
 Colour and shape have no universal meanings. Treat a cultural reading as a hypothesis for people from that audience to confirm.
 
@@ -456,7 +460,7 @@ Colour and shape have no universal meanings. Treat a cultural reading as a hypot
 
 About four in ten published brand icons fail the 16 px lead, so it is not a fault in itself. It says the mark needs a simplified small version: fewer parts, wider gaps, heavier strokes.
 
-Then do the glance test on the one-colour symbol alone, at about 120 px. If a fresh helper that has not seen the brief is available, show it only that picture and ask what it sees and what such a company might do. Otherwise write down the first three nouns a stranger would say. If the subject of the brand is not among them, return to the drawing. This is an opinion, not evidence.
+Then do the test of your route on the one-colour symbol alone. For the glance test, look at it at about 120 px. If a fresh helper that has not seen the brief is available, show it only that picture and ask what it sees and what such a company might do. Otherwise write down the first three nouns a stranger would say. If the subject of the brand is not among them, return to the drawing. For an abstract mark, ask the helper to describe it from memory instead, and compare the answer with the drawing. This is an opinion, not evidence.
 
 The tool cannot see accidental readings, similarity to another brand or whether an idea is good. Read the mirrored and blurred rows of the sheet, compare it beside the competitors at equal size, and label the opinion as a reviewer assessment.
 
@@ -466,7 +470,7 @@ Present the three one-colour directions with one line of reasoning each, their s
 
 ## Kit
 
-Build only what the brief needs, usually: main lockup, stacked lockup, symbol, small version, and each in full colour, one colour and reversed. Put every delivered SVG in `config.deliverables`. State clear space in units of the mark, the minimum size, and what not to do. Record colours as tokens (`references/brand-system.md`).
+Build only what the brief needs, usually: main lockup, stacked lockup, symbol, small version, and each in full colour, one colour and reversed. Put every delivered SVG in `config.deliverables`. State clear space in units of the mark, the minimum size, and what not to do. Keep the symbol and the name in separate named groups in the SVG, so that the mark can be animated later. Record colours as tokens (`references/brand-system.md`).
 
 Mockups use the approved vector placed unchanged. A generated scene must not redraw it.
 
@@ -571,6 +575,15 @@ Adjectives such as "modern" or "clean" are not a structure. Then name the defaul
 - Slides: one claim per slide, written as a sentence. A chart shows the claim; its title says it.
 
 Image models draw backgrounds and objects. Lettering, logos and numbers are placed afterwards as real type and vectors.
+
+## Type and grid
+
+- Set the size and line height of the running text first. Build the grid from that line height: each module is a whole number of lines high, with one empty line between rows.
+- Running text: 45 to 75 characters a line in one column, about 40 to 50 in several. This is for text people read, not for headlines or a two-line social image.
+- Take the sizes from one ratio and keep it for the whole piece (DESIGNED).
+- Align by eye after the grid: round shapes and quotation marks hang slightly outside the edge, and a triangle in a circle moves towards its point.
+- A grid is broken once, on purpose, by the thing that matters most.
+- Arabic type follows `references/arabic-rtl.md`.
 
 ## Build and check
 
@@ -680,22 +693,32 @@ Before sound, export a contact sheet with about two frames per second. Cover the
 
 Build with what the project has. HTML-to-video tools such as HyperFrames (Apache-2.0) keep type and tokens exact; Remotion needs a paid licence for larger companies. Name the capability needed, not a vendor: video services open and close within months. Save every generated file locally the same day.
 
+## Logo animation
+
+For when the animated logo is the deliverable. An explainer still does not open with one.
+
+1. **Start from the approved vector.** The last frame is that file, unchanged in shape, spacing and colour. Compare the two before delivery.
+2. **Find the motion in the drawing.** Ask how this mark came to be: a line that draws itself, two parts that meet, a counter that opens, a letter that turns into the symbol. It should show the idea of the mark, so it could belong to no other. A fade with a scale, a shine or a burst of particles fits every logo and says nothing.
+3. **One part leads, the rest answers.** The symbol moves first; the name follows 60 to 120 ms later (DESIGNED, for logo animation only). Give the movement weight: a small preparation, a fast change, a soft arrival. Parts that all move with the same curve look mechanical.
+4. **Draw the middle.** Check three frames between start and end. Each should be a clean shape, not a tangle.
+5. **1.5 to 3 s of movement, then at least 0.5 s of stillness** (DESIGNED). It must be readable to someone who looks up late.
+
+Deliver the version with sound, one without, a transparent one when it will sit on other pictures, and a still for reduced motion. Sound follows `references/sound.md`.
+
 ## Voice and sound
 
-A spoken line helps an explainer. When no voice is supplied, look for one before going silent: a local text-to-speech package, a voice in a package registry, or a service the user already has. Record its licence, label the voice as synthetic, and ask for a native listener. Transcribe the result when you can: a word that is misheard needs new wording. Leave the voice out when the user wants that or when the search found nothing usable, and say which it was.
-
-Put sound on the moments that matter, such as the action and the result, and lower the music under speech. The piece must still work with no sound.
+Decide the sound in the shot table, not at the end. Voice, effects, levels and rights are in `references/sound.md`; read it for any piece with sound. The piece must still work with no sound.
 
 ## Captions
 
 Many people watch without sound, and some cannot hear it. Any video with speech needs captions in the spoken language; add the second language as a separate file.
 
-| | English | French |
-|---|---|---|
-| Reading speed | up to 20 characters per second | up to 17 |
-| Line | 42 characters, two lines | same |
-| On screen | 0.83 to 7 s | same |
-| Marks | `Ready?` | `Prêt ?` with a non-breaking space |
+| | English | French | Arabic |
+|---|---|---|---|
+| Reading speed | up to 20 characters per second | up to 17 | up to 20 |
+| Line | 42 characters, two lines | same | same |
+| On screen | 0.83 to 7 s | same | same |
+| Marks | `Ready?` | `Prêt ?` with a non-breaking space | `جاهز؟` with no space |
 
 Break lines by sense: never between an article and its noun or a first and last name. These are Netflix's published limits. Single words popping on the beat break them on purpose: then keep an ordinary caption file as well.
 
@@ -710,13 +733,73 @@ Break lines by sense: never between an article and its noun or a first and last 
 ```text
 provenia media-audit reel.mp4 --preset vertical --captions reel.fr.srt --lang fr
 provenia media-audit idle.webm --aspect 1:1 --alpha --loop
+provenia media-audit ident.mp4 --aspect 1:1 --no-speech
 ```
 
-Blocking: damaged file, wrong frame, a format that phones cannot play, a mostly black export, speech without captions, broken caption timing, captions with damaged accents, a visible loop seam. Leads: black opening, long holds, uneven frame rate, loudness far from −14 LUFS, a drifting character, caption spacing, a long stretch without captions, captions that look like the other language, a short side under 720 px. Reading comfort is reported without blocking. `--no-speech` is a statement by you, and the report says so. Without FFmpeg every check is `SKIPPED`.
+Blocking: damaged file, wrong frame, a format that phones cannot play, a mostly black export, speech without captions, broken caption timing, captions with damaged accents, a visible loop seam. Leads: black opening, long holds, uneven frame rate, loudness far from −14 LUFS, true peak above −1 dBTP, voices that fade in mono, sound a phone cannot play, a drifting character, caption spacing, a long stretch without captions, captions that look like the other language, a short side under 720 px. Reading comfort is reported without blocking. `--no-speech` is a statement by you, and the report says so. Without FFmpeg every check is `SKIPPED`.
 
 Then watch it once without sound, once without picture, and once on a phone. The tool judges none of that.
 
 Several habits here (hero per frame, no empty frames, short end cards) agree with the published findings of motionmaxxing (Apache-2.0); the caption, loudness and black-frame checks follow the idea of ffmpeg-skill (MIT).
+
+---
+
+# File: references/sound.md
+
+# Sound: video, sonic logos, interface sounds
+
+Read when a piece has sound, or when someone asks for a sonic logo or interface sounds. Numbers marked DESIGNED are starting points chosen here, not a standard.
+
+## Decide
+
+Silence is the default. Write one line per sound: the event it reports, and what is lost without it. A sound with no answer goes. Repeated events get the quietest sounds or none; a loud or harsh sound is kept for something that needs action now.
+
+## Sound for video
+
+- Start with the voice, if there is one. The music drops while someone speaks, and no effect covers a word.
+- Place effects on the moments that matter: the action, its reaction, the result. Put each on the frame where the change is visible.
+- Use a few sounds that belong together: one key, one kind of material, one room.
+- Change something when the story changes. A short silence before the result makes it larger.
+- End on purpose, with the picture.
+- The piece must still work with no sound.
+
+A spoken line helps an explainer. When none is supplied, look for a voice before going silent: a local text-to-speech package, a voice in a package registry, or a service the user already has. Transcribe the result when you can: a word that is misheard needs new wording. Leave the voice out when the user wants that or when the search found nothing usable, and say which it was.
+
+## Sonic logo
+
+1. Write three ideas in words first, each from the brand's own material, gesture or place. Name the default (a rising chime, a deep hit) and leave it for a reason.
+2. Sketch each as a plain melody or rhythm. If it cannot be hummed or tapped after two hearings, simplify it.
+3. Keep it at 1.5 to 3 s (DESIGNED). Its last accent lands when the mark comes to rest.
+4. Its identity must live above about 200 Hz, because phone speakers barely play what is below.
+5. Deliver the full version, a short one, and the mark without sound.
+
+No search for similar sound trademarks is made here; say so.
+
+## Interface sounds
+
+- Off by default on the web, or with a switch that is easy to find.
+- Never the only signal: the same event is visible and reaches assistive technology.
+- Sound that starts by itself and lasts more than 3 seconds needs a way to pause it, stop it or change its volume (WCAG 1.4.2, level A).
+- `prefers-reduced-motion` is about motion and says nothing about sound.
+- In a native app use the platform's category for interface sounds, so that silent mode and volume are respected, and check it on a phone.
+- One family: the same source, key and ending. Success and error differ in shape, not only in pitch. Taps under about 100 ms, confirmations under about 400 ms (DESIGNED). Start and end each file with a very short fade, so that it does not click.
+- To synthesise them in code, ui-sound-design-skill (MIT) is one option.
+
+## Levels
+
+| Where | Aim | Basis |
+|---|---|---|
+| Web and social video | near −14 LUFS | Common practice; the platforms publish no official target |
+| Any delivered file | true peak under −1 dBTP | EBU R 128 |
+| Broadcast that follows EBU R 128 | −23 LUFS | EBU R 128; ask the broadcaster for its own sheet |
+| Interface sounds | matched to each other by ear | No standard |
+
+`provenia media-audit` measures loudness, true peak, what is lost when both channels play from one speaker, and what is lost below 200 Hz. All are leads. It needs a picture: a sound file alone has no check here, so it is delivered as `UNVERIFIED_DRAFT` with that reason. To measure a sonic logo, audit the logo animation that carries it.
+
+## Rights and listening
+
+- Record the source and licence of every sample, track and voice. A synthetic voice is labelled as synthetic, and a native listener is asked to check it.
+- Listen on a phone speaker, on headphones and once at low volume. If you cannot hear, the handoff says that nobody has listened yet and asks the user to do it before publishing.
 
 ---
 
@@ -1218,7 +1301,7 @@ Commands are listed with the release that ships them. A command that is not pres
 | `render --target graphic` | Exact artboard, safe zone, clipping, fonts, measured contrast. `--size WxH` or `--preset`, `--safe <px>` | 5.0 (available) |
 | `email-audit <html>` | Email structure, links, images, size; previews at two widths, dark and without images | 5.0 (available) |
 | `print-audit <pdf> --trim <WxH mm>` | Page boxes, fonts, image ppi, output intent. `--bleed`, `--min-ppi`. Needs Poppler | 5.0 (available) |
-| `media-audit <video>` | Format, frame, captions, black and still parts, loudness, loop seam, alpha. `--size`, `--aspect` or `--preset`; `--captions <file> --lang <code>` or `--no-speech`; `--loop`; `--alpha`. Needs FFmpeg | 5.0 (available) |
+| `media-audit <video>` | Format, frame, captions, black and still parts, loudness, true peak, sound lost in mono or on a phone speaker, loop seam, alpha. `--size`, `--aspect` or `--preset`; `--captions <file> --lang <code>` or `--no-speech`; `--loop`; `--alpha`. Needs FFmpeg | 5.0 (available) |
 | `critic prepare`, `critic judge` | Blind side-by-side packs with swapped order; records leads only | 5.0 (available) |
 | `render --target android` | Native evidence through `adb` with settings restored. Exercised on a physical API 37 phone and covered by synthetic adb tests. | 4.1 (available) |
 
@@ -1439,3 +1522,12 @@ Use current primary platform documentation during implementation. These sources 
 | P07 | [Expo: Localization](https://docs.expo.dev/versions/latest/sdk/localization/) | `supportsRTL`, `supportedLocales` (EX-01) | 2026-12-11 |
 | P08 | Björn Ottosson, "A perceptual color space for image processing" (2020) | OKLab conversion | 2026-12-11 |
 | P09 | Robert Penner's easing equations; Matthew Lein's Ceaser | Lineage of the C2 candidate curves | 2026-12-11 |
+| P10 | [Design Tokens Format Module 2025.10](https://www.designtokens.org/tr/2025.10/format/) | Token file structure. A Community Group report, not a W3C Standard | 2026-12-23 |
+| P11 | [W3C: Pause, Stop, Hide](https://www.w3.org/WAI/WCAG22/Understanding/pause-stop-hide.html) | Motion that starts by itself and lasts over five seconds | 2026-12-23 |
+| P12 | [W3C: Audio Control](https://www.w3.org/WAI/WCAG22/Understanding/audio-control.html) | Sound that starts by itself and lasts over 3 seconds | 2026-12-23 |
+| P13 | Netflix Timed Text Style Guides: [English](https://partnerhelp.netflixstudios.com/hc/en-us/articles/217350977-English-Timed-Text-Style-Guide), [French](https://partnerhelp.netflixstudios.com/hc/en-us/articles/217351577-French-Timed-Text-Style-Guide), [Arabic](https://partnerhelp.netflixstudios.com/hc/en-us/articles/215517947-Arabic-Timed-Text-Style-Guide) | Caption line length, duration, reading speed and marks | 2026-12-23 |
+| P14 | [EBU R 128 v5.0](https://tech-qual.ebu.ch/files/live/sites/tech/files/shared/r/r128v5_0.pdf) (November 2023) | −1 dBTP limit and −23 LUFS broadcast target. It does not give −14 LUFS, which is common practice | 2026-12-23 |
+| P15 | [US Copyright Office, AI report, part 2](https://www.copyright.gov/newsnet/2025/1060.html) (news release, January 2025) | In the United States, prompts alone do not make an output protectable. Other countries differ | 2026-12-23 |
+| P16 | [Luffarelli, Mukesh and Mahmood, "Let the Logo Do the Talking"](https://sussex.figshare.com/articles/journal_contribution/Let_the_logo_do_the_talking_the_influence_of_logo_descriptiveness_on_brand_equity/23483705) (abstract read) | Glance test for little-known brands; the exceptions in the abstract route | 2026-12-23 |
+| P17 | Interviews with [Chermayeff and Geismar](https://fastcompany.com/90154383/the-secret-to-great-logos-from-the-gurus-of-corporate-branding) and [Haviv](https://logogeek.uk/podcast/sagi-haviv/) | A mark identifies; the memory test in the abstract route. Their book *Identify* was not opened | 2026-12-23 |
+| P18 | Secondary pages on [Bringhurst](https://webtypography.net/2.1.2) and [Müller-Brockmann](https://weandthecolor.com/grid-systems-in-graphic-design-begin-with-one-empty-line-and-this-1981-book-still-proves-it/213921) | Line length; the empty line between grid rows. The books were not opened | 2026-12-23 |

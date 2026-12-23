@@ -155,3 +155,28 @@ Repositories were read as web pages on their default branch; no commit was recor
 | arXiv 2510.08783 | preprint | Model judges of interfaces are reliable only for large differences: critic results stay leads |
 
 Measured here: Simple Icons 16.41.0 (CC0). 3,478 icons through the static mark checks, 0 blocking failures. Path segments: median 44, 95th percentile 207, 99th 470; the complexity lead starts at 500. Of 290 rendered icons, 117 lost at least half of their parts at 16 px, 79 at 24 px and 51 at 32 px.
+
+## 5.1 research (read 2026-12-23)
+
+Sources behind the rules are P10 to P18 in `skills/provenia/references/sources.md`. Also read:
+
+| Source | License (as found) | Finding and use |
+|---|---|---|
+| FFmpeg `aphasemeter` documentation (7.0 filter pages) | LGPL/GPL project | Mean phase from -1 to 1. Tested and not used, see below |
+| *Designing with Sound*, Case and Day (O'Reilly, 2018), public pages | proprietary | Chapter titles only. Its numbers and lists were not seen, so none is quoted |
+| MDN, `prefers-reduced-motion` | CC BY-SA | Describes motion only |
+| dannyjpwilliams/ui-sound-design-skill | MIT | Turns descriptions into Web Audio code. Named as an option; nothing copied |
+| langchain-ai/design-agent and whaleyxbt/claude-motion, sound skills | not stated on the page | Read for comparison; nothing copied |
+
+Measured here with FFmpeg 6.1.1. "Fold" is the loss of the 300 to 3400 Hz band in LU when both channels are added; "phone" is the loss after a 200 Hz high-pass.
+
+| Clip | aphasemeter mean | Fold | Phone |
+|---|---|---|---|
+| Inverted channel, 440 Hz | -1.00 | 54.5 | 0.3 |
+| 1500 Hz inverted over 110 Hz in phase | +0.52 | 12.6 | 6.1 |
+| 90 degree shift, 440 Hz | 0.00 | 3.1 | 0.4 |
+| 60 Hz tone | +1.00 | 0.0 | 41.7 |
+| 22 stereo clips from frozen-bubble-data and sound-theme-freedesktop (game music and interface sounds, some nearly identical) | not measured | 0.0 to 1.3 | 0.0 to 7.5 |
+| 4 finished videos from the 4.1 comparison | not all measured | 0.0 to 1.3 | 1.5 to 2.2 |
+
+The leads start at 6 (fold) and 10 (phone). No audio file from these packages is in the repository.

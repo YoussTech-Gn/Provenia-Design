@@ -37,22 +37,32 @@ Before sound, export a contact sheet with about two frames per second. Cover the
 
 Build with what the project has. HTML-to-video tools such as HyperFrames (Apache-2.0) keep type and tokens exact; Remotion needs a paid licence for larger companies. Name the capability needed, not a vendor: video services open and close within months. Save every generated file locally the same day.
 
+## Logo animation
+
+For when the animated logo is the deliverable. An explainer still does not open with one.
+
+1. **Start from the approved vector.** The last frame is that file, unchanged in shape, spacing and colour. Compare the two before delivery.
+2. **Find the motion in the drawing.** Ask how this mark came to be: a line that draws itself, two parts that meet, a counter that opens, a letter that turns into the symbol. It should show the idea of the mark, so it could belong to no other. A fade with a scale, a shine or a burst of particles fits every logo and says nothing.
+3. **One part leads, the rest answers.** The symbol moves first; the name follows 60 to 120 ms later (DESIGNED, for logo animation only). Give the movement weight: a small preparation, a fast change, a soft arrival. Parts that all move with the same curve look mechanical.
+4. **Draw the middle.** Check three frames between start and end. Each should be a clean shape, not a tangle.
+5. **1.5 to 3 s of movement, then at least 0.5 s of stillness** (DESIGNED). It must be readable to someone who looks up late.
+
+Deliver the version with sound, one without, a transparent one when it will sit on other pictures, and a still for reduced motion. Sound follows `references/sound.md`.
+
 ## Voice and sound
 
-A spoken line helps an explainer. When no voice is supplied, look for one before going silent: a local text-to-speech package, a voice in a package registry, or a service the user already has. Record its licence, label the voice as synthetic, and ask for a native listener. Transcribe the result when you can: a word that is misheard needs new wording. Leave the voice out when the user wants that or when the search found nothing usable, and say which it was.
-
-Put sound on the moments that matter, such as the action and the result, and lower the music under speech. The piece must still work with no sound.
+Decide the sound in the shot table, not at the end. Voice, effects, levels and rights are in `references/sound.md`; read it for any piece with sound. The piece must still work with no sound.
 
 ## Captions
 
 Many people watch without sound, and some cannot hear it. Any video with speech needs captions in the spoken language; add the second language as a separate file.
 
-| | English | French |
-|---|---|---|
-| Reading speed | up to 20 characters per second | up to 17 |
-| Line | 42 characters, two lines | same |
-| On screen | 0.83 to 7 s | same |
-| Marks | `Ready?` | `Prêt ?` with a non-breaking space |
+| | English | French | Arabic |
+|---|---|---|---|
+| Reading speed | up to 20 characters per second | up to 17 | up to 20 |
+| Line | 42 characters, two lines | same | same |
+| On screen | 0.83 to 7 s | same | same |
+| Marks | `Ready?` | `Prêt ?` with a non-breaking space | `جاهز؟` with no space |
 
 Break lines by sense: never between an article and its noun or a first and last name. These are Netflix's published limits. Single words popping on the beat break them on purpose: then keep an ordinary caption file as well.
 
@@ -67,9 +77,10 @@ Break lines by sense: never between an article and its noun or a first and last 
 ```text
 provenia media-audit reel.mp4 --preset vertical --captions reel.fr.srt --lang fr
 provenia media-audit idle.webm --aspect 1:1 --alpha --loop
+provenia media-audit ident.mp4 --aspect 1:1 --no-speech
 ```
 
-Blocking: damaged file, wrong frame, a format that phones cannot play, a mostly black export, speech without captions, broken caption timing, captions with damaged accents, a visible loop seam. Leads: black opening, long holds, uneven frame rate, loudness far from −14 LUFS, a drifting character, caption spacing, a long stretch without captions, captions that look like the other language, a short side under 720 px. Reading comfort is reported without blocking. `--no-speech` is a statement by you, and the report says so. Without FFmpeg every check is `SKIPPED`.
+Blocking: damaged file, wrong frame, a format that phones cannot play, a mostly black export, speech without captions, broken caption timing, captions with damaged accents, a visible loop seam. Leads: black opening, long holds, uneven frame rate, loudness far from −14 LUFS, true peak above −1 dBTP, voices that fade in mono, sound a phone cannot play, a drifting character, caption spacing, a long stretch without captions, captions that look like the other language, a short side under 720 px. Reading comfort is reported without blocking. `--no-speech` is a statement by you, and the report says so. Without FFmpeg every check is `SKIPPED`.
 
 Then watch it once without sound, once without picture, and once on a phone. The tool judges none of that.
 
