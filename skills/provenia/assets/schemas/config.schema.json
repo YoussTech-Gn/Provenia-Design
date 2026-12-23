@@ -47,7 +47,8 @@
           "graphic",
           "email",
           "print",
-          "video"
+          "video",
+          "audio"
         ]
       }
     },
@@ -272,7 +273,8 @@
               "graphic",
               "email",
               "print",
-              "video"
+              "video",
+              "audio"
             ]
           },
           "path": {

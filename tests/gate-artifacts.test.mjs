@@ -108,3 +108,14 @@ test("a listed file is required even when its surface is missing from config.sur
   p.evidence("mark", "logo.svg");
   assert.equal(p.gate().state, "VERIFIED_FOR_REVIEW");
 });
+
+test("a sound file is verified by its own check only, never as a video", (t) => {
+  const p = project(t);
+  p.write("tap.wav", "tap"); p.edit(".provenia/config.json", list(["audio", "tap.wav"]));
+  const before = p.gate();
+  assert.equal(before.state, "UNVERIFIED_DRAFT"); assert.match(before.fixes.join("\n"), /tap\.wav: run media-audit --audio/);
+  p.evidence("audio", "tap.wav", "tap");
+  assert.equal(p.gate().state, "VERIFIED_FOR_REVIEW");
+  p.edit(".provenia/config.json", list(["video", "tap.wav"]));
+  assert.equal(p.gate().state, "UNVERIFIED_DRAFT");
+});

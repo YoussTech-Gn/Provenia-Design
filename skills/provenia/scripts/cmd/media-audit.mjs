@@ -1,5 +1,6 @@
 // provenia media-audit <file> (--size WxH | --aspect 9:16 | --preset vertical) [--captions <srt|vtt>]
 //   [--lang fr] [--no-speech] [--loop] [--alpha] [--root <dir>]
+// provenia media-audit <file> --audio [--root <dir>]
 // Technical checks on a finished video or looping animation. It cannot tell whether the story works.
 import { readFileSync } from "node:fs";
 import { basename, dirname, join, resolve } from "node:path";
@@ -8,21 +9,21 @@ import { finish, inputFile } from "../lib/artifact-io.mjs";
 import { getPreset, parseSize } from "../lib/canvas-presets.mjs";
 import { checkCaptions, longestGap, parseCaptions } from "../lib/captions.mjs";
 import { createEnvelope, addCheck, addMeasurement, skipAll, writeEnvelope, exitCodeFor, EXIT } from "../lib/envelope.mjs";
+import { MAX_FOLD_LOSS, MAX_PHONE_LOSS, SILENT, auditSound } from "../lib/sound-audit.mjs";
 import { anchorDrift, contactSheet, frames, hasFfmpeg, loopSeam, probe, scan } from "../lib/media.mjs";
 
 export const MEDIA_CHECKS = Object.freeze(["media-decodes", "media-dimensions", "media-codec", "media-frame-rate", "media-black-frames", "media-opening", "media-frozen", "media-loudness", "media-true-peak", "media-mono-fold", "media-small-speaker", "media-captions"]);
 const SOUND_CHECKS = ["media-loudness", "media-true-peak", "media-mono-fold", "media-small-speaker"];
-// Starting points chosen for Provenia, not a standard. See docs/RESEARCH_LOG.md for the clips behind them.
-const MAX_FOLD_LOSS = 6, MAX_PHONE_LOSS = 10, SILENT = -60;
 const TARGET_LUFS = -14, round = (n) => Math.round(n * 100) / 100;
 const total = (spans) => spans.reduce((n, [a, b]) => n + b - a, 0);
 
 export async function main(argv) {
   const { flags, positionals } = parseArgs(argv, {
     root: { type: "string", default: "." }, size: { type: "string" }, aspect: { type: "string" }, preset: { type: "string" }, captions: { type: "string" }, lang: { type: "string" },
-    "no-speech": { type: "boolean", default: false }, loop: { type: "boolean", default: false }, alpha: { type: "boolean", default: false },
+    "no-speech": { type: "boolean", default: false }, loop: { type: "boolean", default: false }, alpha: { type: "boolean", default: false }, audio: { type: "boolean", default: false },
   });
-  if (positionals.length !== 1) throw new UsageError("media-audit needs one video file");
+  if (positionals.length !== 1) throw new UsageError("media-audit needs one video file, or one sound file with --audio");
+  if (flags.audio) return auditSound(positionals[0], flags, argv);
   if ([flags.size, flags.aspect, flags.preset].filter((v) => v !== undefined).length !== 1) throw new UsageError("say what the frame should be with one of --size 1080x1920, --aspect 9:16 or --preset vertical");
   if (flags.captions && flags["no-speech"]) throw new UsageError("--captions and --no-speech contradict each other");
   if (flags.captions && !flags.lang) throw new UsageError("--captions needs --lang, for example --lang fr or --lang en");
@@ -58,15 +59,18 @@ export async function main(argv) {
   add("media-frozen", frozen.length > 0, "the picture stands still; confirm each hold is meant", { spans: frozen.slice(0, 20) }, lead);
   if (!seen.loudness) for (const id of SOUND_CHECKS) addCheck(env, { id, status: "NOT_APPLICABLE", reason: "no-audio" });
   else {
-    const { integrated, peak, phone, speech, folded } = seen.loudness, quiet = (v) => !Number.isFinite(v) || v <= SILENT, silent = quiet(integrated);
-    add("media-loudness", silent || Math.abs(integrated - TARGET_LUFS) > 2, silent ? "the sound track is silent" : `${integrated} LUFS; aim near ${TARGET_LUFS} LUFS`, { integrated: silent ? null : integrated, target: TARGET_LUFS, basis: "common practice; YouTube, TikTok and Instagram publish no official target" }, lead);
+    const { integrated, peak, phone, speech, folded } = seen.loudness, quiet = (v) => !Number.isFinite(v) || v <= SILENT, silent = quiet(peak);
+    // Without one full block of 400 ms the meter answers -70 LUFS, which says nothing about the sound.
+    const short = !silent && seen.loudness.momentary.full === null;
+    if (short) addCheck(env, { id: "media-loudness", status: "NOT_APPLICABLE", reason: "shorter-than-400ms" });
+    else add("media-loudness", silent || Math.abs(integrated - TARGET_LUFS) > 2, silent ? "the sound track is silent" : `${integrated} LUFS; aim near ${TARGET_LUFS} LUFS`, { integrated: silent ? null : integrated, target: TARGET_LUFS, basis: "common practice; YouTube, TikTok and Instagram publish no official target" }, lead);
     add("media-true-peak", peak > -1, `the true peak is ${peak} dBTP; stay under -1, because later encoding can push it into distortion`, { truePeak: Number.isFinite(peak) ? peak : null, limit: -1, basis: "EBU R 128" }, lead);
     if (info.channels < 2 || quiet(speech)) addCheck(env, { id: "media-mono-fold", status: "NOT_APPLICABLE", reason: info.channels < 2 ? "one-channel" : "no-sound-in-speech-band" });
     else {
       const loss = round(speech - folded);
       add("media-mono-fold", loss > MAX_FOLD_LOSS, `voices and mid sounds lose ${loss} LU when both channels play from one speaker; check for an inverted channel or a stereo widener`, { stereo: speech, folded, loss, limit: MAX_FOLD_LOSS, band: "300-3400 Hz", basis: "DESIGNED threshold" }, lead);
     }
-    if (silent) addCheck(env, { id: "media-small-speaker", status: "NOT_APPLICABLE", reason: "silent" });
+    if (silent || quiet(integrated)) addCheck(env, { id: "media-small-speaker", status: "NOT_APPLICABLE", reason: silent ? "silent" : short ? "shorter-than-400ms" : "too-quiet" });
     else {
       const loss = round(integrated - phone);
       add("media-small-speaker", loss > MAX_PHONE_LOSS, "most of this sound is below 200 Hz, which phone speakers barely play; add higher harmonics or another layer", { full: integrated, above200Hz: phone, loss, limit: MAX_PHONE_LOSS, basis: "DESIGNED threshold" }, lead);

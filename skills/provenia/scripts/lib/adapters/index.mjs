@@ -12,11 +12,11 @@
 // };
 import web from "./web.mjs";
 import rn from "./rn.mjs";
-import { mark, graphic, email, print, video } from "./artifacts.mjs";
+import { mark, graphic, email, print, video, audio } from "./artifacts.mjs";
 import { SURFACES } from "../envelope.mjs";
 
 const REQUIRED = ["id", "surfaces", "detect", "lintGlobs", "lint", "requiredChecks"];
-export const ADAPTERS = Object.freeze([web, rn, mark, graphic, email, print, video]);
+export const ADAPTERS = Object.freeze([web, rn, mark, graphic, email, print, video, audio]);
 
 export function validateAdapter(a) {
   const missing = REQUIRED.filter((k) => !(k in a));

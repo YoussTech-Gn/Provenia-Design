@@ -11,7 +11,7 @@ description: >-
   Not for backend logic, copy-only edits, plain video trimming or bug fixes with no visual decision;
   UI motion detail goes to Kinetia, full UX audits to Lumeni.
 license: MIT
-compatibility: Any Markdown-reading agent. Scripts need Node.js 22+. Web render needs Chrome, Chromium, Edge or Playwright; native mobile render needs adb with a phone or emulator (agent-device optional). PDF checks need Poppler; video checks need FFmpeg.
+compatibility: Any Markdown-reading agent. Scripts need Node.js 22+. Web render needs Chrome, Chromium, Edge or Playwright; native mobile render needs adb with a phone or emulator (agent-device optional). PDF checks need Poppler; video and sound checks need FFmpeg.
 metadata:
   version: "5.1.0"
   author: "YoussTech"
@@ -45,7 +45,7 @@ Read this file, then only the references the routing table names for the current
 
 1. Discover what you can actually do: read references, edit files, run a shell, render in a browser, reach a device. Use only what is available and authorized; never simulate a tool result.
 2. If a shell and the Provenia scripts exist, run `node <skill>/scripts/provenia.mjs doctor`. Read `stack.kind` and the device line. Without the script, detect the stack from the project files (`references/web.md`, `references/mobile-rn-expo.md`).
-3. Name the surfaces in scope: `web`, `rn-web`, `android`, `ios` for interfaces; `mark`, `graphic`, `email`, `print`, `video` for files. Only a phone, emulator or simulator is native evidence. List every file you will hand over in `config.deliverables`; each needs its own passing check.
+3. Name the surfaces in scope: `web`, `rn-web`, `android`, `ios` for interfaces; `mark`, `graphic`, `email`, `print`, `video`, `audio` for files. Only a phone, emulator or simulator is native evidence. List every file you will hand over in `config.deliverables`; each needs its own passing check.
 4. If `.provenia/brand/`, `DESIGN.md` or `PRODUCT.md` exists, read it before designing. It outranks any reference or trend.
 5. Choose a tier and state it in one line with the reason. When two fit, take the larger; never silently move down.
 
@@ -801,7 +801,7 @@ No search for similar sound trademarks is made here; say so.
 | Broadcast that follows EBU R 128 | −23 LUFS | EBU R 128; ask the broadcaster for its own sheet |
 | Interface sounds | matched to each other by ear | No standard |
 
-`provenia media-audit` measures loudness, true peak, what is lost when both channels play from one speaker, and what is lost below 200 Hz. All are leads. It needs a picture: a sound file alone has no check here, so it is delivered as `UNVERIFIED_DRAFT` with that reason. To measure a sonic logo, audit the logo animation that carries it.
+`provenia media-audit` measures loudness, true peak, what is lost when both channels play from one speaker, and what is lost below 200 Hz. All are leads. For a sound file without a picture run `provenia media-audit tap.wav --audio` and list it in `config.deliverables` with surface `audio`. A file that does not decode or is silent blocks; an abrupt start or end is a lead. It gives no loudness target, because the file is mixed later. Under 400 ms only the loudest moment is reported: use it to compare the sounds of one family.
 
 ## Rights and listening
 
@@ -1199,7 +1199,7 @@ Mobile limits:
 
 ## Surfaces
 
-Every measurement and check names the surface it came from: `web`, `rn-web`, `android`, `ios`, `mark`, `graphic`, `email`, `print` or `video`. `android` and `ios` are native. A claim about a native platform is supported only by evidence from that platform. `render --target rn-web` audits an Expo Web URL or static export. G19 keeps native platforms at `UNVERIFIED_DRAFT` when the available render evidence is from Expo Web alone.
+Every measurement and check names the surface it came from: `web`, `rn-web`, `android`, `ios`, `mark`, `graphic`, `email`, `print`, `video` or `audio`. `android` and `ios` are native. A claim about a native platform is supported only by evidence from that platform. `render --target rn-web` audits an Expo Web URL or static export. G19 keeps native platforms at `UNVERIFIED_DRAFT` when the available render evidence is from Expo Web alone.
 
 Android device evidence comes from `render --target android`. E7 captured light, enlarged-text and dark states on a physical API 37 phone. `gate --reverify` recomputes Android checks from saved, hashed artifacts offline. iOS needs a separate device workflow or a recorded user scope decision.
 
@@ -1212,6 +1212,7 @@ Android device evidence comes from `render --target android`. E7 captured light,
 | `email` | `email-audit`, plus the user's record of a real test send | How a client you did not test shows it |
 | `print` | `print-audit`, plus the user's record of the printer's check | Colour on paper, PDF/X conformance |
 | `video` | `media-audit` | Pacing, meaning, quality of a translation |
+| `audio` | `media-audit --audio` | Timbre, fit, annoyance, similarity to another sound |
 
 - **G22.** Every path in `config.deliverables` needs a complete, current run on that exact file. A pass on one logo does not cover another. Runs on unlisted files are exploration: reported, not counted. A listed file is required even when its surface is missing from `config.surfaces`.
 - **G23.** For email and print, `proof.externalChecks` holds an outside result written by the user, tied to the file's SHA-256 (`references/email-print.md` in the skill has the shape). Never write that record yourself.
@@ -1238,7 +1239,7 @@ For a standalone review file include:
 4. Required screens as a working prototype with IDs, names, modes, relevant state controls, and language toggles. Use device frames only if helpful; do not force ornament.
 5. Audit results, inspection notes, limitations, sample-content disclosures, and authorized master content/proposed changes.
 
-For a logo, graphic, email, print file or video, hand over the finished files themselves plus: the editable source, the sizes and formats delivered, font and media licences, what was machine-generated, and what only a person can still check (trademark search, client test, printer proof, native-speaker reading). Do not wrap them in an HTML report unless asked.
+For a logo, graphic, email, print file, video or sound, hand over the finished files themselves plus: the editable source, the sizes and formats delivered, font and media licences, what was machine-generated, and what only a person can still check (trademark search, client test, printer proof, native-speaker reading). Do not wrap them in an HTML report unless asked.
 
 Keep review controls separate from product UI. For genuinely offline HTML, embed permitted assets/fonts and test offline; respect licenses. For a single-file deliverable, embed documentation and token metadata rather than requiring a separate MASTER.md.
 
@@ -1309,6 +1310,7 @@ Commands are listed with the release that ships them. A command that is not pres
 | `email-audit <html>` | Email structure, links, images, size; previews at two widths, dark and without images | 5.0 (available) |
 | `print-audit <pdf> --trim <WxH mm>` | Page boxes, fonts, image ppi, output intent. `--bleed`, `--min-ppi`. Needs Poppler | 5.0 (available) |
 | `media-audit <video>` | Format, frame, captions, black and still parts, loudness, true peak, sound lost in mono or on a phone speaker, loop seam, alpha. `--size`, `--aspect` or `--preset`; `--captions <file> --lang <code>` or `--no-speech`; `--loop`; `--alpha`. Needs FFmpeg | 5.0 (available) |
+| `media-audit <sound> --audio` | A sound file without a picture, of any length: decoding, silence, true peak, clicks at the start and end, sound lost in mono or on a phone speaker. Needs FFmpeg | 5.2 (available) |
 | `critic prepare`, `critic judge` | Blind side-by-side packs with swapped order; records leads only | 5.0 (available) |
 | `render --target android` | Native evidence through `adb` with settings restored. Exercised on a physical API 37 phone and covered by synthetic adb tests. | 4.1 (available) |
 

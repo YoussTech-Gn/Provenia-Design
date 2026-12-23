@@ -96,7 +96,7 @@ Mobile limits:
 
 ## Surfaces
 
-Every measurement and check names the surface it came from: `web`, `rn-web`, `android`, `ios`, `mark`, `graphic`, `email`, `print` or `video`. `android` and `ios` are native. A claim about a native platform is supported only by evidence from that platform. `render --target rn-web` audits an Expo Web URL or static export. G19 keeps native platforms at `UNVERIFIED_DRAFT` when the available render evidence is from Expo Web alone.
+Every measurement and check names the surface it came from: `web`, `rn-web`, `android`, `ios`, `mark`, `graphic`, `email`, `print`, `video` or `audio`. `android` and `ios` are native. A claim about a native platform is supported only by evidence from that platform. `render --target rn-web` audits an Expo Web URL or static export. G19 keeps native platforms at `UNVERIFIED_DRAFT` when the available render evidence is from Expo Web alone.
 
 Android device evidence comes from `render --target android`. E7 captured light, enlarged-text and dark states on a physical API 37 phone. `gate --reverify` recomputes Android checks from saved, hashed artifacts offline. iOS needs a separate device workflow or a recorded user scope decision.
 
@@ -109,6 +109,7 @@ Android device evidence comes from `render --target android`. E7 captured light,
 | `email` | `email-audit`, plus the user's record of a real test send | How a client you did not test shows it |
 | `print` | `print-audit`, plus the user's record of the printer's check | Colour on paper, PDF/X conformance |
 | `video` | `media-audit` | Pacing, meaning, quality of a translation |
+| `audio` | `media-audit --audio` | Timbre, fit, annoyance, similarity to another sound |
 
 - **G22.** Every path in `config.deliverables` needs a complete, current run on that exact file. A pass on one logo does not cover another. Runs on unlisted files are exploration: reported, not counted. A listed file is required even when its surface is missing from `config.surfaces`.
 - **G23.** For email and print, `proof.externalChecks` holds an outside result written by the user, tied to the file's SHA-256 (`references/email-print.md` in the skill has the shape). Never write that record yourself.

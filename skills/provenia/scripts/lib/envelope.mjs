@@ -21,10 +21,10 @@ export const EVIDENCE = Object.freeze(["MEASURED", "INFERRED", "DERIVED", "DESIG
 export const STATUS = Object.freeze(["PASS", "FAIL", "SKIPPED", "NOT_APPLICABLE"]);
 export const DELIVERY = Object.freeze(["VERIFIED_FOR_REVIEW", "UNVERIFIED_DRAFT", "BLOCKED"]);
 export const RTL_STATUS = Object.freeze(["VERIFIED", "PARTIAL", "NOT_TESTED"]);
-export const SURFACES = Object.freeze(["web", "rn-web", "android", "ios", "mark", "graphic", "email", "print", "video", "none"]);
+export const SURFACES = Object.freeze(["web", "rn-web", "android", "ios", "mark", "graphic", "email", "print", "video", "audio", "none"]);
 export const NATIVE_SURFACES = Object.freeze(["android", "ios"]);
-// Surfaces whose deliverable is a file (a mark, an artboard, an email, a PDF, a video) rather than a running UI.
-export const ARTIFACT_SURFACES = Object.freeze(["mark", "graphic", "email", "print", "video"]);
+// Surfaces whose deliverable is a file (a mark, an artboard, an email, a PDF, a video, a sound) rather than a running UI.
+export const ARTIFACT_SURFACES = Object.freeze(["mark", "graphic", "email", "print", "video", "audio"]);
 export const CERTAINTY = Object.freeze(["certain", "lead"]);
 export const SCHEMA_VERSION = "1.0";
 

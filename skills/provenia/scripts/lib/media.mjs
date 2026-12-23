@@ -23,25 +23,65 @@ export function probe(file) {
 
 // Loudness of the sound as delivered; above 200 Hz, about what a phone speaker plays; and of the
 // speech band before and after both channels are added together.
-const SOUND = "[0:a:0]asplit=3[a][b][c];[a]ebur128@full=peak=true[full];[b]highpass=f=200,highpass=f=200,ebur128@phone[phone];"
-  + "[c]aformat=channel_layouts=stereo,highpass=f=300,lowpass=f=3400,asplit=2[d][e];[d]ebur128@speech[speech];"
-  + "[e]pan=stereo|c0=0.5*c0+0.5*c1|c1=0.5*c0+0.5*c1,ebur128@folded[folded]";
+// One channel has nothing to fold. `pad` adds silence, because loudness is measured in blocks of 400 ms.
+function soundGraph({ channels }, pad = "") {
+  const both = channels > 1;
+  return `[0:a:0]${pad}asplit=${both ? 3 : 2}[a][b]${both ? "[c]" : ""};[a]ebur128@full=peak=true[full];[b]highpass=f=200,highpass=f=200,ebur128@phone[phone]`
+    + (both ? ";[c]aformat=channel_layouts=stereo,highpass=f=300,lowpass=f=3400,asplit=2[d][e];[d]ebur128@speech[speech];"
+      + "[e]pan=stereo|c0=0.5*c0+0.5*c1|c1=0.5*c0+0.5*c1,ebur128@folded[folded]" : "");
+}
+const soundOutputs = ({ channels }) => channels > 1 ? ["full", "phone", "speech", "folded"] : ["full", "phone"];
+
+// Levels from the ebur128 log. `momentary` is the loudest 400 ms block, null when no block was filled.
+function levels(log) {
+  const summary = (name) => { const at = log.search(new RegExp(`\\[ebur128@${name} @ [^\\]]+\\] Summary:`)); return at < 0 ? "" : log.slice(at).split(/\n\[/)[0]; };
+  const level = (name, re = /I:\s+(-?[\d.]+|-inf) LUFS/) => { const v = re.exec(summary(name))?.[1]; return v === undefined ? null : v === "-inf" ? -Infinity : Number(v); };
+  const momentary = (name) => { const max = [...log.matchAll(new RegExp(`\\[ebur128@${name} @ [^\\]]+\\] t:.*? M:\\s*(-?[\\d.]+)`, "g"))].reduce((m, [, v]) => Math.max(m, Number(v)), -Infinity); return max > -120 ? max : null; };
+  if (!summary("full")) return null;
+  const of = (read) => Object.fromEntries(["full", "phone", "speech", "folded"].map((n) => [n, read(n)]));
+  return { ...of(level), integrated: level("full"), peak: level("full", /Peak:\s+(-?[\d.]+|-inf) dBFS/), momentary: of(momentary) };
+}
 
 // One full decode: errors, black and frozen spans, loudness.
 export function scan(file, info) {
   const picture = "[0:v:0]blackdetect=d=0.05:pix_th=0.10,freezedetect=n=-60dB:d=1.5[v]";
-  const args = ["-hide_banner", "-nostats", "-xerror", "-i", asFile(file), "-filter_complex", info.audio ? `${picture};${SOUND}` : picture];
-  for (const out of info.audio ? ["v", "full", "phone", "speech", "folded"] : ["v"]) args.push("-map", `[${out}]`);
+  const args = ["-hide_banner", "-nostats", "-xerror", "-i", asFile(file), "-filter_complex", info.audio ? `${picture};${soundGraph(info)}` : picture];
+  for (const out of ["v", ...(info.audio ? soundOutputs(info) : [])]) args.push("-map", `[${out}]`);
   const r = run("ffmpeg", [...args, "-f", "null", "-"], { encoding: "utf8" });
   const log = r.stderr, spans = (re) => [...log.matchAll(re)].map((m) => [Number(m[1]), Number(m[2])]);
   const starts = [...log.matchAll(/freeze_start: ([\d.]+)/g)].map((m) => Number(m[1])), ends = [...log.matchAll(/freeze_end: ([\d.]+)/g)].map((m) => Number(m[1]));
-  const summary = (name) => { const at = log.search(new RegExp(`\\[ebur128@${name} @ [^\\]]+\\] Summary:`)); return at < 0 ? "" : log.slice(at).split(/\n\[/)[0]; };
-  const level = (name, re = /I:\s+(-?[\d.]+|-inf) LUFS/) => { const v = re.exec(summary(name))?.[1]; return v === undefined ? null : v === "-inf" ? -Infinity : Number(v); };
   return {
     ok: r.status === 0, error: r.status === 0 ? null : log.trim().split("\n").at(-1),
     black: spans(/black_start:([\d.]+) black_end:([\d.]+)/g), frozen: starts.map((s, i) => [s, ends[i] ?? info.duration]),
-    loudness: info.audio && summary("full") ? { integrated: level("full"), peak: level("full", /Peak:\s+(-?[\d.]+|-inf) dBFS/), phone: level("phone"), speech: level("speech"), folded: level("folded") } : null,
+    loudness: info.audio ? levels(log) : null,
   };
+}
+
+// A sound file on its own. `picture` is true for a real video stream; cover art does not count.
+export function probeSound(file) {
+  const r = run("ffprobe", ["-v", "error", "-print_format", "json", "-show_format", "-show_streams", asFile(file)], { encoding: "utf8" });
+  if (r.status !== 0) return null;
+  const { streams, format } = JSON.parse(r.stdout), sound = streams.find((s) => s.codec_type === "audio");
+  const picture = streams.some((s) => s.codec_type === "video" && !s.disposition?.attached_pic);
+  return { picture, sound: Boolean(sound), codec: sound?.codec_name, channels: sound?.channels ?? 0, sampleRate: Number(sound?.sample_rate ?? 0), duration: Number(format.duration ?? sound?.duration ?? 0) };
+}
+
+export function scanSound(file, info) {
+  const args = ["-hide_banner", "-nostats", "-xerror", "-i", asFile(file), "-filter_complex", soundGraph(info, "apad=pad_dur=0.4,")];
+  for (const out of soundOutputs(info)) args.push("-map", `[${out}]`);
+  const r = run("ffmpeg", [...args, "-f", "null", "-"], { encoding: "utf8" });
+  return { ok: r.status === 0, error: r.status === 0 ? null : r.stderr.trim().split("\n").at(-1), levels: levels(r.stderr) };
+}
+
+// How far the first sample and the last millisecond lie below the peak, in dB. Near the peak they click.
+export function edges(file, info) {
+  const r = run("ffmpeg", ["-v", "error", "-i", asFile(file), "-map", "0:a:0", "-f", "s16le", "-c:a", "pcm_s16le", "-"]);
+  const n = Math.floor((r.stdout?.length ?? 0) / 2), tail = Math.max(1, Math.round(info.sampleRate / 1000)) * info.channels;
+  const top = (from, to) => { let m = 0; for (let i = Math.max(0, from); i < to; i++) m = Math.max(m, Math.abs(r.stdout.readInt16LE(i * 2))); return m; };
+  const peak = top(0, n);
+  if (r.status !== 0 || !peak) return null;
+  const below = (v) => 20 * Math.log10(peak / Math.max(v, 1));
+  return { start: below(top(0, info.channels)), end: below(top(n - tail, n)) };
 }
 
 // Small RGBA frames for loop analysis, at most `limit` of them.

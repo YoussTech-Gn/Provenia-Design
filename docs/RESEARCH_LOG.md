@@ -180,3 +180,16 @@ Measured here with FFmpeg 6.1.1. "Fold" is the loss of the 300 to 3400 Hz band i
 | 4 finished videos from the 4.1 comparison | not all measured | 0.0 to 1.3 | 1.5 to 2.2 |
 
 The leads start at 6 (fold) and 10 (phone). No audio file from these packages is in the repository.
+
+## 5.2 research (read 2026-12-23)
+
+Measured here with FFmpeg 6.1.1. EBU R 128 measures loudness in blocks of 400 ms; for a shorter sound FFmpeg answers -70.0 LUFS, not `-inf`. A 60 ms tone at -14 dBFS reads -70.0, and -25.5 LUFS once 0.4 s of silence follows it.
+
+| Sound | Result |
+|---|---|
+| 27 different files of sound-theme-freedesktop 0.8 | 6 are shorter than 0.4 s and all 6 read -70 LUFS without padding |
+| First sample of those 27 | at least 29 dB under the peak in 26; -16 dB in a test signal |
+| Last millisecond | at least 40 dB under the peak in 26; -7 dB in the same test signal |
+| 80 ms tone at 60 Hz | 19 LU lost above 200 Hz |
+
+`audio-edges` starts at 20 dB. Over the 27 files `--audio` gave three leads: the test signal's edges and two true peaks above -1 dBTP. Ten finished videos gave the same checks as version 5.1.0.

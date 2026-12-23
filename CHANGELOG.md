@@ -11,6 +11,14 @@ Git history starts on 2026-12-01 with two commits: `dd9ddec` (usage guide) and `
 
 ## [Unreleased]
 
+### Added
+
+- Surface `audio` and `media-audit <file> --audio`: sound files without a picture, down to a few milliseconds. Blocking: `audio-decodes`, `audio-audible`. Leads: `audio-true-peak`, `audio-edges`, `audio-small-speaker`, `audio-mono-fold`. The envelope, config and proof schemas accept `audio`; a tool that validates the old list must widen it.
+
+### Fixed
+
+- `media-audit` called an audible sound shorter than 400 ms silent. Silence is now read from the peak, and `media-loudness` is `NOT_APPLICABLE` for such a sound.
+
 ## [5.1.0] - 2026-12-23
 
 Sound and logo animation, with sound checks tested on clips made to break them. No new blocking check; evidence classes, gate states and `## C2. Motion` are unchanged.

@@ -46,7 +46,7 @@ No search for similar sound trademarks is made here; say so.
 | Broadcast that follows EBU R 128 | −23 LUFS | EBU R 128; ask the broadcaster for its own sheet |
 | Interface sounds | matched to each other by ear | No standard |
 
-`provenia media-audit` measures loudness, true peak, what is lost when both channels play from one speaker, and what is lost below 200 Hz. All are leads. It needs a picture: a sound file alone has no check here, so it is delivered as `UNVERIFIED_DRAFT` with that reason. To measure a sonic logo, audit the logo animation that carries it.
+`provenia media-audit` measures loudness, true peak, what is lost when both channels play from one speaker, and what is lost below 200 Hz. All are leads. For a sound file without a picture run `provenia media-audit tap.wav --audio` and list it in `config.deliverables` with surface `audio`. A file that does not decode or is silent blocks; an abrupt start or end is a lead. It gives no loudness target, because the file is mixed later. Under 400 ms only the loudest moment is reported: use it to compare the sounds of one family.
 
 ## Rights and listening
 
