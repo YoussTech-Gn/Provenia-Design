@@ -9,6 +9,19 @@ The skill file title carries the version; this changelog records each release.
 
 Git history starts on 2026-12-01 with two commits: `dd9ddec` (usage guide) and `6b4e090` (the skill file). No earlier release, and no 3.0 or 3.1 text, is stored in this repository.
 
+## [5.3.0] - 2026-12-23
+
+Logos: the idea is found by matching the shapes of real objects, and chosen from drawings instead of sentences.
+
+### Added
+
+- `mark-sheet`: 2 to 16 logo sketches on one numbered page, without colour and in shuffled order. It writes no evidence and does not touch the gate.
+- A brand signature includes at least one shape, frame or fixed composition, not colour alone.
+
+### Changed
+
+- `references/brand-mark.md`: steps 4 to 8 replaced. List objects, match a whole object to a part of another, draw at least nine sketches, choose twice without scores. The glance test now covers all three finalists.
+
 ## [5.2.0] - 2026-12-23
 
 Sound files get their own check, and brand sheets treat a colour on light and on dark separately. The guidance for video, logo animation and sound timing stays as in 5.1.0: the new lines lost a blind comparison and were removed (`evals/08`).

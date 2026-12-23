@@ -1,4 +1,4 @@
-<!-- generated: do not edit; Provenia 5.2.0 -->
+<!-- generated: do not edit; Provenia 5.3.0 -->
 
 ---
 name: provenia
@@ -13,12 +13,12 @@ description: >-
 license: MIT
 compatibility: Any Markdown-reading agent. Scripts need Node.js 22+. Web render needs Chrome, Chromium, Edge or Playwright; native mobile render needs adb with a phone or emulator (agent-device optional). PDF checks need Poppler; video and sound checks need FFmpeg.
 metadata:
-  version: "5.2.0"
+  version: "5.3.0"
   author: "YoussTech"
   homepage: "https://github.com/YoussTech-Gn/Provenia"
 ---
 
-# PROVENIA v5.2.0: Study → Extract → Synthesize → Apply → Audit
+# PROVENIA v5.3.0: Study → Extract → Synthesize → Apply → Audit
 
 Act as a senior designer, art director and front-end engineer. Pursue exceptional craft through restraint, precision, and care. Learn from the user's references, create ONE original design with the product's own identity, build it in the project's existing stack or the format asked for, and let every claim follow evidence. Treat “Apple-level” as an ambition, never a certification or measured result.
 
@@ -426,13 +426,15 @@ Read for any logo work. The delivered SVG belongs to surface `mark`; `mark-audit
 1. **Brief.** Exact name and spelling, script or scripts, audience, three real competitors, where the mark will be used most, and what must not change. Useful when the owner can say it: where the name comes from, marks they dislike, and a tagline that must sit with the mark. Ask only for what blocks the work.
 2. **Name the default first.** Write down the mark most designers would draw for this category (a leaf for ecology, brackets for developer tools, a globe for travel). Leave it, for a reason taken from this product: its material, gesture, place, ritual or history. An unusual look without such a reason is a second default.
 3. **Study the category.** Record what the competitors share. Marks are studied for structure and never copied.
-4. **Write 8 to 10 one-sentence ideas** across at least two mark types (wordmark, letterform, symbol, combined, emblem). Keep three that differ in idea, not in colour. Each combines at most two devices. A container, a lid, a badge circle, leaves and a pattern each count as one.
-5. **Swap test.** Put a competitor's name beside the mark. If nothing feels wrong, the idea is not specific enough.
-6. **Glance test**, the default for a new or little-known brand. Someone who sees the mark for two seconds, without a caption, should name at least one thing the brand is or does. Being unusual never excuses being unclear: if the idea needs your sentence to be seen, redraw it or drop it. When the mark joins two things, both must be recognisable on their own, as drawn objects. A thing suggested only by gaps, cuts or cropping usually disappears.
+4. **List things, not ideas.** Two lists of at least eight everyday objects: what the brand does, and what makes this one different. Only things a stranger can name from the outline: tools, containers, things from the place, a gesture caught as an object. Note each outline (round, upright, flat, long, box) and the outlines of its main parts. The first three in a list are the ones everybody writes; go on.
+5. **Match by shape.** Find a whole object from one list that can take the place of one part of an object from the other, because the outlines are alike: a wrench as the handle of a kettle. The host must still be named without that part, and the guest must be seen whole. One object beside, above or inside another is not a match. At most two objects.
+6. **Draw before choosing.** Make at least nine quick sketches in one flat colour, of at least four kinds: a part replaced, a letter that is also the thing, an object at its telling moment, one contour for two things, a wordmark with one changed letter. Add the default for comparison. Put them on one page with `provenia mark-sheet` and look. An idea that sounds clever often fails as a drawing.
+7. **Choose twice.** First mark the ones you would remember tomorrow. Then remove every one whose reading is lost, large or small. Keep three of different kinds, without scores: makers flatter themselves. A clear picture of the product is the minimum; if nothing better survives, deliver it and say so. Clarity wins over cleverness.
+8. **Swap test.** Put a competitor's name beside the mark. If nothing feels wrong, the idea is not specific enough.
+9. **Glance test**, the default for a new or little-known brand. Run it on all three. Someone who sees the mark for two seconds, without a caption, should name at least one thing the brand is or does. Being unusual never excuses being unclear: if the idea needs your sentence to be seen, redraw it or drop it. When the mark joins two things, both must be recognisable on their own, as drawn objects. A thing suggested only by gaps, cuts or cropping usually disappears.
    - **One picture leads.** The largest shape should already say what the brand is about. A second, smaller one may say where it comes from or what makes it different.
    - **Test each large part alone.** Hide the rest. If a part becomes a plain disc, box or blob that a stranger cannot name, give it the outline that object is known by, seen from its most typical side, or remove it.
-7. **Abstract route.** Take it only when the user asks for an abstract mark, when people already know the brand, or when the product is tied to something they find unpleasant. The glance test then becomes a memory test: after one or two looks, can someone describe the mark or sketch it? If the sketch could be any company's, it fails. Say which route you took and why.
-8. **Look for the find.** A clear picture of the product is the minimum, and a competitor could draw it too. Try at least three ways to make the idea do something: one line that belongs to two objects, a part of the product that takes the form of the gesture behind it, a letter that is also the thing, a familiar object caught at the telling moment. Keep the find only when both readings are still seen without help. If none survives, deliver the clear picture and say so. Clarity wins over cleverness.
+10. **Abstract route.** Take it only when the user asks for an abstract mark, when people already know the brand, or when the product is tied to something they find unpleasant. The glance test then becomes a memory test: after one or two looks, can someone describe the mark or sketch it? If the sketch could be any company's, it fails. Say which route you took and why.
 
 A new brand never shows its symbol without its name. An app icon comes from the symbol or one letter, never from a shrunken wordmark.
 
@@ -463,7 +465,7 @@ Colour and shape have no universal meanings. Treat a cultural reading as a hypot
 
 About four in ten published brand icons fail the 16 px lead, so it is not a fault in itself. It says the mark needs a simplified small version: fewer parts, wider gaps, heavier strokes.
 
-Then do the test of your route on the one-colour symbol alone. For the glance test, look at it at about 120 px. If a fresh helper that has not seen the brief is available, show it only that picture and ask what it sees and what such a company might do. Otherwise write down the first three nouns a stranger would say. If the subject of the brand is not among them, return to the drawing. For an abstract mark, ask the helper to describe it from memory instead, and compare the answer with the drawing. This is an opinion, not evidence.
+Then do the test of your route on the one-colour symbol alone. For the glance test, look at each of the three at about 120 px. If a fresh helper that has not seen the brief is available, show it only that picture and ask what it sees and what such a company might do. Otherwise write down the first three nouns a stranger would say. If the subject of the brand is not among them, return to the drawing. For an abstract mark, ask the helper to describe it from memory instead, and compare the answer with the drawing. This is an opinion, not evidence.
 
 The tool cannot see accidental readings, similarity to another brand or whether an idea is good. Read the mirrored and blurred rows of the sheet, compare it beside the competitors at equal size, and label the opinion as a reviewer assessment.
 
@@ -497,11 +499,11 @@ Read when a brand must stay the same across screens, posts, documents and video,
 
 | File | Holds |
 |---|---|
-| `.provenia/brand/BRAND.md` | Position in one sentence, signature, mark rules, colour roles, what the brand never does |
+| `.provenia/brand/BRAND.md` | Position in one sentence, signature (at least one shape, frame or fixed composition, not colour alone), mark rules, colour roles, what the brand never does |
 | `.provenia/brand/voice.md` | Audience, languages, register, sentence habits, words to use and avoid |
 | `.provenia/brand/brand.tokens.json` | Colours, type, space, radius, depth and timing |
 
-If `DESIGN.md`, `PRODUCT.md` or an existing token file already holds this, link to it. Do not create a second source of truth. Load these files before designing. A trend or a reference never overrides them; only the user can order a rebrand, and then the old version stays in version control.
+If `DESIGN.md`, `PRODUCT.md` or an existing token file already holds this, link to it. Do not create a second source of truth. Load these files before designing. To test the signature, put six pieces beside two competitors with every logo and name covered: a stranger should be able to sort them. A trend or a reference never overrides these files; only the user can order a rebrand, and then the old version stays in version control.
 
 ## Tokens
 
@@ -1281,7 +1283,7 @@ Return to the responsible phase. If a dependency remains unavailable, label the 
 
 # Scripts
 
-One entry point: `node <skill>/scripts/provenia.mjs <command>`. Node.js 22 or newer, no npm dependencies. Every command writes a JSON envelope (`schema_version`, `tool`, `version`, `generatedAt`, `target`, `limits`, `run`, `surface`, `checks`, `measurements`) shared with Kinetia and Lumeni.
+One entry point: `node <skill>/scripts/provenia.mjs <command>`. Node.js 22 or newer, no npm dependencies. Every command except `mark-sheet` writes a JSON envelope (`schema_version`, `tool`, `version`, `generatedAt`, `target`, `limits`, `run`, `surface`, `checks`, `measurements`) shared with Kinetia and Lumeni.
 
 ## Availability
 
@@ -1304,6 +1306,7 @@ Commands are listed with the release that ships them. A command that is not pres
 | `extract-url` | Computed colours, fonts, sizes, line heights, spacing and radii from a URL or local file. Does not register a reference. | available |
 | `render --compare-ref <id>` | Clone guard against a reference PNG registered with `ref add` | available |
 | `mark-audit <svg>` | Structure, live text, clipping, visibility and contrast of a logo; one-colour, small-size and complexity leads; writes a contact sheet to look at. `--background <hex>` | 5.0 (available) |
+| `mark-sheet <svg> <svg> ...` | 2 to 16 logo sketches on one numbered page, large and small, without colour, in shuffled order; a JSON file holds the order. For choosing only: no check, no evidence. `--seed`, `--out` | 5.3 (available) |
 | `tokens check <file> [--css <file>]`, `tokens css <file> --write <file>` | Validates a Design Tokens 2025.10 file, finds CSS drift, writes CSS custom properties | 5.0 (available) |
 | `render --target graphic` | Exact artboard, safe zone, clipping, fonts, measured contrast. `--size WxH` or `--preset`, `--safe <px>` | 5.0 (available) |
 | `email-audit <html>` | Email structure, links, images, size; previews at two widths, dark and without images | 5.0 (available) |
@@ -1539,3 +1542,5 @@ Use current primary platform documentation during implementation. These sources 
 | P16 | [Luffarelli, Mukesh and Mahmood, "Let the Logo Do the Talking"](https://sussex.figshare.com/articles/journal_contribution/Let_the_logo_do_the_talking_the_influence_of_logo_descriptiveness_on_brand_equity/23483705) (abstract read) | Glance test for little-known brands; the exceptions in the abstract route | 2026-12-23 |
 | P17 | Interviews with [Chermayeff and Geismar](https://fastcompany.com/90154383/the-secret-to-great-logos-from-the-gurus-of-corporate-branding) and [Haviv](https://logogeek.uk/podcast/sagi-haviv/) | A mark identifies; the memory test in the abstract route. Their book *Identify* was not opened | 2026-12-23 |
 | P18 | Secondary pages on [Bringhurst](https://webtypography.net/2.1.2) and [Müller-Brockmann](https://weandthecolor.com/grid-systems-in-graphic-design-begin-with-one-empty-line-and-this-1981-book-still-proves-it/213921) | Line length; the empty line between grid rows. The books were not opened | 2026-12-23 |
+| P19 | [Chilton et al., VisiBlends](https://www.cs.columbia.edu/~chilton/web/my_publications/VisiBlends_CHI2019.pdf) (CHI 2019) | Matching two objects by outline, a whole one in the place of a part. Tested on message graphics with 13 students, not on logos | 2026-12-23 |
+| P20 | [Phua et al., "Shape-based assets are strongest"](https://doi.org/10.1080/02650487.2026.2637295) (2026). The article could not be opened; read through [a secondary page](https://wepushers.com/frameworks/distinctive-brand-assets/) | A signature that is more than a colour. It measured existing brands | 2026-12-23 |

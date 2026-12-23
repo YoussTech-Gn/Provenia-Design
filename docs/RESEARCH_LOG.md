@@ -199,3 +199,26 @@ Read for guidance that lost its comparison (`evals/08`) and is not in the skill:
 - [ITU-R BT.1359-1](https://www.itu.int/dms_pubrec/itu-r/rec/bt/R-REC-BT.1359-1-199811-I!!PDF-E.pdf) (1998): sound is noticed about 45 ms early or 125 ms late.
 - [Brasel and Hagtvedt, "Living brands"](https://ideas.repec.org/a/spr/joamsc/v44y2016i5d10.1007_s11747-015-0449-2.html) (2016, abstract read): a logo's movement should fit the brand.
 - Secondary pages on [Block, *The Visual Story*](https://cloud.wikis.utexas.edu/wiki/spaces/rtf318/pages/80021989): more contrast, more intensity. The book was not opened.
+
+## 5.3 research (read 2026-12-23)
+
+Repositories were read as web pages, partly through summaries; none was run and no file was copied.
+
+| Source | License (as found) | Finding and use |
+|---|---|---|
+| carrapido/rob-janoff-design | MIT | Research, silhouette, "wink", three one-ink concepts. The small discovery is restated in `brand-mark.md` |
+| kaankiziltug/logo-design-skill | MIT, logo library excluded | Read again: scores one-line ideas, then builds three. The choice is made on words, as ours was |
+| mankidev/antialgorithm | MIT | Read again: remembers recent moves so that they are not reused. Not adopted |
+| DimPa1966/creative-director-skill | MIT | Over 20 creativity methods with weighted scores; excludes logos and shows no results. Not adopted |
+| win4r/video-director | MIT | Publishes a small blind comparison with its limits. Nothing taken |
+| Vincentwei1021/video-shotcraft | Apache-2.0 | 124 shot recipes. Not adopted: recipes pull brands together |
+| Nutlope/hallmark | MIT | Separates faults that block from habits. Already so here |
+| SeanLuis/inkset | PolyForm Internal Use | Not usable in another product. Nothing taken |
+| febbhav/signs-of-ai-design | CC BY-SA 4.0 | Read only; no text taken |
+| VisiBlends, CHI 2019 | paper | 5.67 successful blends for each pair of concepts with the tool, 0.55 without. The tool also searched and assembled, so the pattern alone is not what was measured |
+| arXiv 2606.00875 | preprint | Simple calls for unusual ideas did better than SCAMPER and C-K prompts on novelty; automatic measures only |
+| arXiv 2603.19087 | preprint | Far analogies raised originality in people, not in models on average |
+| arXiv 2608.23705 | preprint | One model judge: creativity scores agreed weakly with people's |
+| NN/g on an MIT AgeLab study of glance reading | article | Condensed type took 11.2% longer; lowercase took 26% longer than capitals. Single words. The outside brief had joined the two the wrong way round |
+
+Seen in our own comparisons: the Dounia kettle whose handle is a wrench won; both Karité marks set objects side by side and were called not truly creative. Four marks and one judge.

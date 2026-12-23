@@ -6,11 +6,11 @@ Read when a brand must stay the same across screens, posts, documents and video,
 
 | File | Holds |
 |---|---|
-| `.provenia/brand/BRAND.md` | Position in one sentence, signature, mark rules, colour roles, what the brand never does |
+| `.provenia/brand/BRAND.md` | Position in one sentence, signature (at least one shape, frame or fixed composition, not colour alone), mark rules, colour roles, what the brand never does |
 | `.provenia/brand/voice.md` | Audience, languages, register, sentence habits, words to use and avoid |
 | `.provenia/brand/brand.tokens.json` | Colours, type, space, radius, depth and timing |
 
-If `DESIGN.md`, `PRODUCT.md` or an existing token file already holds this, link to it. Do not create a second source of truth. Load these files before designing. A trend or a reference never overrides them; only the user can order a rebrand, and then the old version stays in version control.
+If `DESIGN.md`, `PRODUCT.md` or an existing token file already holds this, link to it. Do not create a second source of truth. Load these files before designing. To test the signature, put six pieces beside two competitors with every logo and name covered: a stranger should be able to sort them. A trend or a reference never overrides these files; only the user can order a rebrand, and then the old version stays in version control.
 
 ## Tokens
 

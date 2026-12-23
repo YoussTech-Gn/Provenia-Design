@@ -1,6 +1,6 @@
 # Scripts
 
-One entry point: `node <skill>/scripts/provenia.mjs <command>`. Node.js 22 or newer, no npm dependencies. Every command writes a JSON envelope (`schema_version`, `tool`, `version`, `generatedAt`, `target`, `limits`, `run`, `surface`, `checks`, `measurements`) shared with Kinetia and Lumeni.
+One entry point: `node <skill>/scripts/provenia.mjs <command>`. Node.js 22 or newer, no npm dependencies. Every command except `mark-sheet` writes a JSON envelope (`schema_version`, `tool`, `version`, `generatedAt`, `target`, `limits`, `run`, `surface`, `checks`, `measurements`) shared with Kinetia and Lumeni.
 
 ## Availability
 
@@ -23,6 +23,7 @@ Commands are listed with the release that ships them. A command that is not pres
 | `extract-url` | Computed colours, fonts, sizes, line heights, spacing and radii from a URL or local file. Does not register a reference. | available |
 | `render --compare-ref <id>` | Clone guard against a reference PNG registered with `ref add` | available |
 | `mark-audit <svg>` | Structure, live text, clipping, visibility and contrast of a logo; one-colour, small-size and complexity leads; writes a contact sheet to look at. `--background <hex>` | 5.0 (available) |
+| `mark-sheet <svg> <svg> ...` | 2 to 16 logo sketches on one numbered page, large and small, without colour, in shuffled order; a JSON file holds the order. For choosing only: no check, no evidence. `--seed`, `--out` | 5.3 (available) |
 | `tokens check <file> [--css <file>]`, `tokens css <file> --write <file>` | Validates a Design Tokens 2025.10 file, finds CSS drift, writes CSS custom properties | 5.0 (available) |
 | `render --target graphic` | Exact artboard, safe zone, clipping, fonts, measured contrast. `--size WxH` or `--preset`, `--safe <px>` | 5.0 (available) |
 | `email-audit <html>` | Email structure, links, images, size; previews at two widths, dark and without images | 5.0 (available) |

@@ -56,6 +56,11 @@ Commits, licences and read dates are in [docs/sources.json](docs/sources.json) a
 - gauntlet-loop, Jay E / RoboNuggets (CC BY 4.0): blind side-by-side critic with a fresh context
   (technique by Matt Shumer); changed: swapped order, tie rule, three-round limit, leads only.
 
+### Added in 5.3
+
+- rob-janoff-design, carrapido (MIT): a mark gives the viewer something small to discover, and every edit
+  is looked at again.
+
 gauntlet-loop is used under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). No text or code was
 copied from it; the changes are listed in its line above.
 
