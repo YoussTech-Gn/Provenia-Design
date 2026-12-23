@@ -1,14 +1,16 @@
-// Gate rules G1–G20. Rules and states are documented in references/verification.md ("D1. Proof table
+// Gate rules G1–G24. Rules and states are documented in references/verification.md ("D1. Proof table
 // and status", "Honest limits of the gate", "Surfaces"). evaluate() is pure over a project loaded by
 // lib/project.mjs loadProject(), so every rule is testable without the file system.
-import { DELIVERY, NATIVE_SURFACES } from "./envelope.mjs";
-import { requiredChecks, getAdapter } from "./adapters/index.mjs";
+import { resolve } from "node:path";
+import { DELIVERY, NATIVE_SURFACES, ARTIFACT_SURFACES } from "./envelope.mjs";
+import { requiredChecks, getAdapter, adapterForSurface } from "./adapters/index.mjs";
 import { counted } from "./project.mjs";
 import { ledgerId } from "./lint/engine.mjs";
 
-export const ALLOWED_PRODUCERS = ["provenia measure-image", "provenia extract-url", "provenia render", "provenia contrast", "provenia motion"];
-export const DETERMINISTIC = ["provenia measure-image", "provenia contrast", "provenia lint"];
-const AGENT_UNWAIVABLE = new Set(["measured-unverifiable", "implemented-unresolved", "render-overflow-x", "render-target-wcag", "render-contrast-text", "schema"]);
+export const ALLOWED_PRODUCERS = ["provenia measure-image", "provenia extract-url", "provenia render", "provenia contrast", "provenia motion",
+  "provenia mark-audit", "provenia tokens", "provenia email-audit", "provenia print-audit", "provenia media-audit"];
+export const DETERMINISTIC = ["provenia measure-image", "provenia contrast", "provenia lint", "provenia mark-audit", "provenia tokens", "provenia print-audit", "provenia media-audit"];
+const AGENT_UNWAIVABLE = new Set(["measured-unverifiable", "implemented-unresolved", "render-overflow-x", "render-target-wcag", "render-contrast-text", "schema", "mark-active-content", "email-active-content", "media-captions"]);
 const RANK = { VERIFIED_FOR_REVIEW: 2, UNVERIFIED_DRAFT: 1, BLOCKED: 0 };
 const lower = (a, b) => (RANK[a] <= RANK[b] ? a : b);
 
@@ -64,6 +66,13 @@ function requiredSurfaces(project, findings) {
     }
   }
   for (const p of kept) if (!(p in out) && NATIVE_SURFACES.includes(p)) out[p] = "required";
+  // File deliverables come straight from the adapter registry. A surface nobody can check stays in the
+  // result, so it caps the project instead of disappearing from it.
+  for (const s of config.surfaces ?? []) {
+    if (s === "web" || s === "rn-web" || NATIVE_SURFACES.includes(s)) continue;
+    out[s] = "required";
+    if (!adapterForSurface(s)) findings.push({ rule: "G15", id: "surface-without-adapter", surface: s, message: `no adapter can check the surface ${s}` });
+  }
   return out;
 }
 
@@ -167,11 +176,13 @@ export function evaluate(project, { strict = false, reverify = null } = {}) {
 
   // Required surfaces (G15) and required checks per surface
   surfaceReq = requiredSurfaces(project, findings);
-  for (const f of findings.filter((f) => f.rule === "G15")) { cap(f.surface, "UNVERIFIED_DRAFT", "G15", f.message); fixes.push(`scope-narrowed-by-agent ${f.surface}: only the user can remove a platform (config.mobile.scopeDecisions with decidedBy "user")`); }
+  for (const f of findings.filter((f) => f.rule === "G15" && f.id === "surface-without-adapter")) { cap(f.surface, "UNVERIFIED_DRAFT", "G15", f.message); fixes.push(`surface-without-adapter ${f.surface}: Provenia has no evidence producer for it; deliver it as an unverified draft`); }
+  for (const f of findings.filter((f) => f.rule === "G15" && f.id === "scope-narrowed-by-agent")) { cap(f.surface, "UNVERIFIED_DRAFT", "G15", f.message); fixes.push(`scope-narrowed-by-agent ${f.surface}: only the user can remove a platform (config.mobile.scopeDecisions with decidedBy "user")`); }
   const required = {};
   const cfgForChecks = { ...config, mobile: { ...(config.mobile ?? {}), platforms: Object.keys(surfaceReq).filter((s) => NATIVE_SURFACES.includes(s) && surfaceReq[s] === "required") } };
   if (surfaceReq.web === "required") Object.assign(required, requiredChecks([getAdapter("web")], tier, config));
   if (cfgForChecks.mobile.platforms.length) Object.assign(required, requiredChecks([getAdapter("rn")], tier, cfgForChecks));
+  const artifacts = Object.keys(surfaceReq).filter((s) => ARTIFACT_SURFACES.includes(s));
 
   // G6 ledger coverage (token inventory from the newest fresh lint envelope)
   const lint = fresh.filter((e) => e.env.tool === "provenia lint").sort((a, b) => a.env.generatedAt < b.env.generatedAt ? 1 : -1)[0];
@@ -190,8 +201,13 @@ export function evaluate(project, { strict = false, reverify = null } = {}) {
   } else rules.push({ id: "G6", outcome: "not-applicable" });
 
   // Collect results of every check from fresh envelopes, keyed by surface.
+  // A run on a file that is not a listed deliverable is exploration: reported, never counted.
+  const listedPaths = (surface) => (config.deliverables ?? []).filter((d) => d.surface === surface).map((d) => resolve(project.root ?? ".", d.path));
+  const exploratory = (e) => ARTIFACT_SURFACES.includes(e.env.surface) && listedPaths(e.env.surface).length > 0 &&
+    !(e.env.run?.inputs ?? []).some((i) => listedPaths(e.env.surface).includes(resolve(project.root ?? ".", i.path)));
   const results = [];
-  for (const env of fresh) for (const c of env.env.checks) results.push({ ...c, surface: c.surface ?? env.env.surface, tool: env.env.tool, rel: env.rel });
+  for (const env of fresh.filter(exploratory)) warnings.push(`${env.rel}: not a listed deliverable, so its checks do not count`);
+  for (const env of fresh.filter((e) => !exploratory(e))) for (const c of env.env.checks) results.push({ ...c, surface: c.surface ?? env.env.surface, tool: env.env.tool, rel: env.rel });
   const waivers = validWaivers(proof.waivers ?? [], findings, warnings);
   const waived = (c) => waivers.find((w) => w.check === c.id && (!w.target || w.target === c.surface || w.target === c.rel)) ?? null;
   const isNative = (s) => NATIVE_SURFACES.includes(s);
@@ -225,11 +241,63 @@ export function evaluate(project, { strict = false, reverify = null } = {}) {
     const w = waived(c);
     const nativeNeedsUser = isNative(c.surface) && (!w || w.approvedBy !== "user");
     if (w && !nativeNeedsUser) continue;
-    const surfaces = c.surface === "none" ? Object.keys(required) : [c.surface];
+    const surfaces = c.surface === "none" ? [...Object.keys(required), ...artifacts] : [c.surface];
     for (const s of surfaces.length ? surfaces : ["*"]) cap(s, "UNVERIFIED_DRAFT", isNative(s) ? "G17" : "G9", `blocking FAIL ${c.id} in ${c.rel}`);
     fixes.push(`${c.id} (${c.rel}): ${c.message ?? "fix the failure, or ask the user for a waiver"}`);
   }
   if (!blocking.length) rules.push({ id: "G9", outcome: "pass" });
+
+  // G22 every file deliverable has its own complete evidence; G23 outside checks that only a person can
+  // run; G24 brand tokens. Checks are matched to a deliverable by the hashed input path of the run.
+  if (artifacts.length && tier !== "spec-only") {
+    const at = (p) => resolve(project.root ?? ".", p);
+    for (const s of artifacts) {
+      const adapter = adapterForSurface(s);
+      const ids = requiredChecks([adapter], tier, config)[s];
+      const listed = (config.deliverables ?? []).filter((d) => d.surface === s);
+      if (!listed.length) {
+        cap(s, "UNVERIFIED_DRAFT", "G22", `no ${s} file is listed in config.deliverables`);
+        fixes.push(`${s}: list every ${s} file in config.deliverables as { "surface": "${s}", "path": "…" }`);
+      }
+      for (const { path } of listed) {
+        const runs = fresh.filter((e) => e.env.surface === s && (e.env.run?.inputs ?? []).some((i) => at(i.path) === at(path)));
+        const done = (id) => { const found = runs.flatMap((e) => e.env.checks).filter((c) => c.id === id); return found.length > 0 && found.every((c) => c.status !== "SKIPPED"); };
+        const missing = ids.filter((id) => !done(id));
+        if (missing.length) {
+          findings.push({ rule: "G22", id: "deliverable-uncovered", surface: s, message: `${path}: ${missing.join(", ")}` });
+          cap(s, "UNVERIFIED_DRAFT", "G22", `${path}: missing or skipped ${missing.join(", ")}`);
+          fixes.push(`${path}: run ${adapter.producer} (${missing.length === ids.length ? "no current run" : `missing ${missing.join(", ")}`})`);
+        }
+        if (!adapter.external) continue;
+        const hashes = runs.flatMap((e) => e.env.run.inputs).filter((i) => at(i.path) === at(path)).map((i) => i.sha256);
+        const records = (proof.externalChecks ?? []).filter((c) => c.surface === s && at(c.path) === at(path) && c.recordedBy === "user" && hashes.includes(c.sha256));
+        if (!records.length || records.some((c) => c.result === "FAIL")) {
+          const why = records.length ? "the recorded outside check failed" : "no outside check recorded by the user for this version of the file";
+          findings.push({ rule: "G23", id: "external-check-missing", surface: s, message: `${path}: ${why}` });
+          cap(s, "UNVERIFIED_DRAFT", "G23", `${path}: ${why}`);
+          fixes.push(`${path}: needs ${adapter.external}, recorded by the user in proof.externalChecks`);
+        }
+      }
+    }
+  }
+  if (config.brand?.tokens && tier !== "spec-only") {
+    const at = (p) => resolve(project.root ?? ".", p);
+    const runs = fresh.filter((e) => e.env.tool === "provenia tokens" && (e.env.run?.inputs ?? []).some((i) => at(i.path) === at(config.brand.tokens)));
+    if (runs.length) {
+      // SKILL.md asks for a ledger entry per token. Full tier enforces it; a smaller tier is only told.
+      const listed = runs.sort((a, b) => a.env.generatedAt < b.env.generatedAt ? 1 : -1)[0].env.inventory?.tokens ?? [];
+      const missing = [...new Set(listed.map((t) => t.ledgerId).filter((id) => !byId.has(id)))];
+      if (missing.length) {
+        const message = `no ledger entry for brand token(s) ${missing.slice(0, 8).join(", ")}${missing.length > 8 ? ` and ${missing.length - 8} more` : ""}`;
+        findings.push({ rule: "G24", id: "brand-ledger-coverage", message });
+        rules.push({ id: "G24", outcome: "warn", findings: [message] });
+        if (tier === "full") { capAll("UNVERIFIED_DRAFT", "G24", message); fixes.push(`brand tokens: ${message}`); }
+      } else rules.push({ id: "G24", outcome: "pass" });
+    } else {
+      capAll("UNVERIFIED_DRAFT", "G24", `brand tokens ${config.brand.tokens} have no current check`);
+      fixes.push(`brand tokens: run tokens check ${config.brand.tokens}`);
+    }
+  }
 
   // G11 RTL component claims
   if (config.rtl) {
@@ -280,7 +348,7 @@ export function evaluate(project, { strict = false, reverify = null } = {}) {
   // A missing, SKIPPED or FAILed motion check caps the surface at UNVERIFIED_DRAFT, never BLOCKED.
   const motionCfg = config.motion ?? {};
   if (motionCfg.required) {
-    const inScope = Object.keys(surfaceReq).filter((s) => surfaceReq[s] === "required");
+    const inScope = Object.keys(surfaceReq).filter((s) => surfaceReq[s] === "required" && !ARTIFACT_SURFACES.includes(s));
     const targets = (motionCfg.surfaces ?? []).length ? motionCfg.surfaces.filter((s) => inScope.includes(s)) : inScope;
     const states = [];
     for (const s of targets) {

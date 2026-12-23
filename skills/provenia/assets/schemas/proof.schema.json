@@ -104,6 +104,11 @@
               "rn-web",
               "android",
               "ios",
+              "mark",
+              "graphic",
+              "email",
+              "print",
+              "video",
               "none"
             ]
           },
@@ -159,6 +164,58 @@
         "type": "string",
         "minLength": 1
       }
+    },
+    "externalChecks": {
+      "type": "array",
+      "description": "Checks a person ran outside Provenia, such as a test send or a printer preflight (gate rule G23).",
+      "items": {
+        "type": "object",
+        "required": [
+          "surface",
+          "path",
+          "sha256",
+          "recordedBy",
+          "method",
+          "result",
+          "date"
+        ],
+        "properties": {
+          "surface": {
+            "enum": [
+              "email",
+              "print"
+            ]
+          },
+          "path": {
+            "type": "string",
+            "minLength": 1
+          },
+          "sha256": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          },
+          "recordedBy": {
+            "enum": [
+              "user",
+              "agent"
+            ]
+          },
+          "method": {
+            "type": "string",
+            "minLength": 10
+          },
+          "result": {
+            "enum": [
+              "PASS",
+              "FAIL"
+            ]
+          },
+          "date": {
+            "type": "string",
+            "format": "date"
+          }
+        }
+      }
     }
   },
   "$defs": {
@@ -192,7 +249,12 @@
             "web",
             "rn-web",
             "android",
-            "ios"
+            "ios",
+            "mark",
+            "graphic",
+            "email",
+            "print",
+            "video"
           ]
         },
         "source": {

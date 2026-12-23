@@ -58,7 +58,7 @@ export function gateLine(result) {
   const c = result.counts;
   let line = `PROVENIA GATE: ${result.state} (pass ${c.pass}, fail ${c.fail}, skipped ${c.skipped}, waived ${c.waived})`;
   const names = Object.keys(result.surfaces);
-  if (names.some((n) => n === "android" || n === "ios")) line += " surfaces: " + names.map((n) => `${n}=${result.surfaces[n].state}`).join(" ");
+  if (names.some((n) => n !== "web")) line += " surfaces: " + names.map((n) => `${n}=${result.surfaces[n].state}`).join(" ");
   if (result.motion) line += ` motion=${result.motion}`; // only when config.motion.required (G21)
   return line;
 }

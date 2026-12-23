@@ -42,7 +42,12 @@
           "web",
           "rn-web",
           "android",
-          "ios"
+          "ios",
+          "mark",
+          "graphic",
+          "email",
+          "print",
+          "video"
         ]
       }
     },
@@ -248,6 +253,42 @@
               "ios"
             ]
           }
+        }
+      }
+    },
+    "deliverables": {
+      "type": "array",
+      "description": "Files the gate must find evidence for, one entry per mark, artboard, email, PDF or video (gate rule G22).",
+      "items": {
+        "type": "object",
+        "required": [
+          "surface",
+          "path"
+        ],
+        "properties": {
+          "surface": {
+            "enum": [
+              "mark",
+              "graphic",
+              "email",
+              "print",
+              "video"
+            ]
+          },
+          "path": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    },
+    "brand": {
+      "type": "object",
+      "description": "Shared brand inputs. When tokens is set, gate rule G24 requires a passing `tokens check`.",
+      "properties": {
+        "tokens": {
+          "type": "string",
+          "minLength": 1
         }
       }
     }

@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { mkdtempSync, cpSync, readFileSync, writeFileSync, mkdirSync, existsSync } from "node:fs";
+import { mkdtempSync, cpSync, readFileSync, writeFileSync, mkdirSync, existsSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -19,7 +19,7 @@ test("init creates schema-valid files, detects scope and RTL, records masters wi
   const config = JSON.parse(readFileSync(join(root, ".provenia/config.json"), "utf8")); assert.deepEqual(validate(config, loadSchema("config")), []);
   assert.equal(config.rtl, true); assert.deepEqual(config.surfaces, ["android", "ios", "rn-web"]); assert.equal(config.mobile.package, "com.example.fixture"); assert.equal(config.mobile.styling, "nativewind"); assert.equal(config.mobile.usesHitSlop, true); assert.deepEqual(config.mobile.sourceGlobs, ["app/**"]);
   assert.deepEqual(config.existingMasters, ["DESIGN.md", ".interface-design/system.md"]); assert.equal(readFileSync(join(root, "DESIGN.md"), "utf8"), "design master\n");
-  assert.equal(readFileSync(join(root, ".provenia/.gitignore"), "utf8"), "runs/\n"); assert.ok(existsSync(join(root, ".provenia/record.md")));
+  assert.equal(readFileSync(join(root, ".provenia/.gitignore"), "utf8"), "runs/\ncritic/\n"); assert.ok(existsSync(join(root, ".provenia/record.md")));
   assert.deepEqual(validate(JSON.parse(readFileSync(join(root, ".provenia/proof.json"), "utf8")), loadSchema("proof")), []);
   assert.deepEqual(JSON.parse(readFileSync(join(root, ".provenia/refs.json"), "utf8")).refs, []);
 });
@@ -33,4 +33,12 @@ test("init respects Expo platform narrowing, unknown app IDs and invalid options
   const config = initialConfig(root); assert.deepEqual(config.surfaces, ["android"]); assert.deepEqual(config.mobile.platforms, ["android"]); assert.ok(!("package" in config.mobile));
   assert.equal(invoke(temp(), "--tier", "wrong").status, 2); assert.equal(invoke(temp(), "--locales", "").status, 2); assert.equal(invoke(temp(), "--locales", "not_a_locale").status, 2);
   assert.deepEqual(initialConfig(temp()).surfaces, ["web"]);
+});
+
+test("--surfaces names file work and refuses unknown names", (t) => {
+  const root = mkdtempSync(join(tmpdir(), "prov-surfaces-")); t.after(() => rmSync(root, { recursive: true, force: true }));
+  const init = (list) => spawnSync(process.execPath, [cli, "init", "--root", root, "--surfaces", list], { encoding: "utf8" });
+  const bad = init("mark,hologram"); assert.equal(bad.status, 2); assert.match(bad.stderr, /hologram/);
+  assert.equal(init("mark,video").status, 0);
+  assert.deepEqual(JSON.parse(readFileSync(join(root, ".provenia/config.json"), "utf8")).surfaces, ["mark", "video"]);
 });
