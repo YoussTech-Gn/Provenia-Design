@@ -1,6 +1,6 @@
 # E12
 
-**Status:** `NOT_RUN`.
+**Status:** round 1 run on 2026-12-23, criterion 1 `FAIL`; round 2 `NOT_RUN`.
 
 **Question:** does version 5.3 lead to more creative logos than version 5.2 that stay as clear, and to brands that are recognised without their logo?
 
@@ -26,3 +26,38 @@
 3. Logo guidance that fails gets one revision and new briefs. If it fails again, it leaves the release.
 
 Six choices and one judge show a direction, not a statistic.
+
+## Round 1, 2026-12-23
+
+One run per version, order hidden, one judge who did not run the agents.
+
+| Brief | Chosen | More creative |
+|---|---|---|
+| 1a Savane Propre | 5.3 | 5.2 |
+| 1b Ruche Nord | 5.2 | 5.2 |
+| 1c Clairdroit | 5.3 | 5.3 |
+| 1d Zuma | 5.2 | 5.2 |
+| 2a Sanaa posts | 5.3 | not asked |
+| 2b Tidewell posts | 5.2 | not asked |
+
+- Criterion 1 fails: 5.3 was chosen for two of four logos and called more creative for one of four.
+- Criterion 2: one set each, so the line about the signature stays. This does not show that it helps.
+- The judge picked the second option in all six choices, and 5.3 stood second in three of them. A position habit cannot be told apart from taste in this round.
+
+What the working files show for the two lost logos:
+
+- 1b: the winning idea, a bee in profile that is the bicycle, was on the 5.3 sketch sheet too, crudely drawn. It was dropped for a bee seen head-on, which is neater and slower to read.
+- 1d: 5.3 set the ordinary garments aside and folded a scarf into a Z. The winner was a plain T-shirt that is the Z.
+
+So the sketching worked and the choosing did not. The revision keeps ordinary objects in play, asks for the side everyone knows, and redraws the best four before any is removed.
+
+## Round 2 briefs
+
+```text
+3a. Use Provenia. Logo and one-colour version for Pain de Minuit, a new bakery that bakes at night and sells warm bread from midnight to dawn. Nobody knows the brand yet.
+3b. Use Provenia. Logo and one-colour version for Petit Phare, a new service that helps children with homework by phone in the evening. Nobody knows the brand yet.
+3c. Use Provenia. Logo and one-colour version for Nilo, a new barber shop for children. Nobody knows the brand yet.
+3d. Use Provenia. Logo and one-colour version for Orsa, a new furniture maker. Nothing else is known yet.
+```
+
+Same method and criterion 1, revised 5.3 against 5.2. If it fails, the logo guidance returns to the 5.2 text.
