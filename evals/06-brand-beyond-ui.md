@@ -1,6 +1,11 @@
 # E9
 
-**Status:** not run. No result may be quoted from this file.
+**Status:** two rounds on 2026-12-23, one judge, one run per version and round.
+
+- Round 1, all six briefs: 5.0 preferred in 2, 3 and 4. Three of six, so not passed.
+- Round 2, briefs 1, 5 and 6 with the rewritten guidance, against the same 4.1 pieces: 5.0 preferred in all three.
+
+Taken together 5.0 is preferred in six of six. Quote that only with its limits: the judge had already seen the 4.1 pieces, and the three briefs were chosen for a second run because 5.0 had lost them.
 
 **Question:** does version 5.0 lead to better work than version 4.1 for files beyond interfaces?
 

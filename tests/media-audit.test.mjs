@@ -6,7 +6,7 @@ import { join } from "node:path";
 import { tmpdir } from "node:os";
 import { spawnSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
-import { checkCaptions, parseCaptions } from "../skills/provenia/scripts/lib/captions.mjs";
+import { checkCaptions, likelyOther, longestGap, parseCaptions } from "../skills/provenia/scripts/lib/captions.mjs";
 import { anchorDrift, hasFfmpeg, loopSeam } from "../skills/provenia/scripts/lib/media.mjs";
 
 const cli = fileURLToPath(new URL("../skills/provenia/scripts/provenia.mjs", import.meta.url));
@@ -83,4 +83,19 @@ test("generated clips: size, black export, missing captions, pixel format, seam 
   assert.equal(sway.get("media-loop-seam").status, "PASS"); assert.equal(sway.get("media-anchor-drift").status, "PASS");
   writeFileSync(join(dir, "bad.mp4"), "not a video");
   assert.equal(run("bad.mp4", "--size", "180x320").code, 1);
+});
+
+test("accents damaged by a wrong encoding are a fault; real French and Portuguese capitals are not", () => {
+  const good = `Économisez dès aujourd’hui${NB}! Âge, cœur, « déjà »`;
+  assert.deepEqual(read(srt([1, 5, good])).faults, []);
+  assert.deepEqual(read(srt([1, 5, "NÃO, SÃO PAULO"]), "pt").faults, []);
+  assert.match(read(srt([1, 5, Buffer.from(good, "latin1").toString("utf8")])).faults[0], /UTF-8/);
+  assert.match(read(srt([1, 5, "Ã‰conomisez dÃ¨s aujourdâ€™hui"])).faults[0], /UTF-8/);
+});
+
+test("captions in the other language and long silent stretches are noticed", () => {
+  const en = "Save a little every day and watch it grow with your friends", fr = "Mettez un peu de côté chaque jour avec vos amis et vous verrez";
+  assert.equal(likelyOther(en, "fr"), "en"); assert.equal(likelyOther(fr, "en"), "fr");
+  assert.equal(likelyOther(fr, "fr"), null); assert.equal(likelyOther(en, "en"), null); assert.equal(likelyOther(en, "wo"), null);
+  assert.deepEqual(longestGap([{ start: 1, end: 3 }, { start: 4, end: 5 }], 12), [5, 12]);
 });

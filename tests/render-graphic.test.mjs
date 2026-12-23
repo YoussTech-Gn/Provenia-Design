@@ -83,3 +83,16 @@ test("real browser: a cropped picture and tight headline spacing are fine, a cro
   const cut = run(t, poster("<div style='position:absolute;left:80px;top:80px;width:300px;height:200px;overflow:hidden;white-space:nowrap;font-size:80px'>Livraison rapide</div>"));
   assert.match(cut.of("render-clipped-text")[0].message, /Livraison rapide/);
 });
+
+test("real browser: a blank board and words nobody can see fail; words in CSS content are skipped", { skip: none, timeout: 120000 }, (t) => {
+  const seen = (html, css) => run(t, poster(html, css));
+  assert.match(seen("").of("graphic-visible")[0].message, /one flat colour/);
+  const photo = "<div style='position:absolute;left:0;top:900px;width:1080px;height:450px;background:#1f3d2b'></div>";
+  const covered = seen(`${photo}<h1>Samedi 7 h</h1><div style='position:absolute;left:0;top:0;width:1080px;height:700px;background:#f4efe6'></div>`);
+  assert.match(covered.of("graphic-visible")[0].message, /Samedi 7 h/);
+  assert.ok(seen(`${photo}<h1>Samedi 7 h</h1>`, "h1{clip-path:inset(0 100% 0 0)}").bad("graphic-visible"));
+  const css = seen("<h1>Pain</h1><p class='x'></p>", ".x::before{content:'Prix 5000 GNF';color:#f4efe6}");
+  assert.equal(css.of("render-contrast-text").find((c) => c.status === "SKIPPED").reason, "text-in-css-content");
+  const fine = seen("<h1>Pain</h1><i data-decorative style='font-size:200px'>PAIN</i>", "h1::before{content:'→ '}");
+  assert.equal(fine.code, 0); assert.match(fine.env.limits.join(" "), /Marked as decoration[^]*PAIN/);
+});

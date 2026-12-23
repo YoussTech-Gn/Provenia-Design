@@ -6,7 +6,7 @@ import { basename, dirname, join, resolve } from "node:path";
 import { parseArgs, UsageError } from "../lib/args.mjs";
 import { finish, inputFile } from "../lib/artifact-io.mjs";
 import { getPreset, parseSize } from "../lib/canvas-presets.mjs";
-import { checkCaptions, parseCaptions } from "../lib/captions.mjs";
+import { checkCaptions, longestGap, parseCaptions } from "../lib/captions.mjs";
 import { createEnvelope, addCheck, addMeasurement, skipAll, writeEnvelope, exitCodeFor, EXIT } from "../lib/envelope.mjs";
 import { anchorDrift, contactSheet, frames, hasFfmpeg, loopSeam, probe, scan } from "../lib/media.mjs";
 
@@ -41,6 +41,8 @@ export async function main(argv) {
 
   const fits = size ? info.width === size.width && info.height === size.height : Math.abs(info.width / info.height - ratio[0] / ratio[1]) < 0.005;
   add("media-dimensions", !fits || !info.square, `the frame is ${info.width}x${info.height}${info.square ? "" : " with non-square pixels"}; expected ${size ? flags.size : ratio.join(":")}`, { width: info.width, height: info.height, expected: size ?? ratio });
+  const shortSide = Math.min(info.width, info.height);
+  add("media-resolution", shortSide < 720, `the short side is ${shortSide} px; platforms enlarge it and it looks soft (1080 is usual)`, { shortSide, minimum: 720 }, lead);
   const web = { h264: ["yuv420p", "yuvj420p"], hevc: null, vp9: null, vp8: null, av1: null, webp: null, apng: null }, known = info.codec in web;
   const codec = !known ? `${info.codec} is an editing or legacy format; deliver H.264, HEVC, VP9 or AV1${info.codec === "gif" ? " (GIF has 256 colours and hard edges)" : ""}`
     : web[info.codec] && !web[info.codec].includes(info.pixels) && !flags.alpha ? `${info.codec} with ${info.pixels} does not play on many phones and browsers; export yuv420p` : flags.alpha && !info.alpha ? "no transparency in this file" : null;
@@ -59,12 +61,18 @@ export async function main(argv) {
   }
 
   if (captions) {
-    const r = checkCaptions(parseCaptions(readFileSync(captions.file, "utf8")), { duration: info.duration, lang: flags.lang });
+    const parsed = parseCaptions(readFileSync(captions.file, "utf8")), r = checkCaptions(parsed, { duration: info.duration, lang: flags.lang });
     add("media-captions", r.faults.length > 0, r.faults.slice(0, 3).join("; "), { file: captions.path, offenders: r.faults.slice(0, 20) });
     add("media-caption-comfort", r.style.length > 0, `${r.style.length} finding(s): ${r.style.slice(0, 3).join("; ")}`, { charactersPerSecond: r.limit, offenders: r.style.slice(0, 40), ...(r.known ? {} : { note: `no published reading speed is stored for ${flags.lang}; the French limit is used as a cautious guide` }) }, r.known ? { blocking: false } : lead);
     add("media-caption-typography", r.typography.length > 0, r.typography.slice(0, 3).join("; "), { offenders: r.typography.slice(0, 40) }, lead);
+    add("media-caption-language", Boolean(r.other), `the words look like ${r.other}, but --lang says ${flags.lang}; check that this is the right file`, { declared: flags.lang, looksLike: r.other }, lead);
+    if (info.audio) {
+      const [from, to] = longestGap(parsed.cues, info.duration), gap = to - from;
+      add("media-caption-coverage", gap >= Math.max(5, info.duration * 0.4), `no caption from ${from.toFixed(1)} to ${to.toFixed(1)} s; confirm that nobody speaks there`, { longestGap: round(gap), from: round(from), to: round(to) }, lead);
+    }
   } else if (!info.audio || flags["no-speech"]) addCheck(env, { id: "media-captions", status: "NOT_APPLICABLE", reason: info.audio ? "declared-no-speech" : "no-audio" });
   else add("media-captions", !info.subtitles, "this video has sound but no captions; pass --captions <file> --lang <code>, or --no-speech if nobody talks", { embedded: info.subtitles });
+  if (!captions && info.subtitles) env.limits.push("The video holds a caption track that was not read; pass the caption file with --captions to check it.");
 
   if (flags.loop) {
     const set = frames(file, info), seam = loopSeam(set.list), drift = anchorDrift(set);

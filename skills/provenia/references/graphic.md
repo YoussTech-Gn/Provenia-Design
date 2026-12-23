@@ -32,7 +32,7 @@ provenia render --target graphic --size 1080x1350 --safe 60 post.html
 provenia render --target graphic --preset vertical story.html
 ```
 
-It checks the exact size, text and key elements off the artboard or outside the safe zone, clipped lines, missing fonts and glyphs, and contrast. Contrast over photos and gradients is measured on the painted pixels behind each line, at the worst 5%. `graphic-min-text` is a lead: text smaller than about 9 px when the piece is seen on a phone.
+It checks the exact size, text and key elements off the artboard or outside the safe zone, clipped lines, missing fonts and glyphs, a blank board, words that are in the file but hidden in the picture, and contrast. Words written in CSS `content` cannot be measured, so the check is `SKIPPED`: put them in the markup. Lettering on a canvas is not read. Contrast over photos and gradients is measured on the painted pixels behind each line, at the worst 5%. `graphic-min-text` is a lead: text smaller than about 9 px when the piece is seen on a phone.
 
 `--preset` holds safe zones for `tiktok`, `reels`, `shorts` and `vertical` (safe on all three). They are dated values in `assets/data/canvas-presets.json`, taken from advertising guidance; the platforms publish none for ordinary posts. Re-read the source before paid work.
 

@@ -110,7 +110,7 @@ Android device evidence comes from `render --target android`. E7 captured light,
 | `print` | `print-audit`, plus the user's record of the printer's check | Colour on paper, PDF/X conformance |
 | `video` | `media-audit` | Pacing, meaning, quality of a translation |
 
-- **G22.** Every path in `config.deliverables` needs a complete, current run on that exact file. A pass on one logo does not cover another. Runs on unlisted files are exploration: reported, not counted.
+- **G22.** Every path in `config.deliverables` needs a complete, current run on that exact file. A pass on one logo does not cover another. Runs on unlisted files are exploration: reported, not counted. A listed file is required even when its surface is missing from `config.surfaces`.
 - **G23.** For email and print, `proof.externalChecks` holds an outside result written by the user, tied to the file's SHA-256 (`references/email-print.md` in the skill has the shape). Never write that record yourself.
 - **G24.** When `config.brand.tokens` is set, a current `tokens check` must pass.
 - A surface the gate does not know is an error, never a silent pass.

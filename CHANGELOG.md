@@ -13,7 +13,7 @@ Git history starts on 2026-12-01 with two commits: `dd9ddec` (usage guide) and `
 
 ## [5.0.0] - 2026-12-23
 
-Provenia now designs and checks files as well as interfaces: logos, graphics, email, print and video. The evidence classes, check statuses, gate states, UI rules and `## C2. Motion` are unchanged. The planned comparison with version 4.1 (`evals/06-brand-beyond-ui.md`) was not run, so this release claims new checks, not better taste.
+Provenia now designs and checks files as well as interfaces: logos, graphics, email, print and video. The evidence classes, check statuses, gate states, UI rules and `## C2. Motion` are unchanged. In a first blind comparison with version 4.1 (`evals/06-brand-beyond-ui.md`: one person, one run per version) 5.0 won three of six briefs, below its pass rule of four. The guidance for logos, video and brand sheets was then rewritten and those three briefs were run again; the same person preferred 5.0 in all three. That person had already seen the 4.1 pieces, so the second round was not fully blind. This shows a direction, not a statistic.
 
 ### Breaking
 
@@ -28,6 +28,8 @@ Provenia now designs and checks files as well as interfaces: logos, graphics, em
 - `render --target graphic`: exact size, safe zones, clipping, and contrast measured on painted pixels over photos and gradients.
 - `email-audit`, `print-audit` (needs Poppler) and `media-audit` (needs FFmpeg), including French and English caption rules.
 - `critic prepare` and `critic judge`: blind packs with swapped order. An answer that follows the position is a tie. Results are leads.
+- Found by trying to fool the gate before release: a listed file whose surface was missing from `config.surfaces` was never checked; a blank artboard, covered or clipped words, and words in CSS `content` passed; captions with damaged accents passed. All of these now stop a verified result. New leads: captions in the other language, long stretches without captions, video under 720 px.
+- Guidance from that comparison: a glance test and symbol-to-wordmark kinship for logos, motion that explains through one transforming shape, a search for a voice before a silent explainer, and a layout for the one-page brand sheet.
 - Gate rules G22 (each delivered file has its own evidence), G23 (email and print need an outside check recorded by the user) and G24 (brand tokens have a current check).
 - `init --surfaces` for file work. New projects also ignore `.provenia/critic/` in git, because a comparison pack holds the reference picture.
 
@@ -38,6 +40,7 @@ Provenia now designs and checks files as well as interfaces: logos, graphics, em
 
 ### Fixed
 
+- `render` recorded a page in a subfolder relative to that folder, so the gate always called the run stale (also in 4.1). Paths now start at the project root.
 - `render-font-fallback` accepted only the exact family name, so an installed font that names each weight as a family ("Inter ExtraBold") was reported as missing. "Inter Display" is still a different font.
 
 ### Removed

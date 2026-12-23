@@ -98,3 +98,13 @@ test("the version is read with or without quotes, and a missing one is explained
   assert.throws(() => readVersion(skill("author: x")), /no metadata\.version/);
   assert.throws(() => assertOrder(["foundation", "new-topic"], ["foundation"]), /lacks new-topic/);
 });
+
+test("a listed file is required even when its surface is missing from config.surfaces", (t) => {
+  const p = project(t);
+  p.evidence("graphic", "post.html"); p.write("logo.svg", "logo");
+  p.edit(".provenia/config.json", (c) => { list(["graphic", "post.html"], ["mark", "logo.svg"])(c); c.surfaces = ["web", "graphic"]; });
+  const out = p.gate();
+  assert.equal(out.state, "UNVERIFIED_DRAFT"); assert.match(out.line, /graphic=VERIFIED_FOR_REVIEW mark=UNVERIFIED_DRAFT/);
+  p.evidence("mark", "logo.svg");
+  assert.equal(p.gate().state, "VERIFIED_FOR_REVIEW");
+});

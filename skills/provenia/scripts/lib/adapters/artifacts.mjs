@@ -14,7 +14,7 @@ const artifact = (id, producer, checks, { external = null } = {}) => ({
 export const mark = artifact("mark", "mark-audit <file.svg>",
   ["mark-svg-valid", "mark-viewbox", "mark-live-text", "mark-raster", "mark-active-content", "mark-visible", "mark-clipping"]);
 export const graphic = artifact("graphic", "render --target graphic --size <WxH> <file>", (config) =>
-  ["graphic-size", "graphic-bounds", "graphic-safe-zone", "render-clipped-text", "render-contrast-text", "render-font-load-failed", "render-broken-images",
+  ["graphic-size", "graphic-visible", "graphic-bounds", "graphic-safe-zone", "render-clipped-text", "render-contrast-text", "render-font-load-failed", "render-broken-images",
     ...(config.rtl ? ["render-arabic-typography"] : [])]);
 export const email = artifact("email", "email-audit <file.html>",
   ["email-size", "email-active-content", "email-layout", "email-alt", "email-image-size", "email-links", "email-images-blocked", "email-overflow-x"],

@@ -7,7 +7,9 @@ export const MAX_COLOURS = 3;
 export const MAX_SEGMENTS = 500; // about the 99th percentile of 3,478 published brand icons (docs/RESEARCH_LOG.md)
 
 // url(...) targets in a CSS or presentation value that leave the file.
-const externalUrls = (value) => [...value.matchAll(/url\(\s*(["']?)(.*?)\1\s*\)/gis)].map((m) => m[2].trim()).filter((u) => u && !u.startsWith("#"));
+// CSS escapes such as `u\72l(` are undone first, as a browser would.
+const unescapeCss = (css) => css.replace(/\\([0-9a-f]{1,6})\s?/gi, (_, h) => { const n = parseInt(h, 16); return n > 0 && n <= 0x10ffff ? String.fromCodePoint(n) : "\uFFFD"; });
+const externalUrls = (value) => [...unescapeCss(value).matchAll(/url\(\s*(["']?)(.*?)\1\s*\)/gis)].map((m) => m[2].trim()).filter((u) => u && !u.startsWith("#"));
 const styleOf = (el) => Object.fromEntries((attr(el, "style") ?? "").split(";").map((d) => [d.slice(0, d.indexOf(":")).trim().toLowerCase(), d.slice(d.indexOf(":") + 1).trim()]).filter(([k]) => k));
 
 export function parseViewBox(text) {
@@ -48,7 +50,7 @@ export function staticMarkChecks(source) {
       for (const u of externalUrls(a.value)) active.push(`url(${u.slice(0, 60)}) on <${e.raw}>`);
     }
     if (e.name === "style") {
-      if (/@import/i.test(e.text)) active.push("@import in <style>");
+      if (/@import/i.test(unescapeCss(e.text))) active.push("@import in <style>");
       for (const u of externalUrls(e.text)) active.push(`url(${u.slice(0, 60)}) in <style>`);
     }
   }
