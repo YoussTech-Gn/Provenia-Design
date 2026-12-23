@@ -13,7 +13,7 @@ Git history starts on 2026-12-01 with two commits: `dd9ddec` (usage guide) and `
 
 ## [5.0.0] - 2026-12-23
 
-Provenia now designs and checks files as well as interfaces: logos, graphics, email, print and video. The evidence classes, check statuses, gate states, UI rules and `## C2. Motion` are unchanged. In a first blind comparison with version 4.1 (`evals/06-brand-beyond-ui.md`: one person, one run per version) 5.0 won three of six briefs, below its pass rule of four. The guidance for logos, video and brand sheets was then rewritten. This release claims new checks, not better taste.
+Provenia now designs and checks files as well as interfaces: logos, graphics, email, print and video. The evidence classes, check statuses, gate states, UI rules and `## C2. Motion` are unchanged. In a first blind comparison with version 4.1 (`evals/06-brand-beyond-ui.md`: one person, one run per version) 5.0 won three of six briefs, below its pass rule of four. The guidance for logos, video and brand sheets was then rewritten and those three briefs were run again; the same person preferred 5.0 in all three. That person had already seen the 4.1 pieces, so the second round was not fully blind. This shows a direction, not a statistic.
 
 ### Breaking
 
