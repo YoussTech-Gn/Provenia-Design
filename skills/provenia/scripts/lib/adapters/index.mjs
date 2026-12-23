@@ -12,10 +12,11 @@
 // };
 import web from "./web.mjs";
 import rn from "./rn.mjs";
+import { mark, graphic, email, print, video } from "./artifacts.mjs";
 import { SURFACES } from "../envelope.mjs";
 
 const REQUIRED = ["id", "surfaces", "detect", "lintGlobs", "lint", "requiredChecks"];
-export const ADAPTERS = Object.freeze([web, rn]);
+export const ADAPTERS = Object.freeze([web, rn, mark, graphic, email, print, video]);
 
 export function validateAdapter(a) {
   const missing = REQUIRED.filter((k) => !(k in a));
@@ -30,6 +31,7 @@ for (const a of ADAPTERS) validateAdapter(a);
 const ids = ADAPTERS.map((a) => a.id);
 if (new Set(ids).size !== ids.length) throw new Error("duplicate adapter id");
 
+export const adapterForSurface = (surface) => ADAPTERS.find((a) => a.surfaces.includes(surface)) ?? null;
 export const getAdapter = (id) => ADAPTERS.find((a) => a.id === id) ?? null;
 
 // Which adapters apply to a detected stack.kind.

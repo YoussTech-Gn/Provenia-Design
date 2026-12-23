@@ -5,15 +5,15 @@ title: Provenia
 abstract: >-
   An agent-independent design skill. The instruction file tells an agent to
   study visual references, extract a design language, synthesize one original
-  interface, and verify design values against evidence, including rendered
+  design, and verify design values against evidence, including rendered
   inspection when the agent can render.
 authors:
   - name: YoussTech
 repository-code: "https://github.com/YoussTech-Gn/Provenia"
 url: "https://github.com/YoussTech-Gn/Provenia"
 license: MIT
-version: 4.1.0
-date-released: 2026-12-14
+version: 5.0.0
+date-released: 2026-12-23
 keywords:
   - design
   - agent-skills

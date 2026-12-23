@@ -1,15 +1,17 @@
-import { existsSync, readFileSync, mkdirSync, writeFileSync, statSync } from "node:fs";
+import { existsSync, readFileSync, mkdirSync, writeFileSync, realpathSync, statSync } from "node:fs";
 import { resolve, dirname, join } from "node:path";
 import { setTimeout as delay } from "node:timers/promises";
 import { parseArgs, UsageError } from "../lib/args.mjs";
 import { fontOffenders } from "../lib/render/font-aliases.mjs";
 import { createEnvelope, addCheck, addMeasurement, skipAll, writeEnvelope, exitCodeFor, EXIT } from "../lib/envelope.mjs";
+import { renderGraphic } from "../lib/render/graphic.mjs";
 import { renderAndroid } from "../lib/render/android.mjs";
 import { sha256 } from "../lib/hash.mjs";
 import { decodePng } from "../lib/png.mjs";
 import { validate, loadSchema } from "../lib/schema.mjs";
 import { resolveBackend, launchBrowser } from "../lib/browser.mjs";
 import { evaluate } from "../lib/cdp.mjs";
+import { projectPath } from "../lib/artifact-io.mjs";
 import { serveLocal } from "../lib/render/server.mjs";
 import { CLONE_CHECK, loadCompareReference, referenceCloneCheck } from "../lib/render/clone.mjs";
 import { resolveWidths, stylesheetMedia } from "../lib/render/widths.mjs";
@@ -51,7 +53,7 @@ async function freeze(session) {
   await settle(session);
 }
 
-async function fontChecks(session, nodes, env, context) {
+export async function fontChecks(session, nodes, env, context) {
   if (!nodes.length) {
     addCheck(env, { id: "render-font-fallback", status: "NOT_APPLICABLE", reason: "no-visible-text", evidence: context }); return;
   }
@@ -138,11 +140,14 @@ export async function main(argv) {
     rtl: { type: "string", default: "auto" },     state: { type: "string", multiple: true },
     "focus-walk": { type: "string", default: "30" }, deterministic: { type: "boolean", default: false },
     backend: { type: "string", default: "auto" }, "compare-ref": { type: "string" },
+    size: { type: "string" }, safe: { type: "string" }, preset: { type: "string" },
   });
+  if (flags.target === "graphic") return renderGraphic(argv, flags, positionals, fontChecks);
+  for (const name of ["size", "safe", "preset"]) if (flags[name] !== undefined) throw new UsageError(`--${name} requires --target graphic`);
   if (flags["compare-ref"] !== undefined && !["web", "rn-web"].includes(flags.target)) throw new UsageError("--compare-ref applies to web and rn-web renders");
   if (flags.target === "ios") throw new UsageError("render --target ios needs macOS + simctl; record a scope decision");
   if (flags.target === "android") return renderAndroid(argv, flags, positionals);
-  if (!["web", "rn-web"].includes(flags.target)) throw new UsageError("render target must be web, rn-web, android or ios");
+  if (!["web", "rn-web"].includes(flags.target)) throw new UsageError("render target must be web, rn-web, android, ios or graphic");
   if (flags.serial !== undefined) throw new UsageError("--serial requires --target android");
   if (positionals.length !== 1) throw new UsageError("render requires one URL, file or directory");
   if (!["auto", "on", "off"].includes(flags.rtl)) throw new UsageError("rtl must be auto, on or off");
@@ -289,7 +294,10 @@ export async function main(argv) {
       const { data: png } = await session.send("Page.captureScreenshot", { format: "png", captureBeyondViewport: false });
       addCheck(env, referenceCloneCheck(compare.image, decodePng(Buffer.from(png, "base64")), { refId: compare.id, width: compare.width }));
     }
-    if (server) env.run.inputs = [...server.inputs.values()].sort((a, b) => a.path.localeCompare(b.path));
+    // The server names files from its own folder; the gate looks them up from the project root. A page
+    // outside the project keeps its short names.
+    const base = server && projectPath(realpathSync(root), server.root), prefix = !base || base === "." || base.startsWith("..") ? "" : `${base}/`;
+    if (server) env.run.inputs = [...server.inputs.values()].map((i) => ({ ...i, path: prefix + i.path })).sort((a, b) => a.path.localeCompare(b.path));
     emit(); return exitCodeFor(env);
   } catch (error) {
     env.limits.push(`Run interrupted: ${error.message}`);

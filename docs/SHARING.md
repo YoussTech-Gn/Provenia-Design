@@ -1,6 +1,6 @@
 # Sharing Provenia
 
-Drafts you can paste, written for version 4. They say only what the repository does today. Add a star count, a user count, a quote or a logo only after that thing is real and you are willing to point at it. Posting is manual: this file does not submit anything.
+Drafts you can paste, written for version 4 and still true; they do not mention the file work added in version 5. Add a star count, a user count, a quote or a logo only after that thing is real and you are willing to point at it. Posting is manual: this file does not submit anything.
 
 ## Short post (X, Threads, Bluesky)
 
@@ -39,7 +39,7 @@ Read each community's current rules before posting.
 
 These cannot be set from a pull request. Check each one on the repository page while signed in with admin rights; the state below is not verified.
 
-- [ ] **About description and topics** match version 4 (skill folder with commands, not "one Markdown file").
+- [ ] **About description and topics** match version 5 (skill folder with commands, not "one Markdown file").
 - [ ] **Release** for the current version exists, tagged on the `main` commit you intend to publish, with notes from that version's `CHANGELOG.md` section. The install commands in `docs/INSTALL.md` assume the tag exists.
 - [ ] **Social preview** image (Settings → General → Social preview, 1280×640). Leave out other companies' logos, star counts, quotes, and screenshots of work the project did not produce.
 - [ ] **Discussions** on, if the issue-template contact link should work.

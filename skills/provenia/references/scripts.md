@@ -10,7 +10,7 @@ Commands are listed with the release that ships them. A command that is not pres
 |---|---|---|
 | `scripts/wcag_contrast.py FG BG` | WCAG contrast ratio of one pair (Python standard library; kept for v3 users, superseded by `contrast`) | 3.3 (available) |
 | `doctor` | Node, browser and device tools; project stack (`stack.kind`, styling system, versions, Expo config, React Native swap inference) | 4.0.0 (available) |
-| `init` | Create `.provenia/` (config, refs, proof ledger, record) from the detected stack | 4.0.0 (available) |
+| `init` | Create `.provenia/` (config, refs, proof ledger, record) from the detected stack. `--surfaces mark,graphic` names file work | 4.0.0 (available) |
 | `ref add` | Register a reference with its SHA-256, pixel size and rights note | 4.0.0 (available) |
 | `contrast` | Contrast of colour pairs; records MEASURED results for exact pairs | 4.0.0 (available) |
 | `measure-image` | Colour, area share and rhythm from a reference image, with uncertainty; a non-flat region is downgraded to INFERRED | 4.0.0 (available) |
@@ -22,6 +22,13 @@ Commands are listed with the release that ships them. A command that is not pres
 | `render --target rn-web` | Browser audit of a React Native web build. Native checks remain `NOT_TESTED`. | 4.1 (available) |
 | `extract-url` | Computed colours, fonts, sizes, line heights, spacing and radii from a URL or local file. Does not register a reference. | available |
 | `render --compare-ref <id>` | Clone guard against a reference PNG registered with `ref add` | available |
+| `mark-audit <svg>` | Structure, live text, clipping, visibility and contrast of a logo; one-colour, small-size and complexity leads; writes a contact sheet to look at. `--background <hex>` | 5.0 (available) |
+| `tokens check <file> [--css <file>]`, `tokens css <file> --write <file>` | Validates a Design Tokens 2025.10 file, finds CSS drift, writes CSS custom properties | 5.0 (available) |
+| `render --target graphic` | Exact artboard, safe zone, clipping, fonts, measured contrast. `--size WxH` or `--preset`, `--safe <px>` | 5.0 (available) |
+| `email-audit <html>` | Email structure, links, images, size; previews at two widths, dark and without images | 5.0 (available) |
+| `print-audit <pdf> --trim <WxH mm>` | Page boxes, fonts, image ppi, output intent. `--bleed`, `--min-ppi`. Needs Poppler | 5.0 (available) |
+| `media-audit <video>` | Format, frame, captions, black and still parts, loudness, loop seam, alpha. `--size`, `--aspect` or `--preset`; `--captions <file> --lang <code>` or `--no-speech`; `--loop`; `--alpha`. Needs FFmpeg | 5.0 (available) |
+| `critic prepare`, `critic judge` | Blind side-by-side packs with swapped order; records leads only | 5.0 (available) |
 | `render --target android` | Native evidence through `adb` with settings restored. Exercised on a physical API 37 phone and covered by synthetic adb tests. | 4.1 (available) |
 
 `extract-url <url|file>` reads computed styles in a browser at the same widths as `render`. Every measurement is `MEASURED` with `surface: web`. The stored target drops the URL query and hash. The run hashes the saved HTML snapshot. A URL with credentials is a usage error and is not fetched. No browser skips `extract-computed-styles` with reason `no-browser` and exits 3. `ref add` remains the only way to register a reference.
@@ -38,6 +45,6 @@ For Android, run `render --target android --root <project>` with the app already
 
 ## The gate line
 
-`gate` prints as its last line `PROVENIA GATE: <STATE> (pass <n>, fail <n>, skipped <n>, waived <n>)`, followed by ` surfaces: web=… android=… ios=…` when native surfaces are configured, and by ` motion=PASS|FAIL|NOT_TESTED` when `config.motion.required` is true (rule G21). Superseded runs (an older run of the same command, surface, target and `--scope`) are not counted and are listed in `gate.json` under `superseded`. Quote that line verbatim in the handoff.
+`gate` prints as its last line `PROVENIA GATE: <STATE> (pass <n>, fail <n>, skipped <n>, waived <n>)`, followed by ` surfaces: web=… android=… ios=…` when any surface other than `web` is configured, and by ` motion=PASS|FAIL|NOT_TESTED` when `config.motion.required` is true (rule G21). Superseded runs (an older run of the same command, surface, target and `--scope`) are not counted and are listed in `gate.json` under `superseded`. Quote that line verbatim in the handoff.
 
 `gate --hook claude` and `gate --hook cursor` read JSON on stdin and exit 0. They ask the agent to continue only when the state is not `VERIFIED_FOR_REVIEW`, and that request includes the gate line. They print nothing when `.provenia/` is missing, the tier is `spec-only`, or the project is already verified. They do not edit the user's settings. Snippets are in `assets/hooks/`.

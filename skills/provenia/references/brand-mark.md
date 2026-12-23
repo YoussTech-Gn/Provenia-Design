@@ -1,0 +1,61 @@
+# Marks: logos, symbols, wordmarks, app icons
+
+Read for any logo work. The delivered SVG belongs to surface `mark`; `mark-audit` produces its evidence.
+
+## Decide before drawing
+
+1. **Brief.** Exact name and spelling, script or scripts, audience, three real competitors, where the mark will be used most, and what must not change. Ask only for what blocks the work.
+2. **Name the default first.** Write down the mark most designers would draw for this category (a leaf for ecology, brackets for developer tools, a globe for travel). Leave it, for a reason taken from this product: its material, gesture, place, ritual or history. An unusual look without such a reason is a second default.
+3. **Study the category.** Record what the competitors share. Marks are studied for structure and never copied.
+4. **Write 8 to 10 one-sentence ideas** across at least two mark types (wordmark, letterform, symbol, combined, emblem). Keep three that differ in idea, not in colour. Each combines at most two devices.
+5. **Swap test.** Put a competitor's name beside the mark. If nothing feels wrong, the idea is not specific enough.
+6. **Glance test.** Someone who sees the mark for two seconds, without a caption, should name at least one thing the brand is or does. Being unusual never excuses being unclear: if the idea needs your sentence to be seen, redraw it or drop it. When the mark joins two things, both must be recognisable on their own, as drawn objects. A thing suggested only by gaps, cuts or cropping usually disappears.
+
+Colour and shape have no universal meanings. Treat a cultural reading as a hypothesis for people from that audience to confirm.
+
+## Draw
+
+- Start in one flat colour. Colour may add to a silhouette that works; it cannot repair one that does not.
+- Spend the second colour on the part that carries the meaning. Splitting one object into two colours makes people see two objects.
+- Use a clean `viewBox`, a few deliberate nodes, `fill-rule="evenodd"` for counters, and paths instead of live text.
+- Correct by eye after geometry: round and pointed forms overshoot the baseline slightly; horizontals are a little thinner than verticals; centring is optical, not by bounding box.
+- **Symbol and wordmark are one drawing.** Compare several typefaces beside the finished symbol, not alone, and choose by measured kinship: stem against the symbol's main stroke, the same kind of corner and stroke ending, similar width and curve tension. Then adjust letters where the two still disagree. Align the symbol to the baseline, x-height or cap height, and make neither look like a caption for the other. A correct font that shares nothing with the symbol is a fault, even when it is easy to read.
+- Letters: keep them legible as letters first. Check spacing of every pair in the wordmark. In French names keep accents, cedillas and ligatures, also in capitals (É, Ç, Œ), and give them room in the line.
+- Connected scripts such as Arabic keep their joins, dots and proportions. Applies only when the brand uses one.
+- An image model may help explore. Redraw the chosen idea as vectors; never deliver an auto-trace. Never trust lettering drawn by an image model.
+
+## Check with the tool
+
+`provenia mark-audit logo.svg` (add `--background "#111111"` for a reversed version). Look at the contact sheet it writes, revise, run it again. Drawing SVG without looking at it is guessing.
+
+| Result | Meaning |
+|---|---|
+| `mark-svg-valid`, `mark-viewbox`, `mark-live-text`, `mark-raster`, `mark-active-content`, `mark-visible`, `mark-clipping` | Blocking: the file breaks, changes or disappears somewhere |
+| `mark-contrast` | 3:1 on the stated background. A Provenia policy; WCAG exempts logos |
+| `mark-one-colour` | Lead: parts are separated only by colour, so draw the one-colour version on purpose |
+| `mark-small-size` | Lead: at 16 px at least half of the parts vanish or fuse |
+| `mark-effects`, `mark-colours`, `mark-complexity` | Leads: gradients, many colours, very many nodes |
+
+About four in ten published brand icons fail the 16 px lead, so it is not a fault in itself. It says the mark needs a simplified small version: fewer parts, wider gaps, heavier strokes.
+
+Then do the glance test on the one-colour symbol alone, at about 120 px. If a fresh helper that has not seen the brief is available, show it only that picture and ask what it sees and what such a company might do. Otherwise write down the first three nouns a stranger would say. If the subject of the brand is not among them, return to the drawing. This is an opinion, not evidence.
+
+The tool cannot see accidental readings, similarity to another brand or whether an idea is good. Read the mirrored and blurred rows of the sheet, compare it beside the competitors at equal size, and label the opinion as a reviewer assessment.
+
+## Show and choose
+
+Present the three one-colour directions with one line of reasoning each, their small sizes, one honest weakness each, and a recommendation. If the user asked to choose, wait. If they already authorised the full kit, continue with the recommendation and say so.
+
+## Kit
+
+Build only what the brief needs, usually: main lockup, stacked lockup, symbol, small version, and each in full colour, one colour and reversed. Put every delivered SVG in `config.deliverables`. State clear space in units of the mark, the minimum size, and what not to do. Record colours as tokens (`references/brand-system.md`).
+
+Mockups use the approved vector placed unchanged. A generated scene must not redraw it.
+
+## Say at handoff
+
+- No trademark clearance was made. The owner needs a search in their own registry and markets before launch.
+- Which fonts the wordmark came from and what their licences allow.
+- Which parts were machine-generated. Copyright in such work differs by country; that is a question for a lawyer there.
+
+The default-first step and the habit of testing marks on a size sheet were learned from antialgorithm (MIT) and logo-design-skill (MIT).

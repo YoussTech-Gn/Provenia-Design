@@ -185,6 +185,99 @@
       "usedFor": "rule-cited findings; code-checkable / judgment / not-applicable coverage classes; SARIF gating"
     },
     {
+      "id": "antialgorithm",
+      "name": "antialgorithm, mankidev",
+      "url": "https://github.com/mankidev/antialgorithm",
+      "readAt": "2026-12-23",
+      "license": "MIT",
+      "copyright": "mankidev",
+      "usedFor": "name the default answer before leaving it for a reason taken from the project"
+    },
+    {
+      "id": "logo-design-skill",
+      "name": "logo-design-skill, kaankiziltug",
+      "url": "https://github.com/kaankiziltug/logo-design-skill",
+      "readAt": "2026-12-23",
+      "license": "MIT (its logo library is excluded)",
+      "copyright": "kaankiziltug",
+      "usedFor": "many one-line ideas before drawing; contact sheet and small-size test for marks"
+    },
+    {
+      "id": "logo-designer-skill",
+      "name": "logo-designer-skill, neonwatty",
+      "url": "https://github.com/neonwatty/logo-designer-skill",
+      "readAt": "2026-12-23",
+      "license": "MIT",
+      "copyright": "neonwatty",
+      "usedFor": "several directions shown side by side before a final"
+    },
+    {
+      "id": "brand-identity-skill",
+      "name": "brand-identity-skill, fatihaydost",
+      "url": "https://github.com/fatihaydost/brand-identity-skill",
+      "readAt": "2026-12-23",
+      "license": "MIT",
+      "copyright": "fatihaydost",
+      "usedFor": "measured gate, warning and judgement kept apart; glyph coverage for the languages of the brief"
+    },
+    {
+      "id": "motion-skills",
+      "name": "motion-skills, iart-ai",
+      "url": "https://github.com/iart-ai/motion-skills",
+      "readAt": "2026-12-23",
+      "license": "MIT",
+      "copyright": "iart-ai",
+      "usedFor": "probe the exported file and read a contact sheet of frames"
+    },
+    {
+      "id": "ffmpeg-skill",
+      "name": "ffmpeg-skill, kajisho5",
+      "url": "https://github.com/kajisho5/ffmpeg-skill",
+      "readAt": "2026-12-23",
+      "license": "MIT",
+      "copyright": "kajisho5",
+      "usedFor": "black, frozen and loudness checks on finished video"
+    },
+    {
+      "id": "motionmaxxing",
+      "name": "motionmaxxing, Tejashmakwana",
+      "url": "https://github.com/Tejashmakwana/motionmaxxing",
+      "readAt": "2026-12-23",
+      "license": "Apache-2.0",
+      "copyright": "Tejashmakwana",
+      "usedFor": "one hero per frame, cuts first, soft landings, short end cards"
+    },
+    {
+      "id": "gauntlet-loop",
+      "name": "gauntlet-loop, Jay E / RoboNuggets",
+      "url": "https://github.com/robonuggets/gauntlet-loop",
+      "readAt": "2026-12-23",
+      "license": "CC BY 4.0",
+      "copyright": "Jay E, RoboNuggets",
+      "usedFor": "blind side-by-side critic with a fresh context (technique by Matt Shumer); changed: swapped order, tie rule, three-round limit, leads only"
+    },
+    {
+      "id": "dtcg",
+      "name": "Design Tokens Format and Color modules 2025.10",
+      "url": "https://w3c.github.io/cg-reports/",
+      "readAt": "2026-12-23",
+      "usedFor": "token file structure, colour and dimension values; a W3C Community Group report"
+    },
+    {
+      "id": "netflix-timed-text",
+      "name": "Netflix Timed Text Style Guides",
+      "url": "https://partnerhelp.netflixstudios.com/",
+      "readAt": "2026-12-23",
+      "usedFor": "English and French reading speed, line length and duration numbers"
+    },
+    {
+      "id": "simple-icons",
+      "name": "Simple Icons 16.41.0",
+      "url": "https://github.com/simple-icons/simple-icons",
+      "readAt": "2026-12-23",
+      "usedFor": "calibration of mark checks only; no icon is included in this repository"
+    },
+    {
       "id": "kinetia",
       "name": "Kinetia",
       "url": "https://github.com/YoussTech-Gn/Kinetia",

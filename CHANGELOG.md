@@ -11,12 +11,37 @@ Git history starts on 2026-12-01 with two commits: `dd9ddec` (usage guide) and `
 
 ## [Unreleased]
 
+## [5.0.0] - 2026-12-23
+
+Provenia now designs and checks files as well as interfaces: logos, graphics, email, print and video. The evidence classes, check statuses, gate states, UI rules and `## C2. Motion` are unchanged. In a first blind comparison with version 4.1 (`evals/06-brand-beyond-ui.md`: one person, one run per version) 5.0 won three of six briefs, below its pass rule of four. The guidance for logos, video and brand sheets was then rewritten and those three briefs were run again; the same person preferred 5.0 in all three. That person had already seen the 4.1 pieces, so the second round was not fully blind. This shows a direction, not a statistic.
+
+### Breaking
+
+- A surface name the gate has no rules for is now an error (G15). Before, it was ignored and a project could pass with nothing checked.
+- The envelope and config schemas accept the surfaces `mark`, `graphic`, `email`, `print` and `video`. A tool that validates the old list must widen it before reading such a file.
+
 ### Added
+
+- Six references: `brand-mark`, `brand-system`, `graphic`, `email-print`, `video` and `critic`.
+- `mark-audit`: live text, embedded pictures, scripts, clipping, visibility and contrast in an SVG mark, and a contact sheet. The static blocking checks gave no failure on 3,478 published brand icons (Simple Icons 16.41.0). In a sample of 290, about 40% lost at least half of their parts at 16 px, so that check is a lead.
+- `tokens check` and `tokens css` for Design Tokens 2025.10 files, with drift between the file and the CSS.
+- `render --target graphic`: exact size, safe zones, clipping, and contrast measured on painted pixels over photos and gradients.
+- `email-audit`, `print-audit` (needs Poppler) and `media-audit` (needs FFmpeg), including French and English caption rules.
+- `critic prepare` and `critic judge`: blind packs with swapped order. An answer that follows the position is a tie. Results are leads.
+- Found by trying to fool the gate before release: a listed file whose surface was missing from `config.surfaces` was never checked; a blank artboard, covered or clipped words, and words in CSS `content` passed; captions with damaged accents passed. All of these now stop a verified result. New leads: captions in the other language, long stretches without captions, video under 720 px.
+- Guidance from that comparison: a glance test and symbol-to-wordmark kinship for logos, motion that explains through one transforming shape, a search for a voice before a silent explainer, and a layout for the one-page brand sheet.
+- Gate rules G22 (each delivered file has its own evidence), G23 (email and print need an outside check recorded by the user) and G24 (brand tokens have a current check).
+- `init --surfaces` for file work. New projects also ignore `.provenia/critic/` in git, because a comparison pack holds the reference picture.
 
 - `extract-url` reads computed colours, font families, sizes, line heights, spacing and radii from a URL or local file. Measurements are `MEASURED` on surface `web`. The saved HTML snapshot is the hashed input. The command does not register a reference, and it does not follow credentials in a URL. No browser skips the check with `no-browser`.
 - `render --compare-ref <id>` compares the viewport at the reference width with the PNG from `ref add`. `render-reference-clone` is a non-blocking lead (`FAIL`) when similarity exceeds 0.61; the threshold comes from three synthetic pairs, and real light pages also score above it. That threshold sits between the synthetic unrelated score 0.4136253419952606 and the recoloured score 0.8053098590642039 (`node tests/fixtures/clone/make-pairs.mjs`).
 - `gate --hook claude` and `gate --hook cursor` are optional stop-hook adapters. They stay off unless you copy `assets/hooks/claude-settings.json` or `assets/hooks/cursor-hooks.json` yourself. They do not write user settings.
 - Eval scenarios E7 (`evals/04-arabic-wallet-expo.md`) and E8 (`evals/05-rnweb-honesty.md`) are pass criteria only. They were not run.
+
+### Fixed
+
+- `render` recorded a page in a subfolder relative to that folder, so the gate always called the run stale (also in 4.1). Paths now start at the project root.
+- `render-font-fallback` accepted only the exact family name, so an installed font that names each weight as a family ("Inter ExtraBold") was reported as missing. "Inter Display" is still a different font.
 
 ### Removed
 

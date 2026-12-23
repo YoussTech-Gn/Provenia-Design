@@ -23,6 +23,8 @@ jobs:
           else
             echo "No Chrome/Chromium on this runner: real-browser render tests will be SKIPPED (no-browser)."
           fi
+      - name: Poppler and FFmpeg for the PDF and video tests
+        run: sudo apt-get update && sudo apt-get install -y --no-install-recommends poppler-utils ffmpeg
       - run: node tools/check_repo.mjs
       - run: node tools/build_portable.mjs --check
       - run: node --test "tests/**/*.test.mjs"

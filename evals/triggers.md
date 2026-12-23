@@ -1,6 +1,6 @@
 # Trigger checks
 
-Judge only from the skill's frontmatter `description`. Reading the description should make the agent load Provenia for the first list and not load it for the second. These are 10 and 12; extend them as real prompts show gaps.
+Judge only from the skill's frontmatter `description`. Reading the description should make the agent load Provenia for the first list and not load it for the second. These are 16 and 15; extend them as real prompts show gaps.
 
 ## Should load
 
@@ -14,6 +14,12 @@ Judge only from the skill's frontmatter `description`. Reading the description s
 8. "Design an original identity for a focus timer app."
 9. "Review whether this UI feels generic and propose a signature."
 10. "Prototype a tablet layout from these wireframes and style references."
+11. "Design a logo and a small brand kit for my delivery service."
+12. "Make a French Instagram post announcing our opening."
+13. "Create a 20-second vertical launch video with French captions."
+14. "Turn our brand colours into a design token file."
+15. "Design an A3 poster the printer can use."
+16. "Our newsletter template looks bad in Outlook, redesign it."
 
 ## Should not load
 
@@ -29,5 +35,8 @@ Judge only from the skill's frontmatter `description`. Reading the description s
 10. "Explain what a CSS grid is."
 11. "The drawer jumps when I close it quickly." (motion interruption: Kinetia)
 12. "Tune the spring on the bottom sheet in our Expo app." (gesture physics: Kinetia)
+13. "Cut the first five seconds off this video."
+14. "Write three subject lines for this email."
+15. "Convert this SVG to PNG."
 
 Note: a small visual tweak such as "make this button's contrast better" is a Lite-tier case, so it should load. Record any prompt where you are unsure and decide it with the maintainer.

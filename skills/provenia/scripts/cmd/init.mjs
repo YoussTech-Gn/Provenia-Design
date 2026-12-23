@@ -1,19 +1,27 @@
 import { existsSync, mkdirSync, writeFileSync } from "node:fs";
 import { join, resolve } from "node:path";
 import { parseArgs, parseList, UsageError } from "../lib/args.mjs";
-import { SKILL_DIR, createEnvelope, writeEnvelope } from "../lib/envelope.mjs";
+import { SKILL_DIR, SURFACES, createEnvelope, writeEnvelope } from "../lib/envelope.mjs";
 import { stableStringify } from "../lib/hash.mjs";
 import { validate, loadSchema } from "../lib/schema.mjs";
 import { detectStack } from "../lib/stack.mjs";
 import { files, text, json } from "../lib/project-files.mjs";
 
-export function initialConfig(root, { tier = "lite", locales = ["en"] } = {}) {
+export function initialConfig(root, { tier = "lite", locales = ["en"], surfaces = null } = {}) {
   const config = json(join(SKILL_DIR, "assets/templates/config.json")), stack = detectStack(root), paths = files(root);
   config.tier = tier; config.locales = locales;
   config.rtl = locales.some((locale) => ["ar", "fa", "he", "ur", "ps", "ckb", "dv", "yi"].includes(locale.split("-")[0]));
   const native = Boolean(stack.rn), platforms = (stack.expo?.platforms ?? ["android", "ios"]).filter((p) => ["android", "ios"].includes(p));
   config.surfaces = native ? [...platforms, ...(stack.kind === "mixed" ? ["web"] : []), ...(stack.expo?.platforms.includes("web") || stack.packages.some((p) => p.name === "react-native-web" && p.source !== "absent") ? ["rn-web"] : [])] : ["web"];
   if (stack.kind === "native-other") config.surfaces = [...(paths.some((p) => /\.(?:kt)$|(?:^|\/)build\.gradle(?:\.kts)?$|(?:^|\/)pubspec\.yaml$/.test(p)) ? ["android"] : []), ...(paths.some((p) => /\.swift$|(?:^|\/)pubspec\.yaml$/.test(p)) ? ["ios"] : [])];
+  if (surfaces) {
+    const unknown = surfaces.filter((s) => s === "none" || !SURFACES.includes(s));
+    if (unknown.length || !surfaces.length) throw new UsageError(`--surfaces does not know ${unknown.join(", ") || "an empty list"}; use ${SURFACES.filter((s) => s !== "none").join(", ")}`);
+    // The flag adds file deliverables or narrows an empty project. It cannot drop a platform the stack has.
+    const dropped = native ? platforms.filter((p) => !surfaces.includes(p)) : [];
+    if (dropped.length) throw new UsageError(`${dropped.join(", ")} is part of this project; only a user decision in mobile.scopeDecisions can remove it`);
+    config.surfaces = [...new Set(surfaces)];
+  }
   config.existingMasters = ["DESIGN.md", "PRODUCT.md", ".interface-design/system.md"].filter((p) => existsSync(join(root, p)));
   config.tokens.files = stack.styling.tokenFiles.length ? stack.styling.tokenFiles : config.tokens.files;
   if (native) {
@@ -29,13 +37,13 @@ export function initialConfig(root, { tier = "lite", locales = ["en"] } = {}) {
   return config;
 }
 export async function main(argv) {
-  const { flags, positionals } = parseArgs(argv, { root: { type: "string" }, tier: { type: "string", default: "lite" }, locales: { type: "string", default: "en" }, "force-config": { type: "boolean" } });
+  const { flags, positionals } = parseArgs(argv, { root: { type: "string" }, tier: { type: "string", default: "lite" }, locales: { type: "string", default: "en" }, surfaces: { type: "string" }, "force-config": { type: "boolean" } });
   if (positionals.length) throw new UsageError("init accepts flags only");
   const root = resolve(flags.root ?? process.cwd()), dir = join(root, ".provenia");
-  const config = initialConfig(root, { tier: flags.tier, locales: parseList(flags.locales) });
+  const config = initialConfig(root, { tier: flags.tier, locales: parseList(flags.locales), surfaces: flags.surfaces === undefined ? null : parseList(flags.surfaces) });
   const proof = { schema_version: "1.0", tier: config.tier, sources: [], entries: [], rtlComponents: [], waivers: [], blockers: [] };
   const content = { "config.json": stableStringify(config) + "\n", "refs.json": stableStringify({ schema_version: "1.0", refs: [] }) + "\n", "proof.json": stableStringify(proof) + "\n",
-    "record.md": "# Design record\n\n## Intake\n\n## Observations\n\n## Rule sheet\n\n## Design language\n", ".gitignore": "runs/\n" };
+    "record.md": "# Design record\n\n## Intake\n\n## Observations\n\n## Rule sheet\n\n## Design language\n", ".gitignore": "runs/\ncritic/\n" };
   // The release task's never-overwrite rule takes precedence over the older
   // specification's --force-config exception. Refuse before writing any file.
   const existing = Object.keys(content).filter((name) => existsSync(join(dir, name)));

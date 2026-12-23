@@ -1,14 +1,16 @@
 #!/usr/bin/env node
 // Builds portable/PROVENIA.md: SKILL.md followed by every reference in a fixed order, for chat tools
 // that accept one file. Usage: node tools/build_portable.mjs [--check]
-import { readFileSync, writeFileSync, existsSync, mkdirSync } from "node:fs";
+import { readFileSync, writeFileSync, existsSync, mkdirSync, readdirSync } from "node:fs";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
+import { readVersion } from "../skills/provenia/scripts/lib/envelope.mjs";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const skill = join(root, "skills/provenia");
 const out = join(root, "portable/PROVENIA.md");
-export const ORDER = ["foundation", "pipeline", "visual-craft", "motion", "ux-production", "web", "mobile-rn-expo",
+export const ORDER = ["foundation", "pipeline", "visual-craft", "motion", "ux-production", "brand-mark", "brand-system",
+  "graphic", "email-print", "video", "critic", "web", "mobile-rn-expo",
   "mobile-native", "arabic-rtl", "verification", "delivery", "scripts", "integrations", "rule-catalog", "sources"];
 const MAX_WORDS = 26000;
 
@@ -16,10 +18,18 @@ export const countWords = (md) =>
   md.replace(/^---\n[\s\S]*?\n---\n/, "").replace(/```[\s\S]*?```/g, "").split(/\s+/).filter(Boolean).length;
 
 export function version() {
-  return readFileSync(join(skill, "SKILL.md"), "utf8").match(/^\s+version:\s*"([^"]+)"/m)[1];
+  return readVersion(readFileSync(join(skill, "SKILL.md"), "utf8"));
+}
+
+// A reference that is not in ORDER would silently be missing from the portable file.
+export function assertOrder(names, order = ORDER) {
+  const unlisted = names.filter((n) => !order.includes(n)), absent = order.filter((n) => !names.includes(n));
+  if (unlisted.length) throw new Error(`build_portable ORDER lacks ${unlisted.join(", ")}`);
+  if (absent.length) throw new Error(`build_portable ORDER names missing references: ${absent.join(", ")}`);
 }
 
 export function render() {
+  assertOrder(readdirSync(join(skill, "references")).filter((f) => f.endsWith(".md")).map((f) => f.slice(0, -3)));
   const anchor = (name) => `#file-references-${name}`;
   const fix = (md) => md
     .replace(/\]\((?:\.\.\/)?(?:references\/)?([a-z0-9-]+)\.md(#[^)]*)?\)/g, (_, n) => `](${anchor(n)})`);

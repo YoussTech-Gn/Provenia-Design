@@ -6,7 +6,14 @@ import { fileURLToPath } from "node:url";
 import { runId as makeRunId, sha256File, stableStringify } from "./hash.mjs";
 
 const skillDir = resolve(dirname(fileURLToPath(import.meta.url)), "../..");
-export const VERSION = readFileSync(join(skillDir, "SKILL.md"), "utf8").match(/^\s+version:\s*"([^"]+)"/m)[1];
+// metadata.version may be quoted or not; a missing one is a readable error, not a TypeError.
+export function readVersion(text) {
+  const frontmatter = /^---\r?\n([\s\S]*?)\r?\n---/.exec(text)?.[1] ?? "";
+  const found = /^[ \t]+version:[ \t]*(?:"([^"\r\n]+)"|'([^'\r\n]+)'|([^\s"'#]+))/m.exec(frontmatter);
+  if (!found) throw new Error("SKILL.md frontmatter has no metadata.version");
+  return found[1] ?? found[2] ?? found[3];
+}
+export const VERSION = readVersion(readFileSync(join(skillDir, "SKILL.md"), "utf8"));
 export const SKILL_DIR = skillDir;
 
 // Exact vocabularies. Never add a value without updating SKILL.md §1 and the schemas.
@@ -14,8 +21,10 @@ export const EVIDENCE = Object.freeze(["MEASURED", "INFERRED", "DERIVED", "DESIG
 export const STATUS = Object.freeze(["PASS", "FAIL", "SKIPPED", "NOT_APPLICABLE"]);
 export const DELIVERY = Object.freeze(["VERIFIED_FOR_REVIEW", "UNVERIFIED_DRAFT", "BLOCKED"]);
 export const RTL_STATUS = Object.freeze(["VERIFIED", "PARTIAL", "NOT_TESTED"]);
-export const SURFACES = Object.freeze(["web", "rn-web", "android", "ios", "none"]);
+export const SURFACES = Object.freeze(["web", "rn-web", "android", "ios", "mark", "graphic", "email", "print", "video", "none"]);
 export const NATIVE_SURFACES = Object.freeze(["android", "ios"]);
+// Surfaces whose deliverable is a file (a mark, an artboard, an email, a PDF, a video) rather than a running UI.
+export const ARTIFACT_SURFACES = Object.freeze(["mark", "graphic", "email", "print", "video"]);
 export const CERTAINTY = Object.freeze(["certain", "lead"]);
 export const SCHEMA_VERSION = "1.0";
 

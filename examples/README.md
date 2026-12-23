@@ -9,5 +9,6 @@ Load [`skills/provenia/SKILL.md`](../skills/provenia/SKILL.md) first, using the 
 | [Redesign a landing page](redesign-landing-page.md) | You have reference screenshots and a page that should stop looking like a generic template. |
 | [Mobile screens, Arabic and RTL](mobile-screens-arabic-rtl.md) | You need a small set of phone screens with Arabic copy and right-to-left layout. |
 | [Audit an existing UI](audit-existing-ui.md) | You want an honest review of a screen that already exists, before any redesign. |
+| [Logo and short video](brand-logo-and-video.md) | You need a brand mark first, then a vertical video in French and English. |
 
 The audit prompt asks for findings only. The skill treats a critique as a critique: implementation waits until you ask for it.

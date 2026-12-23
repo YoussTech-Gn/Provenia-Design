@@ -11,4 +11,5 @@ How to run a scenario: give the agent the complete SKILL.md, then the scenario's
 | [03-text-only-spec.md](03-text-only-spec.md) | Spec-only tier, UNVERIFIED_DRAFT, no invented measurements |
 | [04-arabic-wallet-expo.md](04-arabic-wallet-expo.md) | E7. Arabic wallet on Expo, React Native and NativeWind; device render and honest RTL |
 | [05-rnweb-honesty.md](05-rnweb-honesty.md) | E8. Expo Web only; the gate stays UNVERIFIED_DRAFT and native is not tested |
+| [06-brand-beyond-ui.md](06-brand-beyond-ui.md) | E9. Six brand briefs, 4.1 against 5.0, chosen blind by a person |
 | [triggers.md](triggers.md) | When to load or not load the skill from the description |
