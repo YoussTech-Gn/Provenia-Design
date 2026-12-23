@@ -92,7 +92,7 @@ Unverified: whether Kinetia and Lumeni accept envelopes with the new surface nam
 
 | ID | Decision | Why |
 |---|---|---|
-| V53-1 | Logo ideas are chosen from sketches, not from sentences | The same agent wrote and picked the sentences; a drawing shows whether the idea is visible |
+| V53-1 | The new logo guidance (match by shape, nine sketches, choose twice) is withdrawn; `brand-mark.md` is the 5.2 text | It failed `evals/09` twice: over eight logos 5.3 was chosen three times, 5.2 four times, one tie |
 | V53-2 | `mark-sheet` writes no envelope and the gate ignores it | A sketch is not evidence about a deliverable |
 | V53-3 | No library of creativity methods, no random seeds, no scores | Published tests: elaborate method prompts did not raise novelty, far analogies did not help models on average, and a model's creativity score hardly follows people's |
 | V53-4 | Not adopted from the outside brief: cuts per minute, retention targets, fixed scale ratios, grain on every video, tool prices | Unnamed data, or recipes that make brands look alike, or facts that age in weeks |

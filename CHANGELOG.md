@@ -11,16 +11,12 @@ Git history starts on 2026-12-01 with two commits: `dd9ddec` (usage guide) and `
 
 ## [5.3.0] - 2026-12-23
 
-Logos: the idea is found by matching the shapes of real objects, and chosen from drawings instead of sentences.
+A page for looking at logo sketches side by side, and a firmer brand signature. The guidance for logos stays as in 5.2.0: a rewrite failed two blind comparisons and was removed (`evals/09`).
 
 ### Added
 
 - `mark-sheet`: 2 to 16 logo sketches on one numbered page, without colour and in shuffled order. It writes no evidence and does not touch the gate.
 - A brand signature includes at least one shape, frame or fixed composition, not colour alone.
-
-### Changed
-
-- `references/brand-mark.md`: steps 4 to 8 replaced. List objects, match a whole object to a part of another, draw at least nine sketches, choose twice without scores. The glance test now covers all three finalists.
 
 ## [5.2.0] - 2026-12-23
 

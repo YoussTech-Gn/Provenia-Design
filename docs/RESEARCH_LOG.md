@@ -206,7 +206,7 @@ Repositories were read as web pages, partly through summaries; none was run and 
 
 | Source | License (as found) | Finding and use |
 |---|---|---|
-| carrapido/rob-janoff-design | MIT | Research, silhouette, "wink", three one-ink concepts. The small discovery is restated in `brand-mark.md` |
+| carrapido/rob-janoff-design | MIT | Research, silhouette, "wink", three one-ink concepts. Used in a draft that lost the comparison; nothing kept |
 | kaankiziltug/logo-design-skill | MIT, logo library excluded | Read again: scores one-line ideas, then builds three. The choice is made on words, as ours was |
 | mankidev/antialgorithm | MIT | Read again: remembers recent moves so that they are not reused. Not adopted |
 | DimPa1966/creative-director-skill | MIT | Over 20 creativity methods with weighted scores; excludes logos and shows no results. Not adopted |

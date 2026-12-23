@@ -278,15 +278,6 @@
       "usedFor": "true peak limit and broadcast loudness target (version 5.0, November 2023)"
     },
     {
-      "id": "rob-janoff-design",
-      "name": "rob-janoff-design, carrapido",
-      "url": "https://github.com/carrapido/rob-janoff-design",
-      "readAt": "2026-12-23",
-      "license": "MIT",
-      "copyright": "carrapido",
-      "usedFor": "a mark gives the viewer something small to discover; look again after every edit"
-    },
-    {
       "id": "simple-icons",
       "name": "Simple Icons 16.41.0",
       "url": "https://github.com/simple-icons/simple-icons",

@@ -1,6 +1,6 @@
 # E12
 
-**Status:** round 1 run on 2026-12-23, criterion 1 `FAIL`; round 2 `NOT_RUN`.
+**Status:** both rounds run on 2026-12-23. Criterion 1 `FAIL` twice; the logo guidance was removed.
 
 **Question:** does version 5.3 lead to more creative logos than version 5.2 that stay as clear, and to brands that are recognised without their logo?
 
@@ -61,3 +61,16 @@ So the sketching worked and the choosing did not. The revision keeps ordinary ob
 ```
 
 Same method and criterion 1, revised 5.3 against 5.2. If it fails, the logo guidance returns to the 5.2 text.
+
+## Round 2, 2026-12-23
+
+| Brief | Chosen | More creative |
+|---|---|---|
+| 3a Pain de Minuit | 5.2 | 5.2 |
+| 3b Petit Phare | 5.3 | 5.3 |
+| 3c Nilo | 5.2 | 5.3 |
+| 3d Orsa | no difference | no difference |
+
+- Criterion 1 fails again: chosen for one of four, more creative for two of four. `brand-mark.md` returns to the 5.2 text.
+- Over both rounds and eight logos: chosen 5.3 three, 5.2 four, one tie; more creative 5.3 three, 5.2 four, one tie. These numbers show no advantage for either text.
+- For Orsa both versions drew the same idea, a bear in profile that is an armchair.
