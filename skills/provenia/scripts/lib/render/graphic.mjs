@@ -16,7 +16,7 @@ import { layoutProbe } from "./probes.mjs";
 import { serveLocal } from "./server.mjs";
 import { openStill } from "./still.mjs";
 
-export const GRAPHIC_CHECKS = Object.freeze(["graphic-size", "graphic-bounds", "graphic-safe-zone", "graphic-min-text", "render-clipped-text", "render-contrast-text", "render-font-fallback", "render-font-load-failed", "render-broken-images"]);
+export const GRAPHIC_CHECKS = Object.freeze(["graphic-size", "graphic-visible", "graphic-bounds", "graphic-safe-zone", "graphic-min-text", "render-clipped-text", "render-contrast-text", "render-font-fallback", "render-font-load-failed", "render-broken-images"]);
 const KEPT = new Set(["render-font-load-failed", "render-broken-images", "render-arabic-typography"]);
 const PHONE = 375; // A feed image is usually seen at about this many CSS px wide.
 const MIN_SEEN = 9;
@@ -45,7 +45,12 @@ export function artboardProbe() {
     }
     return null;
   };
-  const texts = [];
+  const texts = [], generated = [];
+  // Words written in CSS `content` have no text node, so their box and contrast cannot be read.
+  for (const el of [board, ...board.querySelectorAll("*")]) for (const pseudo of ["::before", "::after"]) {
+    const s = getComputedStyle(el, pseudo), words = [...s.content.matchAll(/"((?:[^"\\]|\\.)*)"/g)].map((m) => m[1]).join(" ");
+    if (/[\p{L}\p{N}]{2,}/u.test(words) && s.display !== "none" && s.visibility === "visible" && !el.closest("[data-decorative],[aria-hidden=true]")) generated.push({ selector: path(el) + pseudo, text: words.slice(0, 60) });
+  }
   const walker = document.createTreeWalker(board, NodeFilter.SHOW_TEXT);
   for (let node = walker.nextNode(); node; node = walker.nextNode()) {
     const el = node.parentElement;
@@ -68,7 +73,7 @@ export function artboardProbe() {
   const doc = document.scrollingElement ?? document.documentElement;
   // Hidden overflow on the page itself is a bleed that nobody sees, although scrollWidth still counts it.
   const hides = (axis) => [document.documentElement, document.body].some((el) => el && /hidden|clip/.test(getComputedStyle(el)[axis]));
-  return { box: { x: r.x, y: r.y, width: r.width, height: r.height }, scroll: { width: hides("overflowX") ? innerWidth : doc.scrollWidth, height: hides("overflowY") ? innerHeight : doc.scrollHeight }, texts, key };
+  return { box: { x: r.x, y: r.y, width: r.width, height: r.height }, scroll: { width: hides("overflowX") ? innerWidth : doc.scrollWidth, height: hides("overflowY") ? innerHeight : doc.scrollHeight }, texts, key, generated, canvases: board.querySelectorAll("canvas").length };
 }
 
 const rgba = (text) => { const m = /^rgba?\(([^)]+)\)$/.exec(text); if (!m) return null; const n = m[1].split(/[\s,/]+/).filter(Boolean).map(Number); return n.length >= 3 && n.every(Number.isFinite) ? [n[0] / 255, n[1] / 255, n[2] / 255, n[3] ?? 1] : null; };
@@ -86,6 +91,19 @@ export function contrastOverPixels(paint, opacity, rects, img, scale = 1) {
   ratios.sort((a, b) => a - b);
   return ratios.length ? { worst: ratios[Math.floor(ratios.length * 0.05)], median: ratios[ratios.length >> 1] } : null;
 }
+
+// How many pixels inside these boxes differ between two pictures of the same size.
+export function changedPixels(a, b, rects) {
+  let changed = 0;
+  for (const r of rects) for (let y = Math.max(0, Math.floor(r.y)); y < Math.min(a.height, Math.ceil(r.y + r.height)); y++) {
+    for (let x = Math.max(0, Math.floor(r.x)); x < Math.min(a.width, Math.ceil(r.x + r.width)); x++) {
+      const i = (y * a.width + x) * 4;
+      if ([0, 1, 2].some((k) => Math.abs(a.data[i + k] - b.data[i + k]) > 4)) changed++;
+    }
+  }
+  return changed;
+}
+const isBlank = ({ data }) => { for (let i = 4; i < data.length; i += 4) if ([0, 1, 2].some((k) => Math.abs(data[i + k] - data[k]) > 4)) return false; return true; };
 
 const outside = (rects, [left, top, right, bottom]) => rects.some((b) => b.x < left - 1 || b.y < top - 1 || b.x + b.width > right + 1 || b.y + b.height > bottom + 1);
 const round = (n) => Math.round(n * 100) / 100;
@@ -119,7 +137,7 @@ export async function renderGraphic(argv, flags, positionals, fontChecks) {
     await still.open(server.url);
     await evaluate(still.session, () => { const s = document.createElementNS("http://www.w3.org/1999/xhtml", "style"); s.textContent = "*,*::before,*::after{animation:none!important;transition:none!important}"; document.documentElement.append(s); });
     await still.settle();
-    const { box, scroll, texts, key } = await evaluate(still.session, artboardProbe);
+    const { box, scroll, texts, key, generated, canvases } = await evaluate(still.session, artboardProbe);
     const context = { width, height };
 
     const exact = [box.x, box.y, box.width - width, box.height - height].every((d) => Math.abs(d) <= 0.5), spill = scroll.width > width || scroll.height > height;
@@ -154,7 +172,16 @@ export async function renderGraphic(argv, flags, positionals, fontChecks) {
     await still.settle();
     const behind = decodePng(await still.shot({ width, height }));
     const read = texts.filter((t) => !t.decorative);
-    if (!read.length) addCheck(env, { id: "render-contrast-text", status: "NOT_APPLICABLE", reason: "no-visible-text", evidence: context });
+    const full = decodePng(picture), blank = isBlank(full);
+    // Removing the text changed nothing, so nobody could see it: covered, clipped away or painted out.
+    const hidden = read.filter((t) => !t.complex && !outside(t.rects, [0, 0, width, height]) && changedPixels(full, behind, t.rects) === 0);
+    addCheck(env, { id: "graphic-visible", status: blank || hidden.length ? "FAIL" : "PASS", blocking: true, evidence: { ...context, blank, offenders: brief(hidden) },
+      ...(blank ? { message: "the artboard is one flat colour; nothing was drawn" } : hidden.length ? { message: `in the file but not in the picture: ${hidden.map((o) => JSON.stringify(o.text)).slice(0, 3).join(", ")}` } : {}) });
+    for (const g of generated) addCheck(env, { id: "render-contrast-text", status: "SKIPPED", reason: "text-in-css-content", evidence: g, message: `${JSON.stringify(g.text)} is written in CSS content and cannot be measured; put the words in the markup` });
+    const texture = texts.filter((t) => t.decorative);
+    if (texture.length) env.limits.push(`Marked as decoration and not checked as text: ${texture.slice(0, 5).map((t) => JSON.stringify(t.text)).join(", ")}${texture.length > 5 ? ` and ${texture.length - 5} more` : ""}.`);
+    if (canvases) env.limits.push("Lettering drawn on a canvas is not read; look at the picture.");
+    if (!read.length && !generated.length) addCheck(env, { id: "render-contrast-text", status: "NOT_APPLICABLE", reason: "no-visible-text", evidence: context });
     for (const t of read) {
       const paint = rgba(t.paint), large = t.fontSize >= 24 || (t.fontSize >= 18.66 && t.bold), threshold = large ? 3 : 4.5;
       const result = paint && !t.complex ? contrastOverPixels(paint, t.opacity, t.rects, behind) : null;

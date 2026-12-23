@@ -100,3 +100,11 @@ test("real browser: a fine gap fails the 16 px lead, a bold one does not", { ski
   assert.equal(fine.status, "FAIL"); assert.equal(fine.certainty, "lead"); assert.ok(fine.evidence.merged.length >= 2);
   assert.equal(bold.status, "PASS");
 });
+
+test("CSS escapes do not hide an outside file", () => {
+  assert.equal(status(svg("<style>.a{fill:u\\72l(https://example.com/a.svg#p)}</style><path class='a' d='M0 0h9'/>"), "mark-active-content"), "FAIL");
+});
+
+test("real browser: a speck is not a visible mark", { skip: !browser && "no-browser", timeout: 120000 }, (t) => {
+  assert.match(audit(t, svg("<circle cx='128' cy='128' r='1'/>")).get("mark-visible").message, /pixels are drawn/);
+});

@@ -28,6 +28,7 @@ Provenia now designs and checks files as well as interfaces: logos, graphics, em
 - `render --target graphic`: exact size, safe zones, clipping, and contrast measured on painted pixels over photos and gradients.
 - `email-audit`, `print-audit` (needs Poppler) and `media-audit` (needs FFmpeg), including French and English caption rules.
 - `critic prepare` and `critic judge`: blind packs with swapped order. An answer that follows the position is a tie. Results are leads.
+- Found by trying to fool the gate before release: a listed file whose surface was missing from `config.surfaces` was never checked; a blank artboard, covered or clipped words, and words in CSS `content` passed; captions with damaged accents passed. All of these now stop a verified result. New leads: captions in the other language, long stretches without captions, video under 720 px.
 - Gate rules G22 (each delivered file has its own evidence), G23 (email and print need an outside check recorded by the user) and G24 (brand tokens have a current check).
 - `init --surfaces` for file work. New projects also ignore `.provenia/critic/` in git, because a comparison pack holds the reference picture.
 
@@ -38,6 +39,7 @@ Provenia now designs and checks files as well as interfaces: logos, graphics, em
 
 ### Fixed
 
+- `render` recorded a page in a subfolder relative to that folder, so the gate always called the run stale (also in 4.1). Paths now start at the project root.
 - `render-font-fallback` accepted only the exact family name, so an installed font that names each weight as a family ("Inter ExtraBold") was reported as missing. "Inter Display" is still a different font.
 
 ### Removed

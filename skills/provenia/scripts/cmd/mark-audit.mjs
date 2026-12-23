@@ -17,6 +17,7 @@ import { openStill, dataUri, escapeHtml } from "../lib/render/still.mjs";
 export const RENDER_CHECKS = Object.freeze(["mark-visible", "mark-clipping", "mark-contrast", "mark-one-colour", "mark-small-size"]);
 export const SIZES = Object.freeze([64, 32, 16]);
 const BASE = 256;
+const MIN_INK = 16; // Fewer pixels than this in a 256 px render is a speck, not a mark.
 
 // Size the box so its longer side is `n`; wide wordmarks keep their proportions.
 const box = ([, , w, h], n) => (w >= h ? { width: n, height: Math.max(1, Math.round(n * h / w)) } : { width: Math.max(1, Math.round(n * w / h)), height: n });
@@ -77,9 +78,9 @@ export async function main(argv) {
     const large = await render(uri, box(viewBox, BASE)), map = inkMap(large, background);
     const contrast = inkContrast(large, background), strongest = contrast.max;
     // 1.25:1 is only "is anything there": the blank and white-on-white cases sit at 1.
-    const visible = contrast.pixels > 0 && strongest >= 1.25;
+    const visible = contrast.pixels >= MIN_INK && strongest >= 1.25;
     addCheck(env, { id: "mark-visible", status: visible ? "PASS" : "FAIL", blocking: true, evidence: { background: hex, inkPixels: contrast.pixels, strongestContrast: round(strongest) },
-      ...(visible ? {} : { message: `nothing can be seen on ${hex}; pass --background for a reversed version` }) });
+      ...(visible ? {} : { message: contrast.pixels > 0 && contrast.pixels < MIN_INK ? `only ${contrast.pixels} pixels are drawn at ${BASE} px; check the viewBox` : `nothing can be seen on ${hex}; pass --background for a reversed version` }) });
     if (!visible) skipAll(env, RENDER_CHECKS.slice(1), "mark-not-visible");
     else {
       const share = 0.1, wide = box([0, 0, viewBox[2] + 2 * share * Math.max(viewBox[2], viewBox[3]), viewBox[3] + 2 * share * Math.max(viewBox[2], viewBox[3])], Math.round(BASE * (1 + 2 * share)));

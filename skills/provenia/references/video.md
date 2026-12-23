@@ -51,7 +51,7 @@ provenia media-audit reel.mp4 --preset vertical --captions reel.fr.srt --lang fr
 provenia media-audit idle.webm --aspect 1:1 --alpha --loop
 ```
 
-Blocking: damaged file, wrong frame, a format that phones cannot play, a mostly black export, speech without captions, broken caption timing, a visible loop seam. Leads: black opening, long holds, uneven frame rate, loudness far from −14 LUFS, a drifting character, caption spacing. Reading comfort is reported without blocking. `--no-speech` is a statement by you, and the report says so. Without FFmpeg every check is `SKIPPED`.
+Blocking: damaged file, wrong frame, a format that phones cannot play, a mostly black export, speech without captions, broken caption timing, captions with damaged accents, a visible loop seam. Leads: black opening, long holds, uneven frame rate, loudness far from −14 LUFS, a drifting character, caption spacing, a long stretch without captions, captions that look like the other language, a short side under 720 px. Reading comfort is reported without blocking. `--no-speech` is a statement by you, and the report says so. Without FFmpeg every check is `SKIPPED`.
 
 Then watch it once without sound, once without picture, and once on a phone. The tool judges none of that.
 

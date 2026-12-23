@@ -72,6 +72,7 @@ export async function main(argv) {
   if (readFileSync(file).subarray(0, 1024).indexOf("%PDF-") < 0) throw new UsageError(`${positionals[0]} is not a PDF`);
   const env = createEnvelope({ tool: "print-audit", target: path, surface: "print", argv, inputs: [input], scope: `${trim.join("x")}mm`,
     limits: ["Not a PDF/X conformance test and not a printer's preflight.", "Overprint, ink coverage, rich-black text and spot colours are not inspected."] });
+  if (minPpi < 300 || bleed < 3) env.limits.push(`Checked against ${minPpi} ppi and ${bleed} mm bleed, below the usual 300 ppi and 3 mm; confirm these limits with the printer.`);
   const out = writeEnvelope(env, { out: flags.out, root, file: "print.json" });
   const tool = (name, args) => { const r = spawnSync(name, args, { encoding: "utf8", windowsHide: true, maxBuffer: 64 * 1024 * 1024 }); return r.error?.code === "ENOENT" ? null : r; };
   const first = tool("pdfinfo", [file]);

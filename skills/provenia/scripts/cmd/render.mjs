@@ -1,4 +1,4 @@
-import { existsSync, readFileSync, mkdirSync, writeFileSync, statSync } from "node:fs";
+import { existsSync, readFileSync, mkdirSync, writeFileSync, realpathSync, statSync } from "node:fs";
 import { resolve, dirname, join } from "node:path";
 import { setTimeout as delay } from "node:timers/promises";
 import { parseArgs, UsageError } from "../lib/args.mjs";
@@ -11,6 +11,7 @@ import { decodePng } from "../lib/png.mjs";
 import { validate, loadSchema } from "../lib/schema.mjs";
 import { resolveBackend, launchBrowser } from "../lib/browser.mjs";
 import { evaluate } from "../lib/cdp.mjs";
+import { projectPath } from "../lib/artifact-io.mjs";
 import { serveLocal } from "../lib/render/server.mjs";
 import { CLONE_CHECK, loadCompareReference, referenceCloneCheck } from "../lib/render/clone.mjs";
 import { resolveWidths, stylesheetMedia } from "../lib/render/widths.mjs";
@@ -293,7 +294,10 @@ export async function main(argv) {
       const { data: png } = await session.send("Page.captureScreenshot", { format: "png", captureBeyondViewport: false });
       addCheck(env, referenceCloneCheck(compare.image, decodePng(Buffer.from(png, "base64")), { refId: compare.id, width: compare.width }));
     }
-    if (server) env.run.inputs = [...server.inputs.values()].sort((a, b) => a.path.localeCompare(b.path));
+    // The server names files from its own folder; the gate looks them up from the project root. A page
+    // outside the project keeps its short names.
+    const base = server && projectPath(realpathSync(root), server.root), prefix = !base || base === "." || base.startsWith("..") ? "" : `${base}/`;
+    if (server) env.run.inputs = [...server.inputs.values()].map((i) => ({ ...i, path: prefix + i.path })).sort((a, b) => a.path.localeCompare(b.path));
     emit(); return exitCodeFor(env);
   } catch (error) {
     env.limits.push(`Run interrupted: ${error.message}`);

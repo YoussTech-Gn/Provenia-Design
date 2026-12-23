@@ -68,7 +68,9 @@ function requiredSurfaces(project, findings) {
   for (const p of kept) if (!(p in out) && NATIVE_SURFACES.includes(p)) out[p] = "required";
   // File deliverables come straight from the adapter registry. A surface nobody can check stays in the
   // result, so it caps the project instead of disappearing from it.
-  for (const s of config.surfaces ?? []) {
+  // A listed file counts even when its surface was left out of config.surfaces.
+  for (const s of [...(config.surfaces ?? []), ...(config.deliverables ?? []).map((d) => d.surface)]) {
+    if (s in out && out[s]) continue;
     if (s === "web" || s === "rn-web" || NATIVE_SURFACES.includes(s)) continue;
     out[s] = "required";
     if (!adapterForSurface(s)) findings.push({ rule: "G15", id: "surface-without-adapter", surface: s, message: `no adapter can check the surface ${s}` });
@@ -206,6 +208,7 @@ export function evaluate(project, { strict = false, reverify = null } = {}) {
   const exploratory = (e) => ARTIFACT_SURFACES.includes(e.env.surface) && listedPaths(e.env.surface).length > 0 &&
     !(e.env.run?.inputs ?? []).some((i) => listedPaths(e.env.surface).includes(resolve(project.root ?? ".", i.path)));
   const results = [];
+  for (const env of fresh.filter((e) => e.env.tool === "provenia media-audit" && e.env.checks.some((c) => c.reason === "declared-no-speech"))) warnings.push(`${env.rel}: captions were not required because the command said nobody speaks; confirm it by listening`);
   for (const env of fresh.filter(exploratory)) warnings.push(`${env.rel}: not a listed deliverable, so its checks do not count`);
   for (const env of fresh.filter((e) => !exploratory(e))) for (const c of env.env.checks) results.push({ ...c, surface: c.surface ?? env.env.surface, tool: env.env.tool, rel: env.rel });
   const waivers = validWaivers(proof.waivers ?? [], findings, warnings);

@@ -564,7 +564,7 @@ provenia render --target graphic --size 1080x1350 --safe 60 post.html
 provenia render --target graphic --preset vertical story.html
 ```
 
-It checks the exact size, text and key elements off the artboard or outside the safe zone, clipped lines, missing fonts and glyphs, and contrast. Contrast over photos and gradients is measured on the painted pixels behind each line, at the worst 5%. `graphic-min-text` is a lead: text smaller than about 9 px when the piece is seen on a phone.
+It checks the exact size, text and key elements off the artboard or outside the safe zone, clipped lines, missing fonts and glyphs, a blank board, words that are in the file but hidden in the picture, and contrast. Words written in CSS `content` cannot be measured, so the check is `SKIPPED`: put them in the markup. Lettering on a canvas is not read. Contrast over photos and gradients is measured on the painted pixels behind each line, at the worst 5%. `graphic-min-text` is a lead: text smaller than about 9 px when the piece is seen on a phone.
 
 `--preset` holds safe zones for `tiktok`, `reels`, `shorts` and `vertical` (safe on all three). They are dated values in `assets/data/canvas-presets.json`, taken from advertising guidance; the platforms publish none for ordinary posts. Re-read the source before paid work.
 
@@ -677,7 +677,7 @@ provenia media-audit reel.mp4 --preset vertical --captions reel.fr.srt --lang fr
 provenia media-audit idle.webm --aspect 1:1 --alpha --loop
 ```
 
-Blocking: damaged file, wrong frame, a format that phones cannot play, a mostly black export, speech without captions, broken caption timing, a visible loop seam. Leads: black opening, long holds, uneven frame rate, loudness far from −14 LUFS, a drifting character, caption spacing. Reading comfort is reported without blocking. `--no-speech` is a statement by you, and the report says so. Without FFmpeg every check is `SKIPPED`.
+Blocking: damaged file, wrong frame, a format that phones cannot play, a mostly black export, speech without captions, broken caption timing, captions with damaged accents, a visible loop seam. Leads: black opening, long holds, uneven frame rate, loudness far from −14 LUFS, a drifting character, caption spacing, a long stretch without captions, captions that look like the other language, a short side under 720 px. Reading comfort is reported without blocking. `--no-speech` is a statement by you, and the report says so. Without FFmpeg every check is `SKIPPED`.
 
 Then watch it once without sound, once without picture, and once on a phone. The tool judges none of that.
 
@@ -1088,7 +1088,7 @@ Android device evidence comes from `render --target android`. E7 captured light,
 | `print` | `print-audit`, plus the user's record of the printer's check | Colour on paper, PDF/X conformance |
 | `video` | `media-audit` | Pacing, meaning, quality of a translation |
 
-- **G22.** Every path in `config.deliverables` needs a complete, current run on that exact file. A pass on one logo does not cover another. Runs on unlisted files are exploration: reported, not counted.
+- **G22.** Every path in `config.deliverables` needs a complete, current run on that exact file. A pass on one logo does not cover another. Runs on unlisted files are exploration: reported, not counted. A listed file is required even when its surface is missing from `config.surfaces`.
 - **G23.** For email and print, `proof.externalChecks` holds an outside result written by the user, tied to the file's SHA-256 (`references/email-print.md` in the skill has the shape). Never write that record yourself.
 - **G24.** When `config.brand.tokens` is set, a current `tokens check` must pass.
 - A surface the gate does not know is an error, never a silent pass.

@@ -357,3 +357,15 @@ test("P0-8: real browser: Arabic text with line-height normal is measured (singl
   assert.ok(many && many.method === "line-pitch" && many.lineHeightRatio > 0.9 && many.lineHeightRatio < 1.5, JSON.stringify(many));
   assert.ok(!offenders.some((o) => o.selector.endsWith("p:nth-of-type(3)")));
 });
+
+test("real browser: a page in a subfolder is recorded from the project root, so the gate finds it", { timeout: 120000 }, (t) => {
+  const root = mkdtempSync(join(tmpdir(), "prov-subfolder-"));
+  t.after(() => rmSync(root, { recursive: true, force: true }));
+  mkdirSync(join(root, "site/css"), { recursive: true });
+  writeFileSync(join(root, "site/page.html"), "<!doctype html><html lang=en><title>T</title><link rel=stylesheet href='css/a.css'><h1>Hello</h1>");
+  writeFileSync(join(root, "site/css/a.css"), "h1{color:#111}");
+  const r = spawnSync(process.execPath, [cli, "render", "site/page.html", "--json", "--out", "out"], { cwd: root, encoding: "utf8", timeout: 120000 });
+  if (r.status === 3) return t.skip("no-browser");
+  const paths = JSON.parse(r.stdout).run.inputs.map((i) => i.path);
+  assert.ok(paths.includes("site/page.html") && paths.includes("site/css/a.css"), paths.join(", "));
+});
