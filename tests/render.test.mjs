@@ -306,6 +306,8 @@ test("P0-7: font aliases: Arimo/Liberation Sans satisfy Arial, a missing declare
   assert.deepEqual(fontOffenders(["arial", "sans-serif"], glyphs("Liberation Sans")), []);
   assert.deepEqual(fontOffenders(["helvetica"], glyphs("Arimo")), []);
   assert.deepEqual(fontOffenders(["courier new"], glyphs("Cousine")), []);
+  assert.deepEqual(fontOffenders(["inter"], glyphs("Inter ExtraBold")), []);
+  assert.deepEqual(fontOffenders(["inter"], glyphs("Inter Display")).map((f) => f.familyName), ["Inter Display"]);
   assert.deepEqual(fontOffenders(["cairo"], glyphs("DejaVu Sans")).map((f) => f.familyName), ["DejaVu Sans"]);
   assert.deepEqual(fontOffenders(["arial"], [{ familyName: "Tinos", glyphCount: 3 }]).map((f) => f.familyName), ["Tinos"]);
 });

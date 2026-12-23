@@ -4,6 +4,7 @@ import { setTimeout as delay } from "node:timers/promises";
 import { parseArgs, UsageError } from "../lib/args.mjs";
 import { fontOffenders } from "../lib/render/font-aliases.mjs";
 import { createEnvelope, addCheck, addMeasurement, skipAll, writeEnvelope, exitCodeFor, EXIT } from "../lib/envelope.mjs";
+import { renderGraphic } from "../lib/render/graphic.mjs";
 import { renderAndroid } from "../lib/render/android.mjs";
 import { sha256 } from "../lib/hash.mjs";
 import { decodePng } from "../lib/png.mjs";
@@ -51,7 +52,7 @@ async function freeze(session) {
   await settle(session);
 }
 
-async function fontChecks(session, nodes, env, context) {
+export async function fontChecks(session, nodes, env, context) {
   if (!nodes.length) {
     addCheck(env, { id: "render-font-fallback", status: "NOT_APPLICABLE", reason: "no-visible-text", evidence: context }); return;
   }
@@ -138,11 +139,14 @@ export async function main(argv) {
     rtl: { type: "string", default: "auto" },     state: { type: "string", multiple: true },
     "focus-walk": { type: "string", default: "30" }, deterministic: { type: "boolean", default: false },
     backend: { type: "string", default: "auto" }, "compare-ref": { type: "string" },
+    size: { type: "string" }, safe: { type: "string" }, preset: { type: "string" },
   });
+  if (flags.target === "graphic") return renderGraphic(argv, flags, positionals, fontChecks);
+  for (const name of ["size", "safe", "preset"]) if (flags[name] !== undefined) throw new UsageError(`--${name} requires --target graphic`);
   if (flags["compare-ref"] !== undefined && !["web", "rn-web"].includes(flags.target)) throw new UsageError("--compare-ref applies to web and rn-web renders");
   if (flags.target === "ios") throw new UsageError("render --target ios needs macOS + simctl; record a scope decision");
   if (flags.target === "android") return renderAndroid(argv, flags, positionals);
-  if (!["web", "rn-web"].includes(flags.target)) throw new UsageError("render target must be web, rn-web, android or ios");
+  if (!["web", "rn-web"].includes(flags.target)) throw new UsageError("render target must be web, rn-web, android, ios or graphic");
   if (flags.serial !== undefined) throw new UsageError("--serial requires --target android");
   if (positionals.length !== 1) throw new UsageError("render requires one URL, file or directory");
   if (!["auto", "on", "off"].includes(flags.rtl)) throw new UsageError("rtl must be auto, on or off");
