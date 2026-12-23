@@ -1,6 +1,6 @@
 # E10
 
-**Status:** round 1 `FAIL` (2026-12-23); round 2 `NOT_RUN`.
+**Status:** round 1 `FAIL` (2026-12-23); round 2 `PASS` (2026-12-23).
 
 **Question:** does version 5.1 lead to better work than version 5.0 for logos and for pieces with sound?
 
@@ -51,3 +51,5 @@ Same method and pass rule, new briefs. The French video is not repeated.
 ```
 
 5.1 passes when it wins the logo and does not lose the animation. Guidance that loses again leaves the release.
+
+**Result, 2026-12-23.** Same judge, one run per version, order hidden. 5.1 was preferred for both briefs, so it passes. No reasons were given. The judge had been told which version made each round 1 result, but not the round 2 results.
