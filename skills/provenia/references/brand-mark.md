@@ -7,10 +7,14 @@ Read for any logo work. The delivered SVG belongs to surface `mark`; `mark-audit
 1. **Brief.** Exact name and spelling, script or scripts, audience, three real competitors, where the mark will be used most, and what must not change. Ask only for what blocks the work.
 2. **Name the default first.** Write down the mark most designers would draw for this category (a leaf for ecology, brackets for developer tools, a globe for travel). Leave it, for a reason taken from this product: its material, gesture, place, ritual or history. An unusual look without such a reason is a second default.
 3. **Study the category.** Record what the competitors share. Marks are studied for structure and never copied.
-4. **Write 8 to 10 one-sentence ideas** across at least two mark types (wordmark, letterform, symbol, combined, emblem). Keep three that differ in idea, not in colour. Each combines at most two devices.
+4. **Write 8 to 10 one-sentence ideas** across at least two mark types (wordmark, letterform, symbol, combined, emblem). Keep three that differ in idea, not in colour. Each combines at most two devices. A container, a lid, a badge circle, leaves and a pattern each count as one.
 5. **Swap test.** Put a competitor's name beside the mark. If nothing feels wrong, the idea is not specific enough.
 6. **Glance test**, the default for a new or little-known brand. Someone who sees the mark for two seconds, without a caption, should name at least one thing the brand is or does. Being unusual never excuses being unclear: if the idea needs your sentence to be seen, redraw it or drop it. When the mark joins two things, both must be recognisable on their own, as drawn objects. A thing suggested only by gaps, cuts or cropping usually disappears.
+   - **One picture leads.** The largest shape should already say what the brand is about. A second, smaller one may say where it comes from or what makes it different.
+   - **Test each large part alone.** Hide the rest. If a part becomes a plain disc, box or blob that a stranger cannot name, give it the outline that object is known by, seen from its most typical side, or remove it.
 7. **Abstract route.** Take it only when the user asks for an abstract mark, when people already know the brand, or when the product is tied to something they find unpleasant. The glance test then becomes a memory test: after one or two looks, can someone describe the mark or sketch it? If the sketch could be any company's, it fails. Say which route you took and why.
+
+8. **Look for the find.** A clear picture of the product is the minimum, and a competitor could draw it too. Try at least three ways to make the idea do something: one line that belongs to two objects, a part of the product that takes the form of the gesture behind it, a letter that is also the thing, a familiar object caught at the telling moment. Keep the find only when both readings are still seen without help. If none survives, deliver the clear picture and say so. Clarity wins over cleverness.
 
 A new brand never shows its symbol without its name. An app icon comes from the symbol or one letter, never from a shrunken wordmark.
 

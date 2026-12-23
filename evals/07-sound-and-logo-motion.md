@@ -1,6 +1,6 @@
 # E10
 
-**Status:** `NOT_RUN`.
+**Status:** round 1 `FAIL` (2026-12-23); round 2 `NOT_RUN`.
 
 **Question:** does version 5.1 lead to better work than version 5.0 for logos and for pieces with sound?
 
@@ -28,3 +28,26 @@
 3. Every 5.1 handoff says whether a person has listened to the sound.
 
 Three briefs and one judge show a direction, not a statistic.
+
+## Round 1, 2026-12-23
+
+One run per version and brief, judged by YoussTech without knowing which was which.
+
+| Brief | Preferred | Reason given |
+|---|---|---|
+| Logo | 5.0 | The name came to mind at once; in the 5.1 logo the round part (a tin) was unclear. Neither was truly creative |
+| Logo animation | no clear difference | 5.0 was very creative; 5.1 held together well but lacked finishing touches |
+| French video | 5.1 | Everything fits together, and it is creative |
+
+One of three, and the logo lost: 5.1 did not pass. The logo and logo animation guidance was revised.
+
+## Round 2
+
+Same method and pass rule, new briefs. The French video is not repeated.
+
+```text
+1. Use Provenia. Logo and one-colour version for Dounia Répare, a new network of neighbourhood workshops that repair phones and small household appliances. Nobody knows the brand yet.
+2. Use Provenia. Six-second square logo animation with sound for the attached logo. It belongs to Tisso, a studio that weaves cloth by hand. No voice.
+```
+
+5.1 passes when it wins the logo and does not lose the animation. Guidance that loses again leaves the release.

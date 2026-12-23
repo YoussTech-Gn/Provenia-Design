@@ -22,6 +22,7 @@ Sound and logo animation, with sound checks tested on clips made to break them. 
 - `media-audit` leads: `media-mono-fold` (voices that fade when both channels play from one speaker) and `media-small-speaker` (sound mostly below 200 Hz). The thresholds gave no lead on 22 real stereo clips and 4 finished videos.
 - Arabic captions, only with `--lang ar`: 20 characters per second, Latin `?` `,` `;` after Arabic words, and spaces before Arabic marks.
 - Logos: an abstract route with its own memory test. The glance test stays the default for a new or little-known brand.
+- Logos: one picture leads, each large part is tested alone, and at least three ways are tried to give the clear picture an idea of its own. Logo animation starts from the event that ends in the logo. Both were revised after 5.1 lost the first blind comparison (`evals/07`).
 - Graphics: a grid built from the line height, line length for running text, one size ratio.
 - `references/sources.md` lists the standards behind the 5.0 and 5.1 rules, and says which books were not opened.
 

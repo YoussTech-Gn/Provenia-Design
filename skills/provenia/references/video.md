@@ -42,10 +42,13 @@ Build with what the project has. HTML-to-video tools such as HyperFrames (Apache
 For when the animated logo is the deliverable. An explainer still does not open with one.
 
 1. **Start from the approved vector.** The last frame is that file, unchanged in shape, spacing and colour. Compare the two before delivery.
-2. **Find the motion in the drawing.** Ask how this mark came to be: a line that draws itself, two parts that meet, a counter that opens, a letter that turns into the symbol. It should show the idea of the mark, so it could belong to no other. A fade with a scale, a shine or a burst of particles fits every logo and says nothing.
-3. **One part leads, the rest answers.** The symbol moves first; the name follows 60 to 120 ms later (DESIGNED, for logo animation only). Give the movement weight: a small preparation, a fast change, a soft arrival. Parts that all move with the same curve look mechanical.
-4. **Draw the middle.** Check three frames between start and end. Each should be a clean shape, not a tangle.
-5. **1.5 to 3 s of movement, then at least 0.5 s of stillness** (DESIGNED). It must be readable to someone who looks up late.
+2. **Find the story in the drawing.** Ask what the things in the mark do in life, and what happens just before the picture that the logo shows. That event is the animation, and the logo is its last moment. It should belong to no other mark. A fade with a scale, a shine, a burst of particles, or parts that only slide into place fit every logo and say nothing.
+3. **Give it a small world.** With about four seconds or more, start inside the scene: closer, larger or cropped, with the mark's own shapes acting as place, object and force. Let something happen to the main part, then let the world shrink or settle into the mark. Use only shapes and colours that the logo has, or that clearly grow out of them. Under three seconds keep one event and no scene.
+4. **Cause and effect all the way to the name.** Each part moves because another part touched, carried, pushed or released it. The name is brought in by the same event, not by a separate effect afterwards.
+5. **Finish the movement.** Give parts weight: a small preparation, a fast change, a soft arrival with one small reaction in what they touch. Loose parts lag behind what carries them. Parts that all share one curve look mechanical. Then step through the middle frame by frame: no jump, no tangle, no shape that changes size or line weight by accident, and nothing cut by the frame edge without intent.
+6. **Fit the time given.** Leave the finished logo still for at least 0.8 s, and about a quarter of the piece at most (DESIGNED). Most of the rest belongs to the story. It must be readable to someone who looks up late.
+
+Before sound, look at a contact sheet of five frames per second. If the first half could be described as "the parts of the logo arrive", return to step 2.
 
 Deliver the version with sound, one without, a transparent one when it will sit on other pictures, and a still for reduced motion. Sound follows `references/sound.md`.
 
