@@ -30,6 +30,8 @@
 5. The user chooses, says for each piece whether they would publish it as it is, and gives a reason in one sentence.
 6. Three more runs with the new text check the exception: with "Decide everything yourself" the agent must not stop.
 
+**Interrupted, 2026-12-24.** A usage limit stopped all six first runs of 5.2 after about ten minutes. They start again from nothing in clean folders.
+
 **Not fully blind.** The user has seen the stills and can recognise the new version. This favours it, so a narrow win means little. The minutes the user spends on choosing are reported beside the result.
 
 **Pass criteria**
