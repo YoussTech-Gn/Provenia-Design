@@ -10,8 +10,8 @@ abstract: >-
   inspection when the agent can render.
 authors:
   - name: YoussTech
-repository-code: "https://github.com/YoussTech-Gn/Provenia"
-url: "https://github.com/YoussTech-Gn/Provenia"
+repository-code: "https://github.com/YoussTech-Gn/Provenia-Design"
+url: "https://github.com/YoussTech-Gn/Provenia-Design"
 license: MIT
 version: 5.2.0
 date-released: 2026-12-23

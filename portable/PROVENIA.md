@@ -15,7 +15,7 @@ compatibility: Any Markdown-reading agent. Scripts need Node.js 22+. Web render 
 metadata:
   version: "5.2.0"
   author: "YoussTech"
-  homepage: "https://github.com/YoussTech-Gn/Provenia"
+  homepage: "https://github.com/YoussTech-Gn/Provenia-Design"
 ---
 
 # PROVENIA v5.2.0: Study → Extract → Synthesize → Apply → Audit

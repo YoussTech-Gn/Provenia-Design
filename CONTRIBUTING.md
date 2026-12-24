@@ -8,13 +8,28 @@ Participation follows the [Code of Conduct](CODE_OF_CONDUCT.md). Report security
 
 Choose the form that fits:
 
-- [Bug report](https://github.com/YoussTech-Gn/Provenia/issues/new?template=bug_report.yml): something did not work as expected.
-- [Feature request](https://github.com/YoussTech-Gn/Provenia/issues/new?template=feature_request.yml): a capability or instruction could be improved.
-- [Show what you built](https://github.com/YoussTech-Gn/Provenia/issues/new?template=showcase.yml): share a real result and what you learned.
+- [Bug report](https://github.com/YoussTech-Gn/Provenia-Design/issues/new?template=bug_report.yml): something did not work as expected.
+- [Feature request](https://github.com/YoussTech-Gn/Provenia-Design/issues/new?template=feature_request.yml): a capability or instruction could be improved.
+- [Show what you built](https://github.com/YoussTech-Gn/Provenia-Design/issues/new?template=showcase.yml): share a real result and what you learned.
 
 For a bug, include the Provenia version from the `SKILL.md` title, the assistant you used, what you asked it to do, and what happened. Add steps to reproduce the problem and any relevant check output. For tool failures, include your operating system and Node.js version.
 
 Remove secrets, personal information and private project details. Distinguish what you observed from what you think caused it. A short, reproducible example is more useful than a large conversation dump.
+
+## Clone without the sample videos
+
+The gallery videos in `docs/showcase/` are about 24 MB. The installer never downloads them. To leave them out of a clone too:
+
+```sh
+git clone --filter=blob:none --no-checkout https://github.com/YoussTech-Gn/Provenia-Design
+cd Provenia-Design
+git sparse-checkout set --no-cone '/*' '!/docs/showcase/*.mp4'
+git checkout main
+```
+
+`tools/check_repo.mjs` reports the missing videos as broken links in such a clone; CI has them and is not affected.
+
+Replacing or deleting a video keeps the old copy in the Git history, so add one only when it earns its place.
 
 ## Find the right place to change
 

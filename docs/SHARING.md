@@ -9,7 +9,7 @@ Provenia is a design skill for AI coding agents.
 
 One skill for the whole brand: websites, apps, design systems, logos, posters, social posts, emails, print and videos. The agent studies your references, makes one original design, hands over the files, and says what it checked and what it could not.
 
-https://github.com/YoussTech-Gn/Provenia
+https://github.com/YoussTech-Gn/Provenia-Design
 ```
 
 ## Longer post (LinkedIn, Reddit body)
@@ -28,7 +28,7 @@ It supports Arabic and right-to-left layouts as a first-class case.
 A mobile app is never marked verified from a web preview alone.
 
 MIT license.
-https://github.com/YoussTech-Gn/Provenia
+https://github.com/YoussTech-Gn/Provenia-Design
 ```
 
 Read each community's current rules before posting.
