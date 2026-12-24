@@ -104,3 +104,10 @@ Unverified: whether Kinetia and Lumeni accept envelopes with the new surface nam
 | V53-5 | The mark type guide, the video genre table and their direction stops are not released; both files keep the 5.2 text | Chosen for two of three logo sheets and two of six videos, below the criteria set before the runs (`evals/10`) |
 | V53-6 | A social reel is not a genre | It is a format that can carry any of them |
 | V53-7 | Each file was to ship or leave on its own result, without a second round (YoussTech) | A second try raises the chance of passing by luck |
+
+## Picture first and 3D scenes (2026-12-24)
+
+| ID | Decision | Why |
+|---|---|---|
+| V53-8 | The `scene` command, the Blender kit and `scene.md` are not released; version 5.2.0 stays as it is | Chosen for four of six briefs, with five needed by the criteria set before the runs (`evals/11`) |
+| V53-9 | No second round on the same text | Set before the runs. A second try raises the chance of passing by luck |

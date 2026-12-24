@@ -16,4 +16,5 @@ How to run a scenario: give the agent the complete SKILL.md, then the scenario's
 | [08-sound-files-and-visual-peak.md](08-sound-files-and-visual-peak.md) | E11. Two explainers, two logo animations, two brand sheets; 5.1 against 5.2, chosen blind |
 | [09-logo-find.md](09-logo-find.md) | E12. Four logos and two sets of social posts; 5.2 against 5.3, chosen blind |
 | [10-type-and-genre.md](10-type-and-genre.md) | E13. Six videos in four genres, three sheets of logo directions, three runs of the direction stop; chosen blind |
+| [11-picture-first.md](11-picture-first.md) | E14. Four videos and two graphics; 5.2 against the scene command and picture-first guidance, chosen blind |
 | [triggers.md](triggers.md) | When to load or not load the skill from the description |
