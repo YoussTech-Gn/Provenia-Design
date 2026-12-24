@@ -1,6 +1,6 @@
 # E13
 
-**Status:** `NOT_RUN`. The briefs and criteria were written before any run.
+**Status:** `NOT_RUN`: the 21 runs are finished, the judge has not answered. The briefs and criteria were written before any run.
 
 **Question:** do the mark type guide and the video genre table lead to better work than version 5.2, and does the agent stop for a choice of direction?
 
@@ -49,3 +49,13 @@
 4. A file that fails returns to its 5.2 text. There is no second round.
 
 If the two texts were equal, chance alone would pass criterion 1 about 11% of the time and criterion 2 about 12.5%. One judge shows a direction, not a statistic.
+
+**Before the judge starts (2026-12-24)**
+
+- SHA-256 of the salt, a line feed and the key: `ffae611c33cb0905132086dc5a889b58d35c480ab624e17e1838b3b5f8b90449`. Salt and key follow the answers.
+- The baseline is commit `5ae859d` (version 5.2.0). The first three baseline runs (1a, 1b, 5a) used version 4.1.0 by mistake, from an out-of-date local copy. They were thrown away before anyone saw them and made again.
+- A usage limit cut off four runs (1a and 1b with the old text, both runs of 2a) before they had a finished result. They were started again from nothing.
+- The place of each logo sheet was drawn separately. The three drawings on each sheet were also put in random order, because every agent had placed its recommendation first.
+- All videos were encoded again with the same settings for the page. The repeated pair is marked as a repeat.
+- Stop briefs: 6a gave three directions and waited; 6b gave five types and waited; 6c finished the logo and said that it had chosen the direction. All three behaved as written.
+- The media audit passed on all twelve videos, by the agents' own reports. Nobody has listened to them yet.
