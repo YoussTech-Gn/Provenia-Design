@@ -23,7 +23,7 @@
 
 **Method**
 
-1. The new version runs until it shows its stills and stops. The user picks one, and may add a remark. The same run then finishes the work.
+1. The new version runs until it shows its stills and stops. The user picks one, and may add a remark. A new context then finishes the work from the folder and the record of the first, because a finished run cannot be reopened here.
 2. 5.2 runs once per brief, straight through. The first finished result is kept.
 3. Films may use about 40 minutes of rendering. A run cut off by a limit or a fault of the machine starts again and is reported.
 4. The pairs are sealed with `tools/blind_eval.mjs`, and the SHA-256 is published here before the user sees them.
