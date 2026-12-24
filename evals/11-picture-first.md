@@ -33,3 +33,9 @@ Every earlier comparison changed only text while both sides drew with the same m
 3. If either fails, the guidance and the command are not released, and there is no second round on the same text. Records are kept.
 
 If both were equal, chance would pass criterion 1 about 11% of the time. One judge shows a direction, not a statistic.
+
+**Runs, 2026-12-24.** The first two runs of brief 1 were cut off by a usage limit; they started again from nothing in clean folders. The other ten finished on the first start. Several video runs went 5 to 10 minutes over the suggested 40 minutes of rendering, on both sides. The films were encoded again with the same codec for the page; one of brief 2 got a bitrate cap because its file was too large.
+
+**Seen before the judge started:** being told that `bpy` is installed was enough for the 5.2 runs to build 3D scenes too, in five of six briefs. For the logo animation both sides stayed flat. So this comparison measures the kit and the guidance, not 3D against flat.
+
+**Key, sealed before the judge started:** SHA-256 of the salt followed by the key as compact JSON is `713e9b1375bf59784e3aa0bf130e7a6614e004bd260756236d336063a5adba4c`.
