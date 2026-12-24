@@ -2,13 +2,27 @@
 
 [![MIT license](https://img.shields.io/github/license/YoussTech-Gn/Provenia)](LICENSE)
 
-**Original design, with a record of what was actually checked.**
+**One design skill for your whole brand: websites, apps, logos, posters, emails and videos.**
 
-Provenia is a design skill for AI coding assistants. It helps your assistant study visual references, design something that fits your product, and explain the choices behind it.
+Provenia teaches an AI coding assistant, such as Claude Code, Cursor or Codex, to work like a designer. You describe what you need in plain words. The assistant studies your references, makes an original design, hands over the finished files, and tells you what it checked and what it could not.
 
-Use it to build a new screen, improve an existing one, or review a design. It covers websites and React Native / Expo apps, and since version 5 also logos, posters and social images, email, print and video.
+## What you can make
 
-Interfaces can be in any language, including Arabic and other right-to-left scripts. Caption checks know French and English.
+| You need | Ask, for example | You get |
+|---|---|---|
+| **A website or landing page** | “Use Provenia to design a landing page for my bakery.” | Responsive pages, in your project's framework or as plain HTML |
+| **A mobile app** | “Use Provenia to design the booking screens of my app.” | React Native / Expo screens with their states |
+| **A better user experience** | “Use Provenia to review my checkout. Do not edit any files.” | A list of problems in the forms, navigation, states and accessibility, or the fixes if you ask for them |
+| **A design system** | “Use Provenia to turn this app's styles into a design system.” | Colors, type and spacing as tokens, and consistent components |
+| **A logo and brand identity** | “Use Provenia to design a logo for my delivery service. Show me three directions.” | SVG logos in color and in one color, an app icon, a brand sheet and a tone of voice |
+| **Posters, social posts and slides** | “Use Provenia to make four Instagram posts for our opening.” | Images at the exact size you need |
+| **Email and print** | “Use Provenia to make an A3 poster for the print shop.” | HTML emails and PDFs for print |
+| **Videos and animated logos** | “Use Provenia to make a 15-second vertical video about my app, in French.” | MP4 ads, explainers and logo animations, with caption files when someone speaks |
+| **Sound** | “Use Provenia to make a two-second sound for my logo.” | Sonic logos, interface sounds, and the sound of a video |
+
+You can ask for one of these, or start with a logo and carry the same identity into the site, the posts and the video. Text can be in any language, including Arabic and other right-to-left scripts; caption checks know French, English and Arabic.
+
+Provenia is a set of instructions and checking tools, not an image or video generator. Your assistant makes the files with the tools it has, so results depend on both. It is not meant for backend code, text-only edits or simple video trimming.
 
 ## Installation
 
@@ -21,10 +35,10 @@ https://github.com/YoussTech-Gn/Provenia
 Follow the repository's installation guide for this assistant.
 If Provenia is already installed, use that copy.
 
-My task: [describe what you want to build, improve or review]
+My task: [describe what you want: a page, an app screen, a logo, a video...]
 
 Read the skill and follow it for this task.
-Keep the existing framework, features and behavior.
+If this project already has code, keep its framework, features and behavior.
 Tell me what you changed, what you checked, and what remains unverified.
 ```
 
@@ -42,7 +56,33 @@ Once installed, start future tasks with **“Use Provenia to…”**. Keep the s
 
 ## Made with Provenia
 
-Videos an AI assistant made while using Provenia. Click one to play it with sound, or open the [full gallery](https://yousstech-gn.github.io/Provenia-Design/showcase/). The brands are invented.
+Work an AI assistant made while using Provenia. The brands are invented.
+
+### Logos, posters, social posts, brand sheets and email
+
+Click one to see it larger.
+
+<p>
+<a href="docs/showcase/stills/logo-savane-propre.webp"><img src="docs/showcase/stills/logo-savane-propre.webp" width="196" height="98" alt="Savane Propre logo: a flat iron that is also a motorbike" title="Savane Propre logo: a flat iron that is also a motorbike"></a>
+<a href="docs/showcase/stills/logo-ruche-nord.webp"><img src="docs/showcase/stills/logo-ruche-nord.webp" width="196" height="98" alt="Ruche Nord logo: a bee that is also a bicycle" title="Ruche Nord logo: a bee that is also a bicycle"></a>
+<a href="docs/showcase/stills/logo-dounia-repare.webp"><img src="docs/showcase/stills/logo-dounia-repare.webp" width="196" height="98" alt="Dounia Répare logo: a kettle with a phone and a wrench" title="Dounia Répare logo: a kettle with a phone and a wrench"></a>
+<a href="docs/showcase/stills/logo-pain-de-minuit.webp"><img src="docs/showcase/stills/logo-pain-de-minuit.webp" width="196" height="98" alt="Pain de Minuit logo: a loaf with a moon cut into the crust" title="Pain de Minuit logo: a loaf with a moon cut into the crust"></a>
+</p>
+<p>
+<a href="docs/showcase/stills/poster-fete-de-la-terre.webp"><img src="docs/showcase/stills/poster-fete-de-la-terre.webp" width="160" height="200" alt="Poster for a pottery festival, with the dates on three stacked pots" title="Poster for a pottery festival, with the dates on three stacked pots"></a>
+<a href="docs/showcase/stills/post-sahel-optique.webp"><img src="docs/showcase/stills/post-sahel-optique.webp" width="200" height="200" alt="Social image for free eye tests, with glasses that form the opening hours" title="Social image for free eye tests, with glasses that form the opening hours"></a>
+<a href="docs/showcase/stills/posts-tidewell.webp"><img src="docs/showcase/stills/posts-tidewell.webp" width="200" height="200" alt="Four social posts for a refill shop" title="Four social posts for a refill shop"></a>
+<a href="docs/showcase/stills/posts-sanaa.webp"><img src="docs/showcase/stills/posts-sanaa.webp" width="200" height="200" alt="Four social posts for a dance school" title="Four social posts for a dance school"></a>
+</p>
+<p>
+<a href="docs/showcase/stills/brand-sheet-noctis.webp"><img src="docs/showcase/stills/brand-sheet-noctis.webp" width="267" height="200" alt="Brand sheet for a night bus app, light and dark" title="Brand sheet for a night bus app, light and dark"></a>
+<a href="docs/showcase/stills/brand-sheet-koro.webp"><img src="docs/showcase/stills/brand-sheet-koro.webp" width="160" height="200" alt="Brand sheet for a coffee brand, on white and on black" title="Brand sheet for a coffee brand, on white and on black"></a>
+<a href="docs/showcase/stills/email-saltmere-baths.webp"><img src="docs/showcase/stills/email-saltmere-baths.webp" width="267" height="200" alt="Top of an email about a price change" title="Top of an email about a price change"></a>
+</p>
+
+### Videos and animated logos
+
+Click one to play it with sound, or open the [full gallery](https://yousstech-gn.github.io/Provenia-Design/showcase/).
 
 <p>
 <a href="https://yousstech-gn.github.io/Provenia-Design/showcase/#ataya"><img src="docs/showcase/thumbs/ataya.webp" width="174" align="left" alt="Ataya, three glasses of tea (18 s)" title="Ataya, three glasses of tea (18 s)"></a>
@@ -93,9 +133,11 @@ Videos an AI assistant made while using Provenia. Click one to play it with soun
 </p>
 </details>
 
-[Titles and photo credits](docs/showcase/README.md)
+[About these samples and photo credits](docs/showcase/README.md)
 
-## An example request
+## Example requests
+
+A short request is enough to start. A detailed one gives you more control:
 
 ```text
 Use Provenia to improve the checkout screen in this project.
@@ -105,7 +147,7 @@ The interface is in Arabic and must work right to left.
 Check it on small screens and explain anything you could not verify.
 ```
 
-A brand and video request works the same way:
+A logo and a video:
 
 ```text
 Use Provenia to design a logo for my delivery service, then a 20-second vertical video.
@@ -116,9 +158,9 @@ For a review without changes, ask: **“Use Provenia to review this screen. List
 
 ## What you get
 
-- **A design shaped by your product.** References guide the work; the assistant is instructed to create an original interface and preserve your product's behavior.
+- **A design shaped by your product.** References guide the work; the assistant is instructed to create something original and to preserve your product's behavior.
 - **Reasons behind the choices.** Measured colors, sizes and spacing are distinguished from deliberate design decisions. Unresolved values must be identified rather than silently invented.
-- **A clear handoff.** The assistant reports what changed, which checks passed or failed, and what it could not check. An unavailable browser means rendered checks remain unverified.
+- **The files themselves, with a clear handoff.** The assistant delivers the page, SVG, image, PDF or video you asked for, then reports what changed, which checks passed or failed, and what it could not check. An unavailable browser means rendered checks remain unverified.
 
 Your assistant can run the included tools for measurements, contrast, code checks and browser audits. You do not need to learn the commands to get started; the [command guide](skills/provenia/references/scripts.md) explains them.
 
@@ -126,7 +168,7 @@ Your assistant can run the included tools for measurements, contrast, code check
 
 Attach the [single-file version](https://raw.githubusercontent.com/YoussTech-Gn/Provenia/main/portable/PROVENIA.md), or paste its contents into your chat. Add your task and references, and ask the assistant to use Provenia. There is nothing to install.
 
-You can get a design review or specification. Implementation and live checks depend on the tools available in that chat; unavailable checks remain unverified.
+You can get a design review, a specification or a written brief. Finished files and live checks depend on the tools available in that chat; unavailable checks remain unverified.
 
 ## What it can verify
 

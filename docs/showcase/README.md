@@ -1,8 +1,8 @@
 # Showcase
 
-Sample videos and logo animations made by an AI coding assistant working with Provenia, most of them during the blind comparisons recorded in [evals](../../evals/README.md). Some used draft guidance that was tested and not released. Play them in the [gallery](https://yousstech-gn.github.io/Provenia-Design/showcase/). The order there and in the main README is a maintainer's choice, not a test result.
+Sample videos, logo animations and still designs made by an AI coding assistant working with Provenia, most of them during the blind comparisons recorded in [evals](../../evals/README.md). Some used draft guidance that was tested and not released, and some used an earlier version. Play the videos in the [gallery](https://yousstech-gn.github.io/Provenia-Design/showcase/). The order there and in the main README is a maintainer's choice, not a test result.
 
-Every brand, price and offer here is invented for the sample. Most voices are synthetic. The files are reduced copies (540 pixels wide) and are left out of the source archives, so installing the skill does not download them.
+Every brand, price and offer here is invented for the sample. Most voices are synthetic. The videos are reduced copies (540 pixels wide), the stills are compressed copies, and all of them are left out of the source archives, so installing the skill does not download them.
 
 | Piece | Length |
 |---|---|
@@ -42,6 +42,17 @@ Every brand, price and offer here is invented for the sample. Most voices are sy
 | [Savane Propre logo, the washing line](savane-fil.mp4) | 5 s |
 | [Pirogue logo, the crossing](pirogue-2.mp4) | 5 s |
 | [Socle logo, the village](socle-2.mp4) | 5 s |
+
+## Stills
+
+| Piece | Kind |
+|---|---|
+| [Savane Propre](stills/logo-savane-propre.webp), [Ruche Nord](stills/logo-ruche-nord.webp), [Dounia Répare](stills/logo-dounia-repare.webp), [Pain de Minuit](stills/logo-pain-de-minuit.webp) | Logos |
+| [Fête de la Terre](stills/poster-fete-de-la-terre.webp) | Poster, French |
+| [Sahel Optique](stills/post-sahel-optique.webp) | Social image, English |
+| [Tidewell](stills/posts-tidewell.webp), [Sanaa](stills/posts-sanaa.webp) | Sets of four social posts, English and French |
+| [Noctis](stills/brand-sheet-noctis.webp), [Kôrô](stills/brand-sheet-koro.webp) | Brand sheets |
+| [Saltmere Baths](stills/email-saltmere-baths.webp) | Email, top part only |
 
 ## Photo credits
 

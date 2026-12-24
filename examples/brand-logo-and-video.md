@@ -1,6 +1,6 @@
 # Logo and short video
 
-Prompt only. This repository contains no sample result.
+Prompt only. For finished samples of other briefs, see the [showcase](../docs/showcase/README.md).
 
 ```text
 Use Provenia.
