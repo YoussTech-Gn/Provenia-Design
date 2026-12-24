@@ -6,7 +6,7 @@ Provenia includes design instructions, an installer and local Node.js tools. Tho
 
 Email the maintainer at <mouhammed001@proton.me>.
 
-If GitHub offers **Report a vulnerability** on the repository's [Security page](https://github.com/YoussTech-Gn/Provenia/security), you can use that private reporting form instead. Email remains available if the form is not.
+If GitHub offers **Report a vulnerability** on the repository's [Security page](https://github.com/YoussTech-Gn/Provenia-Design/security), you can use that private reporting form instead. Email remains available if the form is not.
 
 Please keep exploit details out of public issues and pull requests while the report is being assessed.
 
@@ -36,4 +36,4 @@ Reports will be handled discreetly. Relevant details may need to be shared with 
 
 ## Ordinary bugs and design feedback
 
-A weak layout, an incorrect measurement or a check that reports the wrong result usually belongs in a [bug report](https://github.com/YoussTech-Gn/Provenia/issues/new?template=bug_report.yml). If it could also expose data, change files unexpectedly or create another security impact, use the private reporting route above.
+A weak layout, an incorrect measurement or a check that reports the wrong result usually belongs in a [bug report](https://github.com/YoussTech-Gn/Provenia-Design/issues/new?template=bug_report.yml). If it could also expose data, change files unexpectedly or create another security impact, use the private reporting route above.

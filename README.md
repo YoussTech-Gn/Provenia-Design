@@ -1,6 +1,6 @@
 # Provenia
 
-[![MIT license](https://img.shields.io/github/license/YoussTech-Gn/Provenia)](LICENSE)
+[![MIT license](https://img.shields.io/github/license/YoussTech-Gn/Provenia-Design)](LICENSE)
 
 **One design skill for your whole brand: websites, apps, logos, posters, emails and videos.**
 
@@ -30,7 +30,7 @@ Open your project in your coding assistant, replace the task below with yours, a
 
 ```text
 Install and use Provenia in this project:
-https://github.com/YoussTech-Gn/Provenia
+https://github.com/YoussTech-Gn/Provenia-Design
 
 Follow the repository's installation guide for this assistant.
 If Provenia is already installed, use that copy.
@@ -45,7 +45,7 @@ Tell me what you changed, what you checked, and what remains unverified.
 Or install it yourself from the project folder (macOS, Linux, or Git Bash on Windows):
 
 ```sh
-curl -fsSL https://raw.githubusercontent.com/YoussTech-Gn/Provenia/main/install.sh | sh
+curl -fsSL https://raw.githubusercontent.com/YoussTech-Gn/Provenia-Design/main/install.sh | sh
 ```
 
 For other ways to install and steps for each assistant, see the [installation guide](docs/INSTALL.md).
@@ -166,7 +166,7 @@ Your assistant can run the included tools for measurements, contrast, code check
 
 ## Using a chat app instead?
 
-Attach the [single-file version](https://raw.githubusercontent.com/YoussTech-Gn/Provenia/main/portable/PROVENIA.md), or paste its contents into your chat. Add your task and references, and ask the assistant to use Provenia. There is nothing to install.
+Attach the [single-file version](https://raw.githubusercontent.com/YoussTech-Gn/Provenia-Design/main/portable/PROVENIA.md), or paste its contents into your chat. Add your task and references, and ask the assistant to use Provenia. There is nothing to install.
 
 You can get a design review, a specification or a written brief. Finished files and live checks depend on the tools available in that chat; unavailable checks remain unverified.
 
@@ -184,6 +184,6 @@ Results depend on the assistant and its tools. Verification supports human revie
 
 [Installation](docs/INSTALL.md) · [Examples](examples/README.md) · [Commands](skills/provenia/references/scripts.md) · [Release history](CHANGELOG.md) · [Credits](CREDITS.md)
 
-Found a problem? [Open a bug report](https://github.com/YoussTech-Gn/Provenia/issues/new?template=bug_report.yml) with the assistant you used, what you expected, and the checks that ran. To propose a change, read [Contributing](CONTRIBUTING.md).
+Found a problem? [Open a bug report](https://github.com/YoussTech-Gn/Provenia-Design/issues/new?template=bug_report.yml) with the assistant you used, what you expected, and the checks that ran. To propose a change, read [Contributing](CONTRIBUTING.md).
 
 [MIT license](LICENSE). Copyright (c) 2026 YoussTech.
