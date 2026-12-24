@@ -3,7 +3,8 @@ message: If you use Provenia in work you publish, cite it with this metadata.
 type: software
 title: Provenia
 abstract: >-
-  An agent-independent design skill. The instruction file tells an agent to
+  An agent-independent design skill for interfaces, brand identity, graphics,
+  email, print, video and sound. The instruction file tells an agent to
   study visual references, extract a design language, synthesize one original
   design, and verify design values against evidence, including rendered
   inspection when the agent can render.
@@ -18,3 +19,5 @@ keywords:
   - design
   - agent-skills
   - user-interface
+  - brand-identity
+  - motion-graphics

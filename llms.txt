@@ -1,6 +1,6 @@
 # Provenia
 
-> Agent-independent design skill. Study visual references, extract their design language, synthesize one original design (interface, logo, graphic, email, print or video), and verify it against evidence.
+> Agent-independent design skill for websites, apps, design systems, logos and brand identity, posters and social images, email, print, video, motion graphics and sound. Study visual references, extract their design language, synthesize one original design, and verify it against evidence.
 
 Provenia is a short Markdown entry file (SKILL.md) that routes to reference files read on demand, plus optional dependency-free Node.js scripts. A generated single file, portable/PROVENIA.md, holds everything for tools that accept one file. It has no package, server, or required agent. What the agent can finish depends on the tools it actually has. Rendered checks count only when a render was inspected.
 
@@ -16,7 +16,8 @@ The skill classifies each design value as measured, inferred, derived, designed,
 
 ## Use
 
-- [Example prompts](https://github.com/YoussTech-Gn/Provenia/blob/main/examples/README.md): Briefs to paste after the skill is loaded. Prompts only. This repository has no sample designs.
+- [Example prompts](https://github.com/YoussTech-Gn/Provenia/blob/main/examples/README.md): Briefs to paste after the skill is loaded. Prompts only.
+- [Showcase](https://github.com/YoussTech-Gn/Provenia/blob/main/docs/showcase/README.md): Sample logos, posters, brand sheets, videos and logo animations made with the skill. The brands are invented.
 - [AGENTS.md](https://github.com/YoussTech-Gn/Provenia/blob/main/AGENTS.md): How a coding agent working inside this repository should use the skill and change the repo.
 
 ## Optional

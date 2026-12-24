@@ -1,15 +1,13 @@
 # Sharing Provenia
 
-Drafts you can paste, written for version 4 and still true; they do not mention the file work added in version 5. Add a star count, a user count, a quote or a logo only after that thing is real and you are willing to point at it. Posting is manual: this file does not submit anything.
+Drafts you can paste. The short post covers everything Provenia makes; the longer one was written for version 4 and covers interfaces only. Add a star count, a user count, a quote or a logo only after that thing is real and you are willing to point at it. Posting is manual: this file does not submit anything.
 
 ## Short post (X, Threads, Bluesky)
 
 ```text
-Provenia is a design skill for coding agents.
+Provenia is a design skill for AI coding agents.
 
-The agent studies your reference screens, builds an original interface, then has to prove it: every color, size and space traces to a measurement or a recorded decision, and a gate decides if the work is ready for review. Checks it did not run stay unchecked.
-
-Web today. React Native / Expo: static checks today, device checks coming.
+One skill for the whole brand: websites, apps, design systems, logos, posters, social posts, emails, print and videos. The agent studies your references, makes one original design, hands over the files, and says what it checked and what it could not.
 
 https://github.com/YoussTech-Gn/Provenia
 ```
@@ -39,7 +37,13 @@ Read each community's current rules before posting.
 
 These cannot be set from a pull request. Check each one on the repository page while signed in with admin rights; the state below is not verified.
 
-- [ ] **About description and topics** match version 5 (skill folder with commands, not "one Markdown file").
+- [ ] **About description and topics** say everything Provenia makes, not only interfaces. Suggested description:
+
+  ```text
+  AI design skill for coding agents: websites, apps, UX, design systems, logos, brand identity, posters, social posts, email, print and videos. Original work, with a record of what was checked.
+  ```
+
+  Suggested topics to add: `logo-design`, `branding`, `graphic-design`, `motion-graphics`, `video`, `ui-ux`.
 - [ ] **Release** for the current version exists, tagged on the `main` commit you intend to publish, with notes from that version's `CHANGELOG.md` section. The install commands in `docs/INSTALL.md` assume the tag exists.
 - [ ] **Social preview** image (Settings → General → Social preview, 1280×640). Leave out other companies' logos, star counts, quotes, and screenshots of work the project did not produce.
 - [ ] **Discussions** on, if the issue-template contact link should work.
