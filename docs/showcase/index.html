@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Provenia showcase</title>
+<meta name="description" content="Sample videos and logo animations made by an AI assistant working with Provenia.">
+<style>
+:root{color-scheme:dark;--bg:#0b3536;--low:#072324;--ink:#f3efe4;--dim:#b4cbc6;--hot:#ff9a4d}
+*{box-sizing:border-box;min-width:0}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,"Segoe UI",sans-serif}a{color:inherit}
+section{padding:clamp(20px,3vw,40px) max(16px,calc((100vw - 1200px)/2))}section+section{background:var(--low)}
+h1{font-size:clamp(28px,4vw,40px);line-height:1.15;margin:0 0 6px}h2{font-size:22px;margin:0 0 16px}h2:not(:first-child){margin-top:36px}p{margin:0 0 20px;color:var(--dim);max-width:65ch}
+.g{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:14px 10px}
+.g a{color:inherit;text-decoration:none;align-self:start}.g img,.g canvas{display:block;width:100%;aspect-ratio:9/16;object-fit:cover;border-radius:6px;background:#0006}.sq img,.sq canvas{aspect-ratio:1}
+b,small{display:block}b{font-size:14px;line-height:1.35;margin-top:6px}small{font-size:13px;color:var(--dim)}
+.main{grid-column:span 2;grid-row:span 2}.main b{font-size:18px}
+a:focus-visible,button:focus-visible{outline:3px solid var(--hot);outline-offset:3px;border-radius:6px}@media(hover:hover){.g a:hover img{outline:3px solid var(--hot)}}
+@media(max-width:600px){.g{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px 8px}.g small{display:none}}
+dialog{border:0;padding:0;margin:0;width:100%;height:100%;max-width:none;max-height:none;background:#041616;color:var(--ink)}
+dialog[open]{display:grid;grid-template-rows:minmax(0,1fr) auto}#v{width:100%;height:100%;object-fit:contain;display:block}
+.bar{display:flex;gap:8px;align-items:center;padding:10px 16px;background:var(--low)}.bar div{flex:1}.bar b{margin:0}
+button{font:600 15px system-ui,sans-serif;min-height:44px;padding:0 14px;border:0;border-radius:6px;background:#17494a;color:var(--ink);cursor:pointer}#x{background:var(--hot);color:#241003}
+</style></head><body>
+<section><h1>Made with Provenia</h1><p>Videos an AI assistant made while using <a href="https://github.com/YoussTech-Gn/Provenia-Design">Provenia</a>. The brands are invented. Click one to play it with sound.</p><div class="g" id="g0"></div></section>
+<section><h2>Simpler pieces</h2><div class="g" id="g1"></div><h2>Logo animations</h2><div class="g sq" id="g2"></div><p style="margin:32px 0 0"><a href="https://github.com/YoussTech-Gn/Provenia-Design/blob/main/docs/showcase/README.md">About these files and photo credits</a></p></section>
+<dialog id="d" aria-labelledby="t"><video id="v" controls playsinline></video><div class="bar"><div><b id="t"></b><small id="s"></small></div><button id="p">Previous</button><button id="n">Next</button><button id="x">Close</button></div></dialog>
+<script>{
+// [file name, title, kind, seconds], in display order
+const G=[
+[
+[
+"ataya",
+"Ataya, three glasses of tea",
+"3D film in one take, French",
+18
+],
+[
+"kale-jaune",
+"Kalé hot sauce, yellow",
+"3D product launch, French",
+8
+],
+[
+"chateau-nuit",
+"Village water tank, night",
+"3D explainer, English",
+10
+],
+[
+"fairshare-bleu",
+"Fairshare, the restaurant table",
+"3D app video, English",
+8
+],
+[
+"lampes-aube",
+"Solar lamps for rent, dawn",
+"Explainer, French",
+15
+],
+[
+"kale-rose",
+"Kalé hot sauce, pink",
+"3D product launch, French",
+8
+],
+[
+"recommence-cle",
+"Every mistake cuts the key",
+"Motivational, French",
+20
+],
+[
+"you",
+"You already read",
+"Motivational, English",
+20
+],
+[
+"tontine-pagne",
+"The tontine in printed cloth",
+"Explainer, French",
+15
+],
+[
+"ember-noir",
+"Ember & Stick, the charcoal wakes up",
+"Commercial, English",
+15
+],
+[
+"chateau-jour",
+"Village water tank, day",
+"3D explainer, English",
+10
+],
+[
+"chambre-froide",
+"Shared cold room at the market",
+"Explainer, English",
+15
+],
+[
+"savane-moto",
+"Savane Propre, the shirt rides",
+"Logo animation",
+5
+],
+[
+"rideau",
+"Lift the shutter ten centimetres",
+"Motivational, French",
+20
+],
+[
+"fairshare-rouge",
+"Fairshare, the coloured bill",
+"App video, English",
+8
+]
+],
+[
+[
+"appoint",
+"Appoint, coffee and savings",
+"App video, French",
+15
+],
+[
+"ember-braise",
+"Ember & Stick, the sound of the grill",
+"Commercial, English",
+15
+],
+[
+"lampes-kiosque",
+"Solar lamps for rent, the kiosk",
+"Explainer, French",
+15
+],
+[
+"lire-panneau",
+"The sign you will read",
+"Motivational, English",
+20
+],
+[
+"tontine-amis",
+"The tontine, ten friends",
+"Explainer, French",
+15
+],
+[
+"tomates",
+"Tomatoes in the cold room",
+"Explainer, English",
+15
+],
+[
+"nuit",
+"Sleep on it, a savings app",
+"App video, French",
+15
+],
+[
+"pause",
+"Pause for 24 hours, a savings app",
+"App video, French",
+15
+],
+[
+"deux-cles",
+"Two-step verification, the key",
+"Explainer, French",
+20
+],
+[
+"deux-portes",
+"Two-step verification, two doors",
+"Explainer, French",
+20
+],
+[
+"potier-trait",
+"Making pots, the blue line",
+"Documentary, English",
+25
+],
+[
+"potier-mains",
+"Making pots, the hands",
+"Documentary, English",
+25
+]
+],
+[
+[
+"pirogue-1",
+"Pirogue logo, the waves",
+"Logo animation",
+5
+],
+[
+"tisso-2",
+"Tisso logo, the thread",
+"Logo animation",
+6
+],
+[
+"balafo-1",
+"Balafo logo, first version",
+"Logo animation",
+5
+],
+[
+"socle-1",
+"Socle logo, stacked houses",
+"Logo animation",
+5
+],
+[
+"tisso-1",
+"Tisso logo, the weave",
+"Logo animation",
+6
+],
+[
+"balafo-2",
+"Balafo logo, second version",
+"Logo animation",
+5
+],
+[
+"savane-fil",
+"Savane Propre logo, the washing line",
+"Logo animation",
+5
+],
+[
+"pirogue-2",
+"Pirogue logo, the crossing",
+"Logo animation",
+5
+],
+[
+"socle-2",
+"Socle logo, the village",
+"Logo animation",
+5
+]
+]
+];
+const $=i=>document.getElementById(i),A=G.flat(),d=$('d'),v=$('v');let k=-1;
+G.forEach((a,s)=>{$('g'+s).innerHTML=a.map((x,j)=>`<a href="#${x[0]}" class="${s+j?'':'main'}"><img src="thumbs/${x[0]}.webp" alt="" loading="lazy"><b>${x[1].replace('&','&amp;')}</b><small>${x[2]}, ${x[3]} s</small></a>`).join('')});
+if(matchMedia('(prefers-reduced-motion: reduce)').matches)document.querySelectorAll('.g img').forEach(i=>{const f=()=>{const c=document.createElement('canvas');c.width=i.naturalWidth;c.height=i.naturalHeight;c.getContext('2d').drawImage(i,0,0);i.replaceWith(c)};i.complete&&i.naturalWidth?f():i.onload=f});
+function show(){k=A.findIndex(x=>'#'+x[0]==location.hash);if(k<0){if(d.open)d.close();return}const x=A[k];v.src=x[0]+'.mp4';$('t').textContent=x[1];$('s').textContent=`${x[2]}, ${x[3]} s`;if(!d.open)d.showModal();v.play().catch(()=>{})}
+const step=n=>location.replace('#'+A[(k+n+A.length)%A.length][0]);
+$('n').onclick=()=>step(1);$('p').onclick=()=>step(-1);$('x').onclick=()=>d.close();
+d.addEventListener('close',()=>{v.pause();v.removeAttribute('src');v.load();if(location.hash)history.replaceState(null,'',location.pathname)});
+d.addEventListener('keydown',e=>{if(e.target!=v&&e.key=='ArrowRight')step(1);if(e.target!=v&&e.key=='ArrowLeft')step(-1)});
+addEventListener('hashchange',show);show();
+}</script></body></html>

@@ -1,6 +1,6 @@
 # Showcase
 
-Sample videos and logo animations made by an AI coding assistant working with Provenia, most of them during the blind comparisons recorded in [evals](../../evals/README.md). Some used draft guidance that was tested and not released. The order in the main README is a maintainer's choice, not a test result.
+Sample videos and logo animations made by an AI coding assistant working with Provenia, most of them during the blind comparisons recorded in [evals](../../evals/README.md). Some used draft guidance that was tested and not released. Play them in the [gallery](https://yousstech-gn.github.io/Provenia-Design/showcase/). The order there and in the main README is a maintainer's choice, not a test result.
 
 Every brand, price and offer here is invented for the sample. Most voices are synthetic. The files are reduced copies (540 pixels wide) and are left out of the source archives, so installing the skill does not download them.
 
