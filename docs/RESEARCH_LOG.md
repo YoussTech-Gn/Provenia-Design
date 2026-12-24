@@ -225,7 +225,19 @@ Seen in our own comparisons: the Dounia kettle whose handle is a wrench won; bot
 
 ## Mark types and video genres (read 2026-12-23)
 
-Pages were read through a summarising tool. The sources behind adopted lines are P19 to P25 in `references/sources.md`. Read and not used as a rule:
+Pages were read through a summarising tool. The first table holds the sources behind the lines that were tested in `evals/10` and withdrawn.
+
+| Source | Finding | Read |
+|---|---|---|
+| Wheeler, *Designing Brand Identity*: [publisher's excerpt](https://catalogimages.wiley.com/images/db/pdf/9781119984818.excerpt.pdf), pages 48, 49 and 58. The rest of the book was not opened | No fixed rule for choosing a mark type; emblems are the hardest to read when small. Wheeler lists pictorial and abstract marks apart and no "combined" type: the five types here are Provenia's own grouping | 2026-12-23 |
+| Haviv, ["When to Wordmark?"](https://www.printmag.com/branding-identity-design/when-to-wordmark-2/); [interview with Geismar](https://www.logodesignlove.com/tom-geismar-interview) | A short name starts from a wordmark; a symbol needs a reason, such as a long name or many units | 2026-12-23 |
+| Bresciani and Del Ponte, ["New brand logo design"](https://ideas.repec.org/a/pal/jobman/v24y2017i5d10.1057_s41262-017-0046-4.html) (2017, abstract read) | Name with picture was rated more attractive than either alone for unknown brands. It disagrees in part with Haviv | 2026-12-23 |
+| Dow et al., ["Prototyping Dynamics"](https://d.ucsd.edu/srk/papers/2011/PrototypingDynamics-CHI2011.pdf) (CHI 2011) | Sharing several designs led to better results than sharing one. 84 people and web banners, not logos | 2026-12-23 |
+| [Meta-analysis of verbal redundancy](https://rex.libraries.wsu.edu/esploro/outputs/journalArticle/Verbal-Redundancy-in-Multimedia-Learning-Environments/99900601157101842) (57 studies, abstract read) | Key words on screen instead of the whole narration, for explainers. Studies of learning | 2026-12-23 |
+| [PBS on the Archival Producers Alliance guidelines](https://www.pbs.org/standards/blogs/standards-articles/archival-producers-alliance-develops-guidelines-for-ai-use-in-documentaries) | Tell viewers when documentary material is generated | 2026-12-23 |
+| [Documentary modes](https://condor.depaul.edu/dtudor/DOCUMENTARY%20MODES.htm), DePaul University course page after Nichols. The book was not opened | A documentary may be carried by witnesses, by observation or by narration. The pace and sound columns of the genre table are DESIGNED | 2026-12-23 |
+
+Read and not used as a rule:
 
 | Source | Finding | Why not |
 |---|---|---|
@@ -234,6 +246,6 @@ Pages were read through a summarising tool. The sources behind adopted lines are
 | [Michigan telephone study](https://www.sciencedaily.com/releases/2011/05/110515122507.htm), 1380 calls | A moderate pace and short pauses went with more agreement | Survey calls, not videos |
 | [Kinetic typography study](https://www.cs.usfca.edu/~byuksel/affectivecomputing/readings/papers4/kim2016.pdf), 20 people | The kind of movement mattered more than its speed | One two-letter word |
 | [Google ABCDs](https://support.google.com/google-ads/answer/14783551?hl=en) | Early product, few competing elements, one call to action | The publisher sells the advertising; method not given |
-| [Monks](https://monks.com/articles/craft-behind-commercial-how-tabletop-connects-physics-creativity) on food films | Few things in frame, movement chosen from what the food should feel like | Practice, not evidence; agrees with the commercial row |
+| [Monks](https://monks.com/articles/craft-behind-commercial-how-tabletop-connects-physics-creativity) on food films | Few things in frame, movement chosen from what the food should feel like | Practice, not evidence; agrees with the withdrawn commercial row |
 
 Block, *The Visual Story*, and Pearlman, *Cutting Rhythms*: only a few free lines were visible. No line rests on them.

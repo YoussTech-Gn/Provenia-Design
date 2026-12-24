@@ -426,7 +426,7 @@ Read for any logo work. The delivered SVG belongs to surface `mark`; `mark-audit
 1. **Brief.** Exact name and spelling, script or scripts, audience, three real competitors, where the mark will be used most, and what must not change. Useful when the owner can say it: where the name comes from, marks they dislike, and a tagline that must sit with the mark. Ask only for what blocks the work.
 2. **Name the default first.** Write down the mark most designers would draw for this category (a leaf for ecology, brackets for developer tools, a globe for travel). Leave it, for a reason taken from this product: its material, gesture, place, ritual or history. An unusual look without such a reason is a second default.
 3. **Study the category.** Record what the competitors share. Marks are studied for structure and never copied.
-4. **Write 8 to 10 one-sentence ideas** across at least two mark types that fit (table below). Keep three that differ in idea, not in colour. Each combines at most two devices. A container, a lid, a badge circle, leaves and a pattern each count as one.
+4. **Write 8 to 10 one-sentence ideas** across at least two mark types (wordmark, letterform, symbol, combined, emblem). Keep three that differ in idea, not in colour. Each combines at most two devices. A container, a lid, a badge circle, leaves and a pattern each count as one.
 5. **Swap test.** Put a competitor's name beside the mark. If nothing feels wrong, the idea is not specific enough.
 6. **Glance test**, the default for a new or little-known brand. Someone who sees the mark for two seconds, without a caption, should name at least one thing the brand is or does. Being unusual never excuses being unclear: if the idea needs your sentence to be seen, redraw it or drop it. When the mark joins two things, both must be recognisable on their own, as drawn objects. A thing suggested only by gaps, cuts or cropping usually disappears.
    - **One picture leads.** The largest shape should already say what the brand is about. A second, smaller one may say where it comes from or what makes it different.
@@ -437,20 +437,6 @@ Read for any logo work. The delivered SVG belongs to surface `mark`; `mark-audit
 A new brand never shows its symbol without its name. An app icon comes from the symbol or one letter, never from a shrunken wordmark.
 
 Colour and shape have no universal meanings. Treat a cultural reading as a hypothesis for people from that audience to confirm.
-
-**Mark types.** Leads, not rules; many marks mix them.
-
-| Type | Fits when | Avoid when |
-|---|---|---|
-| Wordmark | The name is short and distinctive, or a parent name stands over many units | The name is long or must live in a small square |
-| Letterform | An app icon or avatar does much of the work | The brand is new and the letter says nothing about it |
-| Symbol | The name is long, or many units share one identity | The brand is new and its name will not stand beside it |
-| Combined | The brand is new: the picture explains, the name identifies | The name is memorable alone; a picture is one more thing to learn |
-| Emblem | It is seen large: signs, packaging, uniforms | It is seen mostly on phones, unless a simpler small version exists |
-
-## Direction checkpoint
-
-Before refining a vector or running `mark-audit`, show three rough one-colour directions across the types that fit. For each: its type and why it fits in one line, its small size, one honest weakness. Recommend one, then stop and wait for the choice. Draw all five types only when the user asks for all five. Go on without waiting only when the user has told you to decide or nobody can answer, and say so.
 
 ## Draw
 
@@ -480,6 +466,10 @@ About four in ten published brand icons fail the 16 px lead, so it is not a faul
 Then do the test of your route on the one-colour symbol alone. For the glance test, look at it at about 120 px. If a fresh helper that has not seen the brief is available, show it only that picture and ask what it sees and what such a company might do. Otherwise write down the first three nouns a stranger would say. If the subject of the brand is not among them, return to the drawing. For an abstract mark, ask the helper to describe it from memory instead, and compare the answer with the drawing. This is an opinion, not evidence.
 
 The tool cannot see accidental readings, similarity to another brand or whether an idea is good. Read the mirrored and blurred rows of the sheet, compare it beside the competitors at equal size, and label the opinion as a reviewer assessment.
+
+## Show and choose
+
+Present the three one-colour directions with one line of reasoning each, their small sizes, one honest weakness each, and a recommendation. If the user asked to choose, wait. If they already authorised the full kit, continue with the recommendation and say so.
 
 ## Kit
 
@@ -671,21 +661,6 @@ It reads page boxes, fonts, image resolution and output intent through Poppler; 
 
 Read for video files and rendered loops. Surface `video`; evidence from `media-audit`. Interface motion stays with `references/motion.md` and Kinetia.
 
-## Genre before script
-
-Name the genre from what the viewer should do or feel, not from the format: a reel can carry any of these. If two fit, choose the one the promise needs.
-
-| Genre | What carries it | Pace | Words on screen | Sound |
-|---|---|---|---|---|
-| Explainer, tech | A change the viewer can see | Beat, then a hold to read | Key words, not the whole narration | Voice, effects on actions |
-| Motivation, essay | One thought, one voice, one turn | Follows the breath; the pause before the turn is a shot | The line itself may be the picture | Voice first, music under it, real silence |
-| Product, food, commercial | The real thing, close: surface, use, result | Few shots, one hero action | Name, one claim, one action | The sound of the thing itself |
-| Documentary, story | A person or place, and what changes | Shots last until they are understood | Names, places, dates | Real voices and the place |
-
-Logo animation and loops have their own sections below. The rules under "Explainers" are for explainers only. Never pass generated or staged pictures off as real footage or as proof of a product.
-
-**Direction checkpoint.** Before rendering, give the promise, the genre and the visual approach in three lines, then wait for a yes. Go on without waiting only when the user has told you to decide or nobody can answer, and say so.
-
 ## Script before pixels
 
 Do not generate or render until this exists and the user has accepted any cost:
@@ -697,7 +672,7 @@ Do not generate or render until this exists and the user has accepted any cost:
 
 Then name the default for the format (logo reveal, floating cards, words popping on every beat) and choose what this product can show that others cannot.
 
-## Explainers: let the motion explain
+## Let the motion explain
 
 An explainer is not an illustrated page with a moving background. Turn the picture off in your mind: if the captions alone tell the whole story, the motion is decoration.
 
@@ -1564,10 +1539,3 @@ Use current primary platform documentation during implementation. These sources 
 | P16 | [Luffarelli, Mukesh and Mahmood, "Let the Logo Do the Talking"](https://sussex.figshare.com/articles/journal_contribution/Let_the_logo_do_the_talking_the_influence_of_logo_descriptiveness_on_brand_equity/23483705) (abstract read) | Glance test for little-known brands; the exceptions in the abstract route | 2026-12-23 |
 | P17 | Interviews with [Chermayeff and Geismar](https://fastcompany.com/90154383/the-secret-to-great-logos-from-the-gurus-of-corporate-branding) and [Haviv](https://logogeek.uk/podcast/sagi-haviv/) | A mark identifies; the memory test in the abstract route. Their book *Identify* was not opened | 2026-12-23 |
 | P18 | Secondary pages on [Bringhurst](https://webtypography.net/2.1.2) and [Müller-Brockmann](https://weandthecolor.com/grid-systems-in-graphic-design-begin-with-one-empty-line-and-this-1981-book-still-proves-it/213921) | Line length; the empty line between grid rows. The books were not opened | 2026-12-23 |
-| P19 | Wheeler, *Designing Brand Identity*: [publisher's excerpt](https://catalogimages.wiley.com/images/db/pdf/9781119984818.excerpt.pdf), pages 48, 49 and 58. The rest of the book was not opened | No fixed rule for choosing a mark type; emblems are the hardest to read when small. Wheeler lists pictorial and abstract marks apart and no "combined" type: the five types here are Provenia's own grouping | 2026-12-23 |
-| P20 | Haviv, ["When to Wordmark?"](https://www.printmag.com/branding-identity-design/when-to-wordmark-2/); [interview with Geismar](https://www.logodesignlove.com/tom-geismar-interview) | A short name starts from a wordmark; a symbol needs a reason, such as a long name or many units | 2026-12-23 |
-| P21 | Bresciani and Del Ponte, ["New brand logo design"](https://ideas.repec.org/a/pal/jobman/v24y2017i5d10.1057_s41262-017-0046-4.html) (2017, abstract read) | Name with picture was rated more attractive than either alone for unknown brands. It disagrees in part with P20 | 2026-12-23 |
-| P22 | Dow et al., ["Prototyping Dynamics"](https://d.ucsd.edu/srk/papers/2011/PrototypingDynamics-CHI2011.pdf) (CHI 2011) | Sharing several designs led to better results than sharing one. 84 people and web banners, not logos | 2026-12-23 |
-| P23 | [Meta-analysis of verbal redundancy](https://rex.libraries.wsu.edu/esploro/outputs/journalArticle/Verbal-Redundancy-in-Multimedia-Learning-Environments/99900601157101842) (57 studies, abstract read) | Key words on screen instead of the whole narration, for explainers. Studies of learning | 2026-12-23 |
-| P24 | [PBS on the Archival Producers Alliance guidelines](https://www.pbs.org/standards/blogs/standards-articles/archival-producers-alliance-develops-guidelines-for-ai-use-in-documentaries) | Tell viewers when documentary material is generated | 2026-12-23 |
-| P25 | [Documentary modes](https://condor.depaul.edu/dtudor/DOCUMENTARY%20MODES.htm), DePaul University course page after Nichols. The book was not opened | A documentary may be carried by witnesses, by observation or by narration. The pace and sound columns of the genre table are DESIGNED | 2026-12-23 |

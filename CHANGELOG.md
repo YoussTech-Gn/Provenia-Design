@@ -9,15 +9,6 @@ The skill file title carries the version; this changelog records each release.
 
 Git history starts on 2026-12-01 with two commits: `dd9ddec` (usage guide) and `6b4e090` (the skill file). No earlier release, and no 3.0 or 3.1 text, is stored in this repository.
 
-## [Unreleased]
-
-Under test in `evals/10`; not released.
-
-### Added
-
-- Logos: when each mark type fits, and a stop for the choice of direction before vectors are refined.
-- Video: a genre is named before the script, and a stop for the direction before rendering. The rules written for explainers apply to explainers only.
-
 ## [5.2.0] - 2026-12-23
 
 Sound files get their own check, and brand sheets treat a colour on light and on dark separately. The guidance for video, logo animation and sound timing stays as in 5.1.0: the new lines lost a blind comparison and were removed (`evals/08`).

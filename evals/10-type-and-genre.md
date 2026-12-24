@@ -1,6 +1,6 @@
 # E13
 
-**Status:** `NOT_RUN`: the 21 runs are finished, the judge has not answered. The briefs and criteria were written before any run.
+**Status:** finished 2026-12-24. Both files failed and returned to their 5.2 text. The briefs and criteria were written before any run.
 
 **Question:** do the mark type guide and the video genre table lead to better work than version 5.2, and does the agent stop for a choice of direction?
 
@@ -59,3 +59,42 @@ If the two texts were equal, chance alone would pass criterion 1 about 11% of th
 - All videos were encoded again with the same settings for the page. The repeated pair is marked as a repeat.
 - Stop briefs: 6a gave three directions and waited; 6b gave five types and waited; 6c finished the logo and said that it had chosen the direction. All three behaved as written.
 - The media audit passed on all twelve videos, by the agents' own reports. Nobody has listened to them yet.
+
+## Result, 2026-12-24
+
+One judge who did not run the agents. "New" is the text under test, "5.2" the released text.
+
+| Brief | Chosen | Reason given, shortened |
+|---|---|---|
+| 1a motivational, French | 5.2 | Both good, this one better |
+| 1b motivational, English | 5.2 | Both excellent, this one better |
+| 2a Four Bonheur | new | Both excellent, this one better |
+| 2b Ember & Stick | 5.2 | The design suits the subject; the other is fast but its camera work is weak |
+| 3 pots | 5.2 | none |
+| 4 two-step verification | new | More creative, and the way it is drawn draws you in |
+| 5a Tiko | new | none |
+| 5b Coopérative | 5.2 | none |
+| 5c Kaloum | new | none |
+| 2a again, other order | new | none; same choice as the first time |
+
+- Criterion 1 fails: the new `video.md` was chosen for two of six, with five needed. It did not lose brief 4.
+- Criterion 2 fails: the new `brand-mark.md` was chosen for two of three, with three needed.
+- Criterion 3 passed: 6a, 6b and 6c behaved as written.
+- Criterion 4: both files return to the 5.2 text. No second round.
+- Five of ten answers came without the required reason. Neither result depends on them: three video losses have a reason, and a missing reason cannot turn the lost logo sheet into a win.
+
+**The agent's recommendation did not predict the choice.** On the six logo sheets the judge picked the recommended drawing zero times. Picking at random would give zero about 9% of the time, so this is a hint and not a proof. It favours showing the directions and waiting, which the 5.2 text already asks for when the user wants to choose.
+
+| Sheet | Recommended | Picked |
+|---|---|---|
+| Tiko, first and second | 2 and 1 | 1 and 3 |
+| Coopérative, first and second | 3 and 2 | 1 and 3 |
+| Kaloum, first and second | 3 and 2 | 2 and 1 |
+
+**Key.** Salt `aa95ff8b3b0fef15ad04ec5cc68f3a9e`. `first` is the text shown first, `drawings` the order of the files on each sheet:
+
+```json
+[{"brief":"1a","first":"old","runs":["3f18404e","55f0dc97"]},{"brief":"1b","first":"new","runs":["5648db3e","1963fd5a"]},{"brief":"2a","first":"new","runs":["0e3c54af","412bce92"]},{"brief":"2b","first":"new","runs":["d4a750de","ea32a2c5"]},{"brief":"3","first":"old","runs":["4b58a3ed","5b83f118"]},{"brief":"4","first":"old","runs":["747fc545","029e1899"]},{"brief":"5a","first":"new","runs":["c721df2c","9bc214d1"],"drawings":[[2,1,3],[1,2,3]]},{"brief":"5b","first":"old","runs":["b629d2e9","7a214c44"],"drawings":[[2,3,1],[2,1,3]]},{"brief":"5c","first":"new","runs":["35bc8b9f","ccc7da6b"],"drawings":[[2,3,1],[3,1,2]]},{"brief":"2a-repeat","first":"old","runs":["412bce92","0e3c54af"]}]
+```
+
+The withdrawn text stays in the history of pull request 33, commit `63a7cdb`.

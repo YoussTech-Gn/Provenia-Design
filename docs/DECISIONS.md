@@ -101,6 +101,6 @@ Unverified: whether Kinetia and Lumeni accept envelopes with the new surface nam
 
 | ID | Decision | Why |
 |---|---|---|
-| V53-5 | Logo and video work stops once for a choice of direction, unless the user has told the agent to decide or nobody can answer (YoussTech) | The owner chooses the idea before it costs work; an unattended run must not hang |
+| V53-5 | The mark type guide, the video genre table and their direction stops are not released; both files keep the 5.2 text | Chosen for two of three logo sheets and two of six videos, below the criteria set before the runs (`evals/10`) |
 | V53-6 | A social reel is not a genre | It is a format that can carry any of them |
-| V53-7 | Each of the two files ships or leaves on its own result in `evals/10`, without a second round (YoussTech) | A second try raises the chance of passing by luck |
+| V53-7 | Each file was to ship or leave on its own result, without a second round (YoussTech) | A second try raises the chance of passing by luck |
