@@ -29,3 +29,16 @@ jobs:
       - run: node tools/build_portable.mjs --check
       - run: node --test "tests/**/*.test.mjs"
       - run: git diff --check
+  # The production-tool detector reads each system's own folders, so it also runs on the real ones.
+  detector:
+    strategy:
+      matrix:
+        os: [windows-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node --test tests/production-tools.test.mjs
+      - run: node skills/provenia/scripts/provenia.mjs doctor

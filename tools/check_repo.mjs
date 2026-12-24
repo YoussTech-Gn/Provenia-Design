@@ -149,6 +149,9 @@ const needs = {
   "visual-craft.md": ["Impeccable by Paul Bakaus (Apache-2.0)", "Anthropic's frontend-design skill (Apache-2.0)"],
 };
 for (const [f, phrases] of Object.entries(needs)) for (const p of phrases) if (!read(join(refs, f)).includes(p)) fail(17, `references/${f} lacks attribution "${p}"`);
+// 19 sample videos and pictures stay small: a normal clone downloads every version of them
+const samples = files.filter((f) => f.startsWith(join(root, "docs/showcase"))).reduce((sum, f) => sum + statSync(f).size, 0) / 1e6;
+if (samples > 32) fail(19, `docs/showcase holds ${samples.toFixed(1)} MB (max 32)`);
 
 if (errors.length) { console.error(errors.join("\n")); console.error(`${errors.length} violation(s)`); process.exit(1); }
 console.log(`ok: ${md.length} markdown files, version ${version}, SKILL.md body ${bodyWords} words, description ${description.length} chars`);

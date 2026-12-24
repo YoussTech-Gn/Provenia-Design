@@ -9,7 +9,7 @@ Commands are listed with the release that ships them. A command that is not pres
 | Command | Purpose | Ships in |
 |---|---|---|
 | `scripts/wcag_contrast.py FG BG` | WCAG contrast ratio of one pair (Python standard library; kept for v3 users, superseded by `contrast`) | 3.3 (available) |
-| `doctor` | Node, browser and device tools; project stack (`stack.kind`, styling system, versions, Expo config, React Native swap inference) | 4.0.0 (available) |
+| `doctor` | Node, browser and device tools; project stack (`stack.kind`, styling system, versions, Expo config, React Native swap inference). Its `production` line names installed tools for 3D, film and finishing; it finds them by their files and starts none of them. `PROVENIA_BLENDER` names a Blender program, or a Python with `bpy`, in an unusual place | 4.0.0 (available); `production` unreleased |
 | `init` | Create `.provenia/` (config, refs, proof ledger, record) from the detected stack. `--surfaces mark,graphic` names file work | 4.0.0 (available) |
 | `ref add` | Register a reference with its SHA-256, pixel size and rights note | 4.0.0 (available) |
 | `contrast` | Contrast of colour pairs; records MEASURED results for exact pairs | 4.0.0 (available) |

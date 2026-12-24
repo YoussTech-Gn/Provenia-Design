@@ -8,7 +8,7 @@ import { stableStringify } from "../../../skills/provenia/scripts/lib/hash.mjs";
 const root = dirname(fileURLToPath(import.meta.url));
 function write(path, value) { mkdirSync(dirname(path), { recursive: true }); writeFileSync(path, typeof value === "string" ? value : stableStringify(value) + "\n"); }
 export function goldenDoctor(project) {
-  const env = collectDoctor(project, { now: new Date("2026-12-12T00:00:00Z"), backend: () => ({ backend: "none" }), mobile: () => ({ adb: null, androidCli: null, agentDevice: null, emulator: null, simctl: null, devices: [] }) });
+  const env = collectDoctor(project, { now: new Date("2026-12-12T00:00:00Z"), backend: () => ({ backend: "none" }), mobile: () => ({ adb: null, androidCli: null, agentDevice: null, emulator: null, simctl: null, devices: [] }), production: () => ({}) });
   // Only host-dependent fields are normalized. The entire detected stack stays intact.
   env.node = env.run.node = "<node>"; env.os = "<os>"; env.target = "<root>";
   return env;
