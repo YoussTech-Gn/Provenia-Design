@@ -21,6 +21,7 @@ export const COMMANDS = {
   "email-audit": "HTML email: client-safe layout, images blocked, size and links",
   "print-audit": "Print PDF: trim, bleed, fonts, image resolution and colour (needs Poppler)",
   "media-audit": "Video: frame, codec, loop, loudness and captions; --audio for a sound file (needs FFmpeg)",
+  scene: "3D scenes through Blender: starter, still, moving draft, full size; and a sheet of the fastest frames of any film",
   critic: "Blind comparison of two renders, judged twice with the order swapped",
   gate: "Decide the delivery state from the proof ledger and run artifacts",
   report: "Write .provenia/report.md",

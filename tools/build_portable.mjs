@@ -10,7 +10,7 @@ const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const skill = join(root, "skills/provenia");
 const out = join(root, "portable/PROVENIA.md");
 export const ORDER = ["foundation", "pipeline", "visual-craft", "motion", "ux-production", "brand-mark", "brand-system",
-  "graphic", "email-print", "video", "sound", "critic", "web", "mobile-rn-expo",
+  "graphic", "email-print", "video", "scene", "sound", "critic", "web", "mobile-rn-expo",
   "mobile-native", "arabic-rtl", "verification", "delivery", "scripts", "integrations", "rule-catalog", "sources"];
 const MAX_WORDS = 26000;
 

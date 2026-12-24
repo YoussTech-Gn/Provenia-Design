@@ -141,3 +141,40 @@ export function contactSheet(file, info, target, safe) {
   const r = run("ffmpeg", ["-v", "error", "-y", "-i", asFile(file), "-map", "0:v:0", "-frames:v", "1", "-vf", `fps=1/${every},scale=${w}:-2${box},tile=6x2:padding=6:color=white`, "-update", "1", asFile(target)]);
   return r.status === 0;
 }
+
+// Numbered PNG frames to one film. VP9 keeps transparency; H.264 plays everywhere.
+export function encodeFrames(folder, target, { fps, first = 1, count, alpha = false, size = null }) {
+  const scale = size && `scale=${size.width}:${size.height}:flags=lanczos`;
+  const codec = alpha ? ["-c:v", "libvpx-vp9", "-pix_fmt", "yuva420p", "-b:v", "0", "-crf", "18", ...(size ? ["-vf", scale] : [])]
+    : ["-c:v", "libx264", "-crf", "15", "-preset", "slow", "-vf", `${size ? `${scale}:` : "scale="}out_color_matrix=bt709:out_range=tv`, "-pix_fmt", "yuv420p", "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709", "-movflags", "+faststart"];
+  const r = run("ffmpeg", ["-v", "error", "-y", "-framerate", String(fps), "-start_number", String(first), "-i", asFile(`${folder}/%04d.png`), "-frames:v", String(count), ...codec, asFile(target)]);
+  return r?.status === 0;
+}
+
+// Which frames show whether movement is well drawn: the start and end, the fastest moments with
+// their neighbours, and even steps between them. `steps[i]` is the change from frame i to i + 1.
+export function telling(steps, limit = 16) {
+  const last = steps.length, chosen = new Map([[0, "edge"], [last, "edge"]]), peaks = [];
+  const order = steps.map((v, i) => [v, i]).sort((a, b) => b[0] - a[0]);
+  for (const [v, i] of order) { if (peaks.length === 3 || v < 0.3) break; if (peaks.every((p) => Math.abs(p - i) > Math.max(3, last / 12))) peaks.push(i); }
+  for (const p of peaks) for (const f of [p - 1, p, p + 1]) if (f >= 0 && f <= last) chosen.set(f, "fast");
+  for (let n = 2; chosen.size < Math.min(limit, last + 1) && n <= last * 2; n++) {
+    const list = [...chosen.keys()].sort((a, b) => a - b); let at = 0;
+    for (let k = 1; k < list.length - 1; k++) if (list[k + 1] - list[k] > list[at + 1] - list[at]) at = k;
+    if (list[at + 1] - list[at] < 2) break;
+    chosen.set(Math.round((list[at] + list[at + 1]) / 2), "between");
+  }
+  return [...chosen].sort((a, b) => a[0] - b[0]).map(([frame, why]) => ({ frame, why }));
+}
+
+// One picture of the telling frames in reading order, fastest moments framed in red.
+export function motionSheet(file, info, target) {
+  const set = frames(file, info, { width: 96, limit: 1800 });
+  if (set.list.length < 2) return null;
+  const picked = telling(set.list.slice(1).map((f, i) => difference(set.list[i], f)));
+  const w = info.width >= info.height ? 400 : 240, n = (f) => `eq(n\\,${f})`, fast = picked.map((p, i) => [p, i]).filter(([p]) => p.why === "fast").map(([, i]) => n(i)).join("+");
+  const columns = info.width >= info.height ? 4 : 8, rows = Math.ceil(picked.length / columns);
+  const mark = fast ? `,drawbox=color=red:t=4:enable='${fast}'` : "";
+  const r = run("ffmpeg", ["-v", "error", "-y", "-i", asFile(file), "-map", "0:v:0", "-frames:v", "1", "-vf", `select='${picked.map((p) => n(p.frame)).join("+")}',setpts=N/25/TB,scale=${w}:-2${mark},tile=${columns}x${rows}:padding=6:color=white`, "-fps_mode", "passthrough", "-update", "1", asFile(target)]);
+  return r.status === 0 ? { frames: picked.map((p) => ({ ...p, frame: p.frame + 1 })) } : null;
+}

@@ -83,4 +83,4 @@ Results depend on the assistant and its tools. Verification supports human revie
 
 Found a problem? [Open a bug report](https://github.com/YoussTech-Gn/Provenia/issues/new?template=bug_report.yml) with the assistant you used, what you expected, and the checks that ran. To propose a change, read [Contributing](CONTRIBUTING.md).
 
-[MIT license](LICENSE). Copyright (c) 2026 YoussTech.
+[MIT license](LICENSE). Copyright (c) 2026 YoussTech. The Blender scripts in `skills/provenia/blender/` are GPL-3.0-or-later, because Blender requires it for published scripts that use its API; what you render is yours.

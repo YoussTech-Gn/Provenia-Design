@@ -9,6 +9,7 @@ import { stableStringify } from "../lib/hash.mjs";
 import { loadSchema, validate } from "../lib/schema.mjs";
 import { resolveBackend } from "../lib/browser.mjs";
 import { detectStack } from "../lib/stack.mjs";
+import { findBlender } from "../lib/blender.mjs";
 import { detectMobileTools, executable, runTool } from "../lib/mobile-tools.mjs";
 
 function writable(root) {
@@ -54,6 +55,8 @@ export async function main(argv) {
     const { stack, mobileTools } = env;
     process.stdout.write(`node: ${env.node} · ${env.os}\nweb: ${env.web.backend} · ${env.web.reason}\ninstall: ${env.web.install}\nwritable .provenia: ${env.writable}\n`);
     process.stdout.write(`stack: ${stack.kind}${stack.expo ? ` SDK ${stack.expo.sdk}` : ""}${stack.rn ? ` · react-native ${stack.rn.version}` : ""} · ${stack.styling.system}${stack.styling.major ? ` ${stack.styling.major}` : ""}${stack.styling.engine ? ` (engine ${stack.styling.engine})` : ""}${stack.rn ? ` · swapInRtl ${stack.rn.swapInRtl} (inferred)` : ""}\n`);
+    const blender = findBlender();
+    process.stdout.write(`3D scenes: ${blender ? `${blender.kind} · ${blender.path}` : "no Blender found (optional; see references/scene.md)"}\n`);
     for (const finding of stack.compat) process.stdout.write(`warn: ${finding.id} (${finding.certainty}) · ${finding.detail}\n`);
     process.stdout.write(`android: ${mobileTools.devices.length} devices (${mobileTools.devices.map((d) => `${d.model ?? d.serial} ${d.kind ?? d.state}${d.apiLevel ? ` API ${d.apiLevel}` : ""}`).join(", ")})\n`);
   }

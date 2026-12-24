@@ -29,6 +29,7 @@ Commands are listed with the release that ships them. A command that is not pres
 | `print-audit <pdf> --trim <WxH mm>` | Page boxes, fonts, image ppi, output intent. `--bleed`, `--min-ppi`. Needs Poppler | 5.0 (available) |
 | `media-audit <video>` | Format, frame, captions, black and still parts, loudness, true peak, sound lost in mono or on a phone speaker, loop seam, alpha. `--size`, `--aspect` or `--preset`; `--captions <file> --lang <code>` or `--no-speech`; `--loop`; `--alpha`. Needs FFmpeg | 5.0 (available) |
 | `media-audit <sound> --audio` | A sound file without a picture, of any length: decoding, silence, true peak, clicks at the start and end, sound lost in mono or on a phone speaker. Needs FFmpeg | 5.2 (available) |
+| `scene new`, `scene still`, `scene draft`, `scene final`, `scene sheet` | 3D scenes through Blender or the `bpy` package: a starter to rebuild, single pictures, a small moving draft, the full size, and a sheet of a film's fastest frames. `--at`, `--frames`, `--side`, `--samples`, `--minutes`, `--alpha`, `--cpu`, `--blend`. Writes to `.provenia/scene/`; gives the gate no evidence. Without Blender: exit 3 | next |
 | `critic prepare`, `critic judge` | Blind side-by-side packs with swapped order; records leads only | 5.0 (available) |
 | `render --target android` | Native evidence through `adb` with settings restored. Exercised on a physical API 37 phone and covered by synthetic adb tests. | 4.1 (available) |
 

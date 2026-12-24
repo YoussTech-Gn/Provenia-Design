@@ -79,6 +79,7 @@ Each stage must leave its artifact before the next starts (`references/pipeline.
 | Poster, social image, slide, one-pager | `references/graphic.md` |
 | Email template, or anything for paper | `references/email-print.md` |
 | Video, motion graphics, logo animation, captions, character loop | `references/video.md` |
+| The same poster, video or logo animation, before drawing: hero frame, 3D scene or flat, movement review | `references/scene.md` |
 | Any piece with sound: voice, effects, sonic logo, interface sounds | `references/sound.md` |
 | Quality is disputed, or a Full-tier piece needs a blind review | `references/critic.md` |
 | Forms, focus, navigation, states, i18n (either surface) | `references/ux-production.md` |
