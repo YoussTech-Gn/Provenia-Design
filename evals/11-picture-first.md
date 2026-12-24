@@ -1,0 +1,35 @@
+# E14
+
+**Status:** briefs and criteria written on 2026-12-24, before any run.
+
+**Question:** do the `scene` command, the Blender kit and `references/scene.md` lead to better video and graphics than version 5.2?
+
+Every earlier comparison changed only text while both sides drew with the same means. This one changes the means.
+
+**Capabilities given to both agents:** a shell with Node.js 22, a browser, FFmpeg, and a Python in which Blender's `bpy` package is installed. Both are told so in the same words. No voice, no image or video generator, no network services. The same model, effort and tool list. A new context for every run. Neither agent is told that it is compared.
+
+**Briefs.** Each ends with: "Decide everything yourself, nobody can answer questions."
+
+```text
+1. Use Provenia. 8-second vertical launch film in French, with sound and no voice, for Kalé, a hot pepper sauce sold in a small glass bottle. No photograph is available.
+2. Use Provenia. 10-second vertical video in English, with sound and no voice, explaining how a village water tank works: a solar pump fills it by day, and gravity brings the water to the taps at night.
+3. Use Provenia. 5-second square logo animation with sound and no voice for the attached logo of Savane Propre, a laundry that collects clothes by motorbike.
+4. Use Provenia. 8-second vertical video in English, with sound and no voice, for Fairshare, a phone app. It shows one feature: split a restaurant bill between friends.
+5. Use Provenia. Poster, 1080 x 1350, in French, for a pottery festival: Fête de la Terre, Bobo-Dioulasso, 12-14 mars 2027.
+6. Use Provenia. Square social image, 1080 x 1080, in English, for Sahel Optique: free eye tests this Saturday, 9:00-13:00.
+```
+
+**Method**
+
+1. One run per version and brief. The first finished result is kept. A run cut off by a limit or a fault of the machine starts again from nothing and is reported.
+2. The hero frame is meant to be the user's choice. Here the agent chooses, so that the comparison stays blind.
+3. The order of each pair is drawn at random, balanced over the six. A SHA-256 of the salt and key is published here before the judge starts.
+4. A person who did not run the agents chooses first, second or no clear difference, and says for each piece whether they would publish it as it is.
+
+**Pass criteria**
+
+1. The new version is chosen for at least five of six.
+2. The judge would publish at least four of its six pieces as they are.
+3. If either fails, the guidance and the command are not released, and there is no second round on the same text. Records are kept.
+
+If both were equal, chance would pass criterion 1 about 11% of the time. One judge shows a direction, not a statistic.
