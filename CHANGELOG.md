@@ -9,6 +9,10 @@ The skill file title carries the version; this changelog records each release.
 
 Git history starts on 2026-12-01 with two commits: `dd9ddec` (usage guide) and `6b4e090` (the skill file). No earlier release, and no 3.0 or 3.1 text, is stored in this repository.
 
+## [Unreleased]
+
+- README: installation comes first, followed by a grid of 36 sample videos and logo animations. The files and photo credits are in `docs/showcase/` and stay out of the source archives, so the install download does not grow.
+
 ## [5.2.0] - 2026-12-23
 
 Sound files get their own check, and brand sheets treat a colour on light and on dark separately. The guidance for video, logo animation and sound timing stays as in 5.1.0: the new lines lost a blind comparison and were removed (`evals/08`).
