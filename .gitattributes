@@ -1,2 +1,6 @@
 * text=auto eol=lf
 *.png binary
+*.webp binary
+*.mp4 binary
+# Sample videos stay out of the source archives that install.sh downloads.
+/docs/showcase export-ignore
