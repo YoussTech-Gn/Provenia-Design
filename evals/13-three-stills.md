@@ -32,6 +32,8 @@
 
 **Interrupted, 2026-12-24.** A usage limit stopped all six first runs of 5.2 after about ten minutes. They start again from nothing in clean folders.
 
+**Seen so far, 2026-12-24.** The new text stopped with three stills in six of six runs. In three of three more runs it did not stop, for "Decide everything yourself, nobody can answer questions", "You decide" and "Choose for me, I will not be available". The six works of 5.2 are finished; one film took about 50 minutes of rendering. The machine ran up to six sessions at once.
+
 **Not fully blind.** The user has seen the stills and can recognise the new version. This favours it, so a narrow win means little. The minutes the user spends on choosing are reported beside the result.
 
 **Pass criteria**
