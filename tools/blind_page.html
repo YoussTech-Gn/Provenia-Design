@@ -1,0 +1,42 @@
+<!DOCTYPE html><html lang="{{lang}}" dir="{{dir}}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{{title}}</title>
+<meta name="claude:search" content="Blind design comparison: pairs of videos or pictures made from the same request. The viewer picks one per pair, says whether each could be published, writes a reason and copies the answers.">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#141414);--ink:light-dark(#111,#f2f2f2);--soft:light-dark(#ececec,#262626);--dim:light-dark(#555,#b5b5b5);--err:light-dark(#b00020,#ff9a9a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 "IBM Plex Sans Arabic",sans-serif;overflow-x:clip}
+header,section,footer{max-width:1100px;margin:auto;padding:28px 16px}h1{font-size:clamp(32px,5vw,48px);line-height:1.2;margin:0 0 8px}h2{font-size:26px;line-height:1.35;margin:0}p{margin:4px 0 16px;max-width:65ch;color:var(--dim)}
+section{border-top:1px solid var(--soft)}.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}figure{margin:0}figcaption{font-weight:700;font-size:20px;margin-bottom:8px}
+video{display:block;width:100%;max-width:400px;height:auto;max-height:80vh;background:#000;margin:auto}.pair img{display:block;width:100%;height:auto}
+fieldset{border:0;padding:0;margin:16px 0 0}legend{padding:0;margin-bottom:8px;font-weight:600}.row{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:10px}
+.c{position:relative;display:grid;place-items:center;min-height:52px;border:2px solid var(--ink);font-weight:600;cursor:pointer;text-align:center;padding:4px}.c input{position:absolute;opacity:0}.c:has(:checked){background:var(--ink);color:var(--bg)}
+label:has(:focus-visible),button:focus-visible{outline:3px solid #2b7fff;outline-offset:3px}.why{display:block;margin-top:14px;font-weight:600}
+input[type=text],textarea{display:block;width:100%;font:inherit;font-size:16px;font-weight:400;margin-top:6px;padding:10px 12px;border:1px solid var(--dim);background:var(--bg);color:var(--ink)}
+.miss{color:var(--err);margin:8px 0 0;min-height:1.65em}button{font:inherit;font-weight:700;min-height:52px;padding:0 28px;border:0;background:var(--ink);color:var(--bg);cursor:pointer;margin:8px 0 12px}button:disabled{background:var(--soft);color:var(--dim);cursor:not-allowed}
+@media(max-width:600px){.pair{grid-template-columns:1fr;gap:28px}}
+</style></head><body>
+<header><h1 id="t"></h1><p id="l"></p></header><main id="m"></main>
+<footer><h2 id="n" aria-live="polite"></h2><p id="h"></p><button id="copy" type="button" disabled></button><textarea id="out" rows="10" readonly hidden></textarea></footer>
+<script type="application/json" id="data">{{data}}</script>
+<script>{
+const $=i=>document.getElementById(i),D=JSON.parse($('data').textContent),KEY='blind-'+D.store;
+const W={ar:{L:['أ','ب'],C:['أ أفضل','ب أفضل','لا فرق واضح'],P:['نعم','لا'],pub:k=>`هل تنشر ${k} كما هو؟`,best:'أيهما أفضل؟',why:'السبب في جملة واحدة',left:'بقي: ',bits:['الاختيار','نشر أ','نشر ب','السبب'],done:'اكتملت إجاباتك',some:(a,b)=>`اكتمل ${a} من ${b}`,help:'يعمل زر النسخ بعد إكمال كل الأزواج مع السبب. انسخ الإجابات وألصقها في المحادثة. إجاباتك محفوظة في هذا المتصفح فقط.',copy:'نسخ الإجابات',copied:'نُسخت',manual:'حدّد النص وانسخه',code:'الرمز',sep:'، '},
+en:{L:['A','B'],C:['A is better','B is better','No clear difference'],P:['Yes','No'],pub:k=>`Would you publish ${k} as it is?`,best:'Which one is better?',why:'The reason, in one sentence',left:'Missing: ',bits:['the choice','publish A','publish B','the reason'],done:'All answers are in',some:(a,b)=>`${a} of ${b} done`,help:'The copy button works once every pair has a choice and a reason. Copy the answers and paste them in the chat. They are kept in this browser only.',copy:'Copy the answers',copied:'Copied',manual:'Select the text and copy it',code:'Code',sep:', '}}[D.lang];
+let s={};try{s=JSON.parse(localStorage[KEY]||'{}')}catch{}
+const el=(tag,props={},...kids)=>{const e=Object.assign(document.createElement(tag),props);e.append(...kids);return e};
+const radios=(name,options)=>el('div',{className:'row'},...options.map((o,k)=>el('label',{className:'c'},el('input',{type:'radio',name,id:name+'-'+k,value:k}),o)));
+const field=(title,name,options)=>el('fieldset',{},el('legend',{textContent:title}),radios(name,options));
+const words=i=>(s['w'+i]||'').trim(),miss=i=>[s['q'+i]==null,s['p'+i+'0']==null,s['p'+i+'1']==null,words(i).length<8].flatMap((gone,k)=>gone?[W.bits[k]]:[]);
+$('t').textContent=D.title;$('l').textContent=D.lead;$('h').textContent=W.help;$('copy').textContent=W.copy;$('out').ariaLabel=W.code;
+D.pairs.forEach((d,i)=>$('m').append(el('section',{},el('h2',{textContent:`${i+1}. ${d.title}`}),el('p',{textContent:d.note}),
+ el('div',{className:'pair'},...d.files.map((f,k)=>el('figure',{},el('figcaption',{textContent:W.L[k]}),d.kind=='video'?el('video',{controls:true,playsInline:true,preload:'none',poster:f+'.jpg',src:f+'.mp4',ariaLabel:W.L[k]}):el('a',{href:f+'.png',target:'_blank'},el('img',{src:f+'.png',alt:W.L[k]})),field(W.pub(W.L[k]),'p'+i+k,W.P)))),
+ field(W.best,'q'+i,W.C),el('label',{className:'why'},W.why,el('input',{type:'text',id:'w'+i,autocomplete:'off'})),el('p',{className:'miss',id:'e'+i}))));
+function text(){let n=0;D.pairs.forEach((d,i)=>{const m=miss(i);if(!m.length)n++;$('e'+i).textContent=m.length&&m.length<4?W.left+m.join(W.sep):''});
+ const all=n==D.pairs.length;$('n').textContent=all?W.done:W.some(n,D.pairs.length);$('copy').disabled=!all;$('out').hidden=!all;
+ $('out').value=all?D.pairs.map((d,i)=>`${i+1}. ${d.title}: ${W.C[s['q'+i]]}. ${words(i)}`).join('\n')+`\n${W.code}: `+D.pairs.map((d,i)=>`${i+1}${'AB='[s['q'+i]]}${1-s['p'+i+'0']}${1-s['p'+i+'1']}`).join(' '):''}
+function show(){for(const k in s){if(k[0]=='w'){if($(k))$(k).value=s[k]}else{const r=$(k+'-'+s[k]);if(r)r.checked=true}}text()}
+document.addEventListener('input',e=>{const t=e.target;if(t.type=='radio')s[t.name]=t.value;else if(/^w\d/.test(t.id))s[t.id]=t.value;else return;try{localStorage[KEY]=JSON.stringify(s)}catch{}text()});
+document.addEventListener('play',e=>document.querySelectorAll('video').forEach(v=>v!=e.target&&v.pause()),true);
+$('copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText($('out').value);$('copy').textContent=W.copied}catch{$('out').select();$('copy').textContent=W.manual}});
+const h=window.claude?.hot;h?.snapshot?.(()=>s);if(h?.ready)h.ready(d=>{s={...s,...d};show()});else show();
+}</script></body></html>

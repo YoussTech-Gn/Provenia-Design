@@ -111,3 +111,11 @@ Unverified: whether Kinetia and Lumeni accept envelopes with the new surface nam
 |---|---|---|
 | V53-8 | The `scene` command, the Blender kit and `scene.md` are not released; version 5.2.0 stays as it is | Chosen for four of six briefs, with five needed by the criteria set before the runs (`evals/11`) |
 | V53-9 | No second round on the same text | Set before the runs. A second try raises the chance of passing by luck |
+
+## Tool discovery (2026-12-24)
+
+| ID | Decision | Why |
+|---|---|---|
+| V53-10 | `doctor` names installed production tools; `SKILL.md` gets no line about it | Four of four sessions with 5.2 used Blender without being told (`evals/12`), so a line would cost words without proof |
+| V53-11 | A tool counts only when its program file is found; nothing is started | An uninstalled program leaves its folder behind, and starting a large program to ask its version is slow and visible |
+| V53-12 | After Effects stays a name in the `doctor` line, without a scripted route in `integrations.md` | On a real Windows PC `aerender` rendered three of three, but opening the program to build the project showed a System Compatibility Report each time, before the script could suppress dialogs |

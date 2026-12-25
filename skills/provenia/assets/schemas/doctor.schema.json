@@ -288,6 +288,139 @@
         }
       }
     },
+    "productionTools": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "blender": {
+          "type": "object",
+          "required": [
+            "path"
+          ],
+          "properties": {
+            "path": {
+              "type": "string"
+            },
+            "version": {
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          },
+          "additionalProperties": false
+        },
+        "bpy": {
+          "type": "object",
+          "required": [
+            "python"
+          ],
+          "properties": {
+            "python": {
+              "type": "string"
+            },
+            "version": {
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          },
+          "additionalProperties": false
+        },
+        "afterEffects": {
+          "type": "object",
+          "required": [
+            "path",
+            "aerender"
+          ],
+          "properties": {
+            "path": {
+              "type": "string"
+            },
+            "aerender": {
+              "type": "string"
+            },
+            "version": {
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          },
+          "additionalProperties": false
+        },
+        "resolve": {
+          "type": "object",
+          "required": [
+            "path",
+            "edition"
+          ],
+          "properties": {
+            "path": {
+              "type": "string"
+            },
+            "edition": {
+              "enum": [
+                "unknown"
+              ]
+            }
+          },
+          "additionalProperties": false
+        },
+        "ffmpeg": {
+          "type": "object",
+          "required": [
+            "path"
+          ],
+          "properties": {
+            "path": {
+              "type": "string"
+            }
+          },
+          "additionalProperties": false
+        },
+        "manim": {
+          "type": "object",
+          "required": [
+            "path"
+          ],
+          "properties": {
+            "path": {
+              "type": "string"
+            }
+          },
+          "additionalProperties": false
+        },
+        "hyperframes": {
+          "type": "object",
+          "required": [
+            "version"
+          ],
+          "properties": {
+            "version": {
+              "type": "string"
+            }
+          },
+          "additionalProperties": false
+        },
+        "remotion": {
+          "type": "object",
+          "required": [
+            "version"
+          ],
+          "properties": {
+            "version": {
+              "type": "string"
+            }
+          },
+          "additionalProperties": false
+        },
+        "problem": {
+          "type": "string"
+        }
+      }
+    },
     "writable": {
       "type": "boolean"
     },

@@ -10,13 +10,14 @@ import { loadSchema, validate } from "../lib/schema.mjs";
 import { resolveBackend } from "../lib/browser.mjs";
 import { detectStack } from "../lib/stack.mjs";
 import { detectMobileTools, executable, runTool } from "../lib/mobile-tools.mjs";
+import { detectProductionTools, productionLine } from "../lib/production-tools.mjs";
 
 function writable(root) {
   let path = join(root, ".provenia");
   while (!existsSync(path) && dirname(path) !== path) path = dirname(path);
   try { accessSync(path, constants.W_OK); return true; } catch { return false; }
 }
-export function collectDoctor(root, { argv = [], backend = resolveBackend, mobile = detectMobileTools, now, online = false, serial, probe = false, run = runTool } = {}) {
+export function collectDoctor(root, { argv = [], backend = resolveBackend, mobile = detectMobileTools, production = detectProductionTools, now, online = false, serial, probe = false, run = runTool } = {}) {
   const stack = detectStack(root), resolution = backend("auto", { cwd: root });
   if (online) {
     const npm = executable("npm");
@@ -34,9 +35,10 @@ export function collectDoctor(root, { argv = [], backend = resolveBackend, mobil
   }
   const web = { backend: resolution.backend, chromePath: resolution.executablePath ?? null, playwright: playwrightVersion,
     reason: resolution.backend === "none" ? "No existing browser backend resolved." : "Resolved only; no browser launched.", install: "npm install --save-dev playwright && npx playwright install chromium" };
+  const productionTools = production({ root });
   const env = createEnvelope({ tool: "doctor", target: root, argv, now, backend: web.backend,
     limits: ["Stack detection reads files; JavaScript/TypeScript configuration is not executed.", "swapInRtl is a source-code inference; native runtime behavior was not measured.", "No browser, emulator or app was launched; no tools were installed."],
-    extra: { node: process.versions.node, os: process.platform, web, stack, mobileTools: mobile({ serial, probe }), writable: writable(root) } });
+    extra: { node: process.versions.node, os: process.platform, web, stack, mobileTools: mobile({ serial, probe }), ...(Object.keys(productionTools).length ? { productionTools } : {}), writable: writable(root) } });
   if (probe) env.limits.push("Device probing checks read-only tool availability only. Runtime RTL swap, testID mapping and safe-area insets need an instrumented app and remain unknown.");
   const errors = validate(env, loadSchema("doctor"));
   if (errors.length) throw new Error(`invalid doctor envelope: ${errors.join("; ")}`);
@@ -51,9 +53,10 @@ export async function main(argv) {
   writeEnvelope(env, { out: flags.out, root, file: "doctor.json" });
   if (flags.json) process.stdout.write(stableStringify(env) + "\n");
   else if (!flags.quiet) {
-    const { stack, mobileTools } = env;
+    const { stack, mobileTools } = env, made = productionLine(env.productionTools ?? {});
     process.stdout.write(`node: ${env.node} · ${env.os}\nweb: ${env.web.backend} · ${env.web.reason}\ninstall: ${env.web.install}\nwritable .provenia: ${env.writable}\n`);
     process.stdout.write(`stack: ${stack.kind}${stack.expo ? ` SDK ${stack.expo.sdk}` : ""}${stack.rn ? ` · react-native ${stack.rn.version}` : ""} · ${stack.styling.system}${stack.styling.major ? ` ${stack.styling.major}` : ""}${stack.styling.engine ? ` (engine ${stack.styling.engine})` : ""}${stack.rn ? ` · swapInRtl ${stack.rn.swapInRtl} (inferred)` : ""}\n`);
+    if (made) process.stdout.write(`${made}\n`);
     for (const finding of stack.compat) process.stdout.write(`warn: ${finding.id} (${finding.certainty}) · ${finding.detail}\n`);
     process.stdout.write(`android: ${mobileTools.devices.length} devices (${mobileTools.devices.map((d) => `${d.model ?? d.serial} ${d.kind ?? d.state}${d.apiLevel ? ` API ${d.apiLevel}` : ""}`).join(", ")})\n`);
   }

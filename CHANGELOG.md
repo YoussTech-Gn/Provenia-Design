@@ -11,6 +11,8 @@ Git history starts on 2026-12-01 with two commits: `dd9ddec` (usage guide) and `
 
 ## [Unreleased]
 
+- `doctor` prints a `production` line, and `productionTools` in its JSON, when it finds Blender, the `bpy` package, After Effects, DaVinci Resolve, FFmpeg, Manim, HyperFrames or Remotion on Windows, macOS or Linux. It reads files only and starts no program. Without such a tool the output is unchanged.
+- Repository: `tools/blind_eval.mjs` seals and opens a blind comparison, and `check_repo.mjs` limits `docs/showcase/` to 32 MB.
 - Links, the installer and the skill's `homepage` use the repository's current name, `Provenia-Design`. The old name only worked through GitHub's redirect. `CONTRIBUTING.md` shows how to clone without the sample videos.
 - README: opens with everything Provenia makes (sites, apps, UX reviews, design systems, logos, graphics, email, print, video, sound), each with a request to copy, and shows sample logos, posters, brand sheets and an email beside the videos. `llms.txt`, `CITATION.cff` and the sharing drafts say the same.
 - README: installation comes first, followed by a grid of 36 sample videos and logo animations. The files and photo credits are in `docs/showcase/` and stay out of the source archives, so the install download does not grow.
