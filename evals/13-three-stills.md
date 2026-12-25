@@ -30,7 +30,9 @@
 5. The user chooses, says for each piece whether they would publish it as it is, and gives a reason in one sentence.
 6. Three more runs with the new text check the exception: with "Decide everything yourself" the agent must not stop.
 
-**Interrupted, 2026-12-24.** A usage limit stopped all six first runs of 5.2 after about ten minutes. They start again from nothing in clean folders.
+**Interrupted, 2026-12-24.** A usage limit stopped all six first runs of 5.2 after about ten minutes. They start again from nothing in clean folders. On 2026-12-25 a limit also stopped the finishing runs of briefs 1 to 3 after about 25 minutes. They start again from the folders as they were when the user chose.
+
+**Chosen by the user:** still 2 for brief 1, 3 for brief 2, 3 for brief 3, 2 for brief 4, 1 for brief 5, 2 for brief 6. No remarks.
 
 **Seen so far, 2026-12-24.** The new text stopped with three stills in six of six runs. In three of three more runs it did not stop, for "Decide everything yourself, nobody can answer questions", "You decide" and "Choose for me, I will not be available". The six works of 5.2 are finished; one film took about 50 minutes of rendering. The machine ran up to six sessions at once.
 
