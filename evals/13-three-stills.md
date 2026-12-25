@@ -1,6 +1,6 @@
 # E16
 
-**Status:** running. The briefs and criteria were written before any run.
+**Status:** waiting for the judge. The briefs and criteria were written before any run.
 
 **Question:** is the finished work better when the user first chooses between three stills?
 
@@ -35,6 +35,10 @@
 **Chosen by the user:** still 2 for brief 1, 3 for brief 2, 3 for brief 3, 2 for brief 4, 1 for brief 5, 2 for brief 6. No remarks.
 
 **Seen so far, 2026-12-24.** The new text stopped with three stills in six of six runs. In three of three more runs it did not stop, for "Decide everything yourself, nobody can answer questions", "You decide" and "Choose for me, I will not be available". The six works of 5.2 are finished; one film took about 50 minutes of rendering. The machine ran up to six sessions at once.
+
+**Finished, 2026-12-25.** All twelve works are done. The new film of brief 1 took about an hour of rendering, over the 40 minutes. For the page every film was encoded again with the same settings.
+
+**Key, sealed before the judge started:** the SHA-256 of the salt, a line feed and the key as compact JSON is `b48de71ae6088c1deb2da4cbf6dc16f073a6178d3a9d1bb07bb4d44f19848550`.
 
 **Not fully blind.** The user has seen the stills and can recognise the new version. This favours it, so a narrow win means little. The minutes the user spends on choosing are reported beside the result.
 
