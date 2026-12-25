@@ -18,6 +18,7 @@ export function buildPlugin(out) {
   const manifest = { name, displayName, version: version(), ...rest };
   writeFileSync(join(out, ".claude-plugin/plugin.json"), JSON.stringify(manifest, null, 2) + "\n");
   cpSync(join(root, "plugin/README.md"), join(out, "README.md"));
+  cpSync(join(root, "plugin/icon.png"), join(out, ".claude-plugin/icon.png")); // drawn from icon.svg
   cpSync(join(root, "LICENSE"), join(out, "LICENSE"));
   cpSync(join(root, "docs/WEB_RENDER.md"), join(out, "docs/WEB_RENDER.md")); // references/scripts.md links to it
   cpSync(join(root, "skills/provenia"), join(out, "skills/provenia"), { recursive: true });
