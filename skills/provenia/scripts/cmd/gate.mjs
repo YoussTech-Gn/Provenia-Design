@@ -10,7 +10,7 @@ import { spawnSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
 import { parseArgs, UsageError } from "../lib/args.mjs";
 import { loadProject, counted } from "../lib/project.mjs";
-import { evaluate } from "../lib/gate.mjs";
+import { evaluate, DETERMINISTIC } from "../lib/gate.mjs";
 import { GATE_EXIT, VERSION, SCHEMA_VERSION } from "../lib/envelope.mjs";
 import { sha256, stableStringify } from "../lib/hash.mjs";
 import { addNativeChecks } from "../lib/render/native-evidence.mjs";
@@ -63,6 +63,15 @@ export function gateLine(result) {
   return line;
 }
 
+// run.argv comes from a JSON file inside the project, so anyone who can edit the project can write it.
+// Replay only the producer the envelope names, and never a form of it that writes where the arguments say.
+function replayable(tool, cmd, rest) {
+  if (!DETERMINISTIC.includes(tool) || tool !== `provenia ${cmd}` || !rest.every((a) => typeof a === "string")) return false;
+  if (rest.includes("--") || rest.some((a) => a === "--write-baseline" || a.startsWith("--write-baseline="))) return false;
+  if (cmd !== "tokens") return true;
+  return rest.find((a) => a === "check" || a === "css") === "check" && !rest.some((a) => a === "--write" || a.startsWith("--write="));
+}
+
 // Re-run a deterministic producer from its recorded argv and compare measurements and checks.
 export function makeReverifier(project) {
   return (entry) => {
@@ -75,7 +84,9 @@ export function makeReverifier(project) {
       const same = stableStringify(again.checks) === stableStringify(entry.env.checks) && !entry.env.measurements.length;
       return { status: same ? "same" : "different" };
     }
-    const [cmd, ...rest] = entry.env.run?.argv ?? [];
+    const argv = entry.env.run?.argv;
+    const [cmd, ...rest] = Array.isArray(argv) ? argv : [];
+    if (!replayable(entry.env.tool, cmd, rest)) return { status: "unavailable", reason: "the recorded command is not a read-only run of this producer" };
     if (!existsSync(join(fileURLToPath(new URL("..", import.meta.url)), "cmd", `${cmd}.mjs`))) return { status: "unavailable", reason: `${cmd} not in this build` };
     const out = join(mkdtempSync(join(tmpdir(), "provenia-reverify-")), "out.json");
     const args = [];

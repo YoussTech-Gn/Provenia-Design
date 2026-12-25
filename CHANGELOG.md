@@ -11,6 +11,7 @@ Git history starts on 2026-12-01 with two commits: `dd9ddec` (usage guide) and `
 
 ## [Unreleased]
 
+- Security: `gate --reverify` replays only the read-only command of the producer a run names. Before, an edited file under `.provenia/runs/` could make it write anywhere the user can write.
 - Provenia can be packaged as a Claude plugin. A `plugin` branch, built from the skill at each new version, is the copy to submit to Anthropic's plugin directory. The skill itself is unchanged.
 - Links, the installer and the skill's `homepage` use the repository's current name, `Provenia-Design`. The old name only worked through GitHub's redirect. `CONTRIBUTING.md` shows how to clone without the sample videos.
 - README: opens with everything Provenia makes (sites, apps, UX reviews, design systems, logos, graphics, email, print, video, sound), each with a request to copy, and shows sample logos, posters, brand sheets and an email beside the videos. `llms.txt`, `CITATION.cff` and the sharing drafts say the same.
