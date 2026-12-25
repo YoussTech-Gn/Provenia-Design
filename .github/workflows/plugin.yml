@@ -39,7 +39,8 @@ jobs:
           fi
           # Skill changes wait for a new version.
           if [ "${published:-}" = "$version" ]; then
-            git rm -r -q --cached skills && git read-tree --prefix=skills/ FETCH_HEAD:skills
+            git rm -r -f -q --cached skills
+            git read-tree --prefix=skills/ FETCH_HEAD:skills
             tree=$(git write-tree)
           fi
           commit=$(git commit-tree "$tree" "${parent[@]}" -m "Provenia $version from ${GITHUB_SHA::7}")
