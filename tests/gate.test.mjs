@@ -1,7 +1,7 @@
 // Gate rules G1–G20 (references/verification.md) against generated, SYNTHETIC fixture projects.
 import { test, before } from "node:test";
 import assert from "node:assert/strict";
-import { mkdtempSync, mkdirSync, readFileSync, writeFileSync, rmSync } from "node:fs";
+import { mkdtempSync, mkdirSync, readFileSync, writeFileSync, rmSync, cpSync, existsSync } from "node:fs";
 import { dirname } from "node:path";
 import { join } from "node:path";
 import { tmpdir } from "node:os";
@@ -219,4 +219,22 @@ test("P0-3: G6 reads object tokens by ledger id and names both ids in the fix", 
   edit("verified", ".provenia/runs/l1/lint.json", (e) => { e.inventory.tokens.forEach((t) => delete t.ledgerId); return e; });
   assert.equal(gate("verified").status, 0);
   makeProjects(dir);
+});
+
+test("--reverify never replays a recorded command that writes, or that is not the envelope's own producer", () => {
+  const root = mkdtempSync(join(tmpdir(), "prov-replay-"));
+  const project = join(root, "project");
+  makeProjects(dir);
+  cpSync(join(dir, "verified"), project, { recursive: true });
+  put(join(project, "t.tokens.json"), { color: { $type: "color", a: { $value: { colorSpace: "srgb", components: [0, 0, 0] } } } });
+  const target = join(root, "outside.txt");
+  const forged = [
+    ["provenia contrast", ["tokens", "css", "t.tokens.json", "--write", target]],
+    ["provenia tokens", ["tokens", "css", "t.tokens.json", `--write=${target}`]],
+    ["provenia lint", ["lint", "--write-baseline", "--baseline", target]],
+  ];
+  forged.forEach(([tool, argv], i) => put(join(project, `.provenia/runs/forged${i}/x.json`), { tool, checks: [], measurements: [], run: { id: `forged${i}`, argv, inputs: [] } }));
+  const r = spawnSync(process.execPath, [cli, "gate", "--root", project, "--reverify"], { encoding: "utf8" });
+  assert.equal(existsSync(target), false);
+  assert.match(r.stdout, /not re-verified \(the recorded command is not a read-only run/);
 });
