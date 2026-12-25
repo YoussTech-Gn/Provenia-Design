@@ -32,7 +32,8 @@ When editing the skill, treat the workflow as the artifact being maintained; exe
 | `skills/provenia/assets/rules/rules.json` | Lint rule catalog (source of `rule-catalog.md`) |
 | `skills/provenia/assets/data/*.json` | Verified platform facts (`nativewind-support.json`) and mobile tells |
 | `portable/PROVENIA.md` | Generated single-file build; never edit by hand |
-| `tools/` | `check_repo.mjs` (all repository checks), `build_portable.mjs`, `gen_rule_docs.mjs` |
+| `tools/` | `check_repo.mjs` (all repository checks), `build_portable.mjs`, `gen_rule_docs.mjs`, `build_plugin.mjs` |
+| `plugin/` | Manifest and README of the Claude plugin. A workflow builds the `plugin` branch from them and the skill when the version changes; never edit that branch by hand |
 | `docs/MIGRATION_3_TO_4.md` | Where every v3.3 heading lives now |
 | `README.md` | Plain-language introduction for people: what Provenia does, how to start, honest limits |
 | `install.sh` | One-line installer: copies `skills/provenia` into `.agents/skills` and `.claude/skills` |
