@@ -1,0 +1,10 @@
+{
+  "name": "provenia",
+  "displayName": "Provenia",
+  "description": "Reference-led design for websites, apps, logos, brand identity, posters, email, print and video, with scripts that check the result.",
+  "author": {"name": "YoussTech", "url": "https://github.com/YoussTech-Gn"},
+  "homepage": "https://github.com/YoussTech-Gn/Provenia-Design",
+  "repository": "https://github.com/YoussTech-Gn/Provenia-Design",
+  "license": "MIT",
+  "keywords": ["design", "ui", "design-system", "brand", "logo", "motion-graphics", "react-native", "nextjs", "rtl"]
+}
