@@ -11,7 +11,7 @@ test("the plugin folder holds the skill and none of what the directory refuses",
   t.after(() => rmSync(out, { recursive: true, force: true }));
   buildPlugin(out);
   assert.equal(JSON.parse(readFileSync(join(out, ".claude-plugin/plugin.json"), "utf8")).version, version());
-  for (const f of ["README.md", "LICENSE", "docs/WEB_RENDER.md", "skills/provenia/SKILL.md"]) assert.ok(existsSync(join(out, f)), f);
+  for (const f of [".claude-plugin/icon.png", "README.md", "LICENSE", "docs/WEB_RENDER.md", "skills/provenia/SKILL.md"]) assert.ok(existsSync(join(out, f)), f);
   assert.ok(!existsSync(join(out, ".gitattributes")));
   assert.throws(() => buildPlugin(out), /not empty/);
 });

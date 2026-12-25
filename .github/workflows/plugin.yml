@@ -1,6 +1,7 @@
 name: plugin
 
-# Rebuilds the `plugin` branch, which Anthropic's plugin directory follows, when the skill version changes.
+# Rebuilds the `plugin` branch, which Anthropic's plugin directory follows, when the skill
+# version changes or when a file outside skills/ does.
 on:
   push:
     branches: [main]
@@ -19,19 +20,28 @@ jobs:
         with:
           node-version: 22
       - run: node tools/build_plugin.mjs "$RUNNER_TEMP/plugin"
-      - name: Commit to the plugin branch when the version is new
+      - name: Commit to the plugin branch when there is something to publish
         run: |
           version=$(node -p 'require(process.env.RUNNER_TEMP + "/plugin/.claude-plugin/plugin.json").version')
           parent=()
           if git ls-remote --exit-code origin refs/heads/plugin >/dev/null; then
             git fetch --depth 1 origin plugin
             published=$(git show FETCH_HEAD:.claude-plugin/plugin.json | node -p 'JSON.parse(require("fs").readFileSync(0, "utf8")).version')
-            if [ "$published" = "$version" ]; then echo "$version is already published"; exit 0; fi
             parent=(-p "$(git rev-parse FETCH_HEAD)")
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           export GIT_INDEX_FILE="$RUNNER_TEMP/index"
           git --work-tree="$RUNNER_TEMP/plugin" add -A -f .
-          commit=$(git commit-tree "$(git write-tree)" "${parent[@]}" -m "Provenia $version from ${GITHUB_SHA::7}")
+          tree=$(git write-tree)
+          if [ "${published:-}" = "$version" ] && git diff --quiet FETCH_HEAD "$tree" -- . ':!skills'; then
+            echo "$version is already published"; exit 0
+          fi
+          # Skill changes wait for a new version.
+          if [ "${published:-}" = "$version" ]; then
+            git rm -r -f -q --cached skills
+            git read-tree --prefix=skills/ FETCH_HEAD:skills
+            tree=$(git write-tree)
+          fi
+          commit=$(git commit-tree "$tree" "${parent[@]}" -m "Provenia $version from ${GITHUB_SHA::7}")
           git push origin "$commit:refs/heads/plugin"
