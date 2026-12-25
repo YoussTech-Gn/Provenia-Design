@@ -1,0 +1,9 @@
+{
+  "note": "Dated reference data, not rules. Platforms change their interface without notice: re-read the source before a paid campaign. Insets are pixels on the stated canvas, in the order top, right, bottom, left.",
+  "presets": [
+    { "id": "tiktok", "width": 1080, "height": 1920, "safe": [240, 120, 660, 120], "basis": "TikTok in-feed ad template scaled from 720x1280; the button column takes 180 px more on the right below y 840", "source": "https://primores.org/wiki/marketing/short-form-video-safe-zones/", "sourceKind": "secondary, citing TikTok Ads Manager help", "readAt": "2026-12-23" },
+    { "id": "reels", "width": 1080, "height": 1920, "safe": [269, 65, 672, 65], "basis": "Meta ad guidance: 14% top, 35% bottom, 6% each side", "source": "https://primores.org/wiki/marketing/short-form-video-safe-zones/", "sourceKind": "secondary, citing the Meta Ads Guide; a second secondary source gives the same percentages", "readAt": "2026-12-23" },
+    { "id": "shorts", "width": 1080, "height": 1920, "safe": [288, 192, 672, 48], "basis": "Google vertical video ad safe area", "source": "https://primores.org/wiki/marketing/short-form-video-safe-zones/", "sourceKind": "secondary, citing an image in Google Ads Help", "readAt": "2026-12-23" },
+    { "id": "vertical", "width": 1080, "height": 1920, "safe": [288, 192, 672, 120], "basis": "the strictest inset of tiktok, reels and shorts on each side, for one master posted everywhere", "source": "derived from the three entries above", "sourceKind": "derived", "readAt": "2026-12-23" }
+  ]
+}
